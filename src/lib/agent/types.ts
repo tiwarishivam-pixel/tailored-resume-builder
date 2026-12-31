@@ -18,21 +18,21 @@ export const AGENT_TOOL_NAMES = [
 export type AgentToolName = (typeof AGENT_TOOL_NAMES)[number];
 
 export const TOOL_PROGRESS: Record<string, string> = {
-  get_profile: "Reading your profile...",
-  search_jobs: "Searching job boards...",
-  fetch_job: "Reading job...",
-  analyze_jd: "Analyzing the job...",
-  rank_jobs: "Matching your projects...",
-  generate_resume: "Writing your resume...",
-  render_pdf: "Rendering resume...",
-  regenerate_section: "Updating that section...",
-  list_history: "Checking resume history...",
-  resync_source: "Re-syncing source...",
-  swap_template: "Switching template...",
-  shorten_resume: "Shortening the resume...",
-  write_cover_letter: "Writing a cover letter...",
-  find_similar_jobs: "Finding similar jobs...",
-  refocus_resume: "Refocusing the resume...",
+  get_profile: "Reading your profile",
+  search_jobs: "Searching job boards",
+  fetch_job: "Reading job",
+  analyze_jd: "Analyzing the job",
+  rank_jobs: "Matching your projects",
+  generate_resume: "Writing your resume",
+  render_pdf: "Rendering resume",
+  regenerate_section: "Updating that section",
+  list_history: "Checking resume history",
+  resync_source: "Re-syncing source",
+  swap_template: "Switching template",
+  shorten_resume: "Shortening the resume",
+  write_cover_letter: "Writing a cover letter",
+  find_similar_jobs: "Finding similar jobs",
+  refocus_resume: "Refocusing the resume",
 };
 
 export type StoredResume = {

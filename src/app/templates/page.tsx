@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { PageHeader } from "@/components/page-header";
 
 type TemplateCard = {
   id: string;
@@ -17,11 +18,13 @@ export default function TemplatesPage() {
   const [templates, setTemplates] = useState<TemplateCard[]>([]);
   const [domain, setDomain] = useState("all");
   const [experience, setExperience] = useState("all");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetch("/api/templates")
       .then((res) => res.json())
-      .then((data) => setTemplates(data.templates ?? []));
+      .then((data) => setTemplates(data.templates ?? []))
+      .finally(() => setLoading(false));
   }, []);
 
   const filtered = useMemo(
@@ -35,15 +38,13 @@ export default function TemplatesPage() {
   );
 
   return (
-    <div className="space-y-5">
-      <div>
-        <h1 className="text-3xl font-semibold">Template gallery</h1>
-        <p className="mt-1 text-sm text-muted">
-          {templates.length} ATS-safe layouts. Switching a template keeps the content and changes only the layout.
-        </p>
-      </div>
-      <div className="flex flex-wrap gap-2">
-        <select className="rounded-lg border border-line px-3 py-2 text-sm" value={domain} onChange={(e) => setDomain(e.target.value)}>
+    <div className="space-y-3">
+      <PageHeader
+        title="Templates"
+        description={`${templates.length || "ATS-safe"} layouts. Switching a template keeps the content and changes only the layout.`}
+      />
+      <section className="os-card flex flex-wrap gap-2 p-4">
+        <select className="os-input max-w-48" value={domain} onChange={(e) => setDomain(e.target.value)}>
           <option value="all">All domains</option>
           <option value="engineering">Engineering</option>
           <option value="data">Data</option>
@@ -53,28 +54,39 @@ export default function TemplatesPage() {
           <option value="operations">Operations</option>
           <option value="research">Research</option>
         </select>
-        <select className="rounded-lg border border-line px-3 py-2 text-sm" value={experience} onChange={(e) => setExperience(e.target.value)}>
+        <select className="os-input max-w-48" value={experience} onChange={(e) => setExperience(e.target.value)}>
           <option value="all">All levels</option>
           <option value="fresher">Fresher</option>
           <option value="experienced">Experienced</option>
         </select>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      </section>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {loading
+          ? [1, 2, 3, 4].map((item) => (
+              <article key={item} className="os-card overflow-hidden">
+                <div className="skeleton h-36 w-full rounded-none" />
+                <div className="space-y-2 p-4">
+                  <div className="skeleton h-4 w-32" />
+                  <div className="skeleton h-3 w-full" />
+                </div>
+              </article>
+            ))
+          : null}
         {filtered.map((item) => (
-          <article key={item.id} className="overflow-hidden rounded-2xl border border-line bg-card">
-            <div className="h-36 border-b border-line bg-white p-4">
+          <article key={item.id} className="os-card overflow-hidden">
+            <div className="h-36 border-b border-line bg-[var(--input)] p-4">
               <div className="h-2 w-24 rounded" style={{ background: item.accent }} />
-              <div className="mt-3 h-2 w-40 rounded bg-stone-200" />
+              <div className="mt-3 h-2 w-40 rounded bg-accent-soft" />
               <div className="mt-4 space-y-2">
-                <div className="h-1.5 w-full rounded bg-stone-100" />
-                <div className="h-1.5 w-5/6 rounded bg-stone-100" />
-                <div className="h-1.5 w-2/3 rounded bg-stone-100" />
+                <div className="h-1.5 w-full rounded bg-[var(--chip)]" />
+                <div className="h-1.5 w-5/6 rounded bg-[var(--chip)]" />
+                <div className="h-1.5 w-2/3 rounded bg-[var(--chip)]" />
               </div>
             </div>
             <div className="p-4">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-medium">{item.name}</h2>
-                {item.polished ? <span className="text-xs text-accent">Polished</span> : null}
+                {item.polished ? <span className="text-xs font-semibold text-accent">Polished</span> : null}
               </div>
               <p className="mt-1 text-sm text-muted">{item.blurb}</p>
               <p className="mt-2 text-xs text-muted">

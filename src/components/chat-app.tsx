@@ -54,6 +54,65 @@ const PROMPTS = [
   "Find remote backend internships",
 ];
 
+function ResumePreview({
+  resumeId,
+  svg,
+  applyUrl,
+  pdfUrl,
+  gates,
+  coverLetter,
+}: {
+  resumeId: string;
+  svg: string;
+  applyUrl: string;
+  pdfUrl: string;
+  gates: Gate[];
+  coverLetter: string;
+}) {
+  return (
+    <aside className="os-card p-4">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="font-semibold">Resume preview</h2>
+        {resumeId ? (
+          <Link href={`/r/${resumeId}`} className="text-sm font-semibold text-accent">
+            Open result
+          </Link>
+        ) : null}
+      </div>
+      {svg ? (
+        <div
+          className="os-paper mt-3 overflow-hidden [&_svg]:h-auto [&_svg]:w-full"
+          dangerouslySetInnerHTML={{ __html: svg }}
+        />
+      ) : (
+        <p className="mt-6 text-sm text-muted">The tailored one-page resume will show here.</p>
+      )}
+      {gates.length ? (
+        <ul className="mt-3 space-y-1 text-xs text-muted">
+          {gates.map((gate) => (
+            <li key={gate.id}>
+              {gate.ok ? "Pass" : "Fail"} · {gate.label || gate.id}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <div className="mt-4 flex flex-wrap gap-2">
+        {applyUrl ? (
+          <a href={applyUrl} target="_blank" rel="noreferrer" className="os-btn">
+            Apply
+          </a>
+        ) : null}
+        {pdfUrl ? (
+          <a href={pdfUrl} className="os-btn-secondary">
+            Download PDF
+          </a>
+        ) : null}
+      </div>
+      {coverLetter ? <p className="mt-4 whitespace-pre-wrap text-sm text-muted">{coverLetter}</p> : null}
+    </aside>
+  );
+}
+
 export function ChatApp() {
   const [ready, setReady] = useState(false);
   const [profileName, setProfileName] = useState("");
@@ -187,46 +246,41 @@ export function ChatApp() {
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)]">
-      <section className="flex min-h-[72vh] flex-col rounded-3xl border border-line bg-card">
-        <div className="border-b border-line px-5 py-4">
-          <p className="text-sm font-medium text-accent">OneSheet agent</p>
-          <h1 className="text-2xl font-semibold tracking-tight">Ask for jobs, or paste a role.</h1>
+    <div className="grid gap-3 lg:grid-cols-[minmax(0,1.15fr)_minmax(260px,0.85fr)]">
+      <section className="os-card flex min-h-[72vh] flex-col">
+        <div className="border-b border-line px-4 py-3">
+          <p className="text-sm font-semibold text-accent">OneSheet agent</p>
+          <h1 className="text-xl font-semibold">Ask for jobs, or paste a role.</h1>
           <p className="mt-1 text-sm text-muted">
-            I search public boards, rank them against your stored profile, and tailor a one-page resume. You apply yourself.
+            Search public boards, rank them against your stored profile, and tailor a one-page resume. You apply yourself.
           </p>
         </div>
 
         {ready && !profileName ? (
-          <div className="mx-5 mt-4 rounded-2xl border border-line bg-accent-soft p-4 text-sm">
-            <p className="font-medium">Set up your profile once.</p>
+          <div className="mx-4 mt-4 rounded-lg border border-line bg-accent-soft p-4 text-sm">
+            <p className="font-semibold">Set up your profile once.</p>
             <p className="mt-1 text-muted">
-              Connect GitHub, Notion, Drive, Slack, a LinkedIn export, a resume, or a portfolio. Then review the facts.
+              Connect GitHub, Notion, Drive, Slack, a profile export, a resume, or a portfolio. Then review the facts.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Link href="/sources" className="rounded-full bg-accent px-3 py-1.5 text-white">
+              <Link href="/sources" className="os-btn">
                 Connect sources
               </Link>
-              <Link href="/review" className="rounded-full border border-line px-3 py-1.5">
+              <Link href="/review" className="os-btn-secondary">
                 Review facts
               </Link>
-              <button type="button" onClick={loadSampleProfile} className="rounded-full border border-line px-3 py-1.5">
+              <button type="button" onClick={loadSampleProfile} className="os-btn-secondary">
                 Load sample profile
               </button>
             </div>
           </div>
         ) : null}
 
-        <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+        <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
           {bubbles.length === 0 ? (
             <div className="flex flex-wrap gap-2">
               {PROMPTS.map((prompt) => (
-                <button
-                  key={prompt}
-                  type="button"
-                  onClick={() => send(prompt)}
-                  className="rounded-full border border-line px-3 py-1.5 text-sm"
-                >
+                <button key={prompt} type="button" onClick={() => send(prompt)} className="os-btn-secondary">
                   {prompt}
                 </button>
               ))}
@@ -235,15 +289,15 @@ export function ChatApp() {
           {bubbles.map((bubble) => (
             <div key={bubble.id} className={bubble.role === "user" ? "ml-8 text-right" : "mr-4"}>
               <div
-                className={`inline-block max-w-full rounded-2xl px-4 py-3 text-left text-sm ${
-                  bubble.role === "user" ? "bg-accent text-white" : "bg-paper"
+                className={`inline-block max-w-full rounded-lg px-4 py-3 text-left text-sm ${
+                  bubble.role === "user" ? "bg-accent text-[var(--on-accent)]" : "bg-paper"
                 }`}
               >
                 {bubble.tools.length ? (
                   <ul className="mb-2 space-y-1 text-xs text-muted">
                     {bubble.tools.map((tool, index) => (
                       <li key={`${tool.name}-${index}`}>
-                        {tool.status === "start" ? "…" : tool.status === "error" ? "!" : "✓"} {tool.label}
+                        {tool.status === "start" ? "Working" : tool.status === "error" ? "Failed" : "Done"}: {tool.label}
                         {tool.detail ? ` ${tool.detail}` : ""}
                       </li>
                     ))}
@@ -254,7 +308,7 @@ export function ChatApp() {
                   artifact.kind === "jobs" ? (
                     <div key={index} className="mt-3 grid gap-2">
                       {artifact.jobs.map((job) => (
-                        <article key={job.id} className="rounded-2xl border border-line bg-card p-3 text-ink">
+                        <article key={job.id} className="rounded-lg border border-line bg-card p-3 text-ink">
                           <div className="flex items-start justify-between gap-3">
                             <div>
                               <h2 className="font-medium">{job.title}</h2>
@@ -263,16 +317,21 @@ export function ChatApp() {
                                 {job.remote ? " · Remote" : ""}
                               </p>
                             </div>
-                            <span className="text-sm font-semibold text-accent">{job.matchScore}</span>
+                            <span className="text-sm font-semibold text-accent">{job.matchScore}%</span>
                           </div>
                           <p className="mt-2 text-xs text-muted">{job.why}</p>
-                          <button
-                            type="button"
-                            className="mt-3 rounded-full bg-accent px-3 py-1.5 text-xs text-white"
-                            onClick={() => send(`Tailor a resume for ${job.company} ${job.title}`)}
-                          >
-                            Tailor resume
-                          </button>
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            <a className="os-btn" href={job.url} target="_blank" rel="noreferrer">
+                              Apply
+                            </a>
+                            <button
+                              type="button"
+                              className="os-btn-secondary"
+                              onClick={() => send(`Tailor a resume for ${job.company} ${job.title}`)}
+                            >
+                              Tailor resume
+                            </button>
+                          </div>
                         </article>
                       ))}
                     </div>
@@ -300,57 +359,25 @@ export function ChatApp() {
             onChange={(event) => setInput(event.target.value)}
             rows={3}
             placeholder="Find me the best jobs, or paste a job link or description"
-            className="w-full rounded-2xl border border-line px-3 py-2 text-sm"
+            className="os-input"
           />
           <div className="mt-2 flex items-center justify-between gap-3">
-            <p className="text-xs text-muted">{error || (busy ? "Working..." : profileName ? `Profile: ${profileName}` : "")}</p>
-            <button type="submit" disabled={busy} className="rounded-full bg-accent px-4 py-2 text-sm text-white disabled:opacity-60">
+            <p className="text-xs text-muted">{error || (busy ? "Working" : profileName ? `Profile: ${profileName}` : "")}</p>
+            <button type="submit" disabled={busy} className="os-btn">
               Send
             </button>
           </div>
         </form>
       </section>
 
-      <aside className="rounded-3xl border border-line bg-card p-4">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="font-semibold">Resume preview</h2>
-          {resumeId ? (
-            <Link href={`/r/${resumeId}`} className="text-sm text-accent">
-              Open result
-            </Link>
-          ) : null}
-        </div>
-        {svg ? (
-          <div
-            className="mt-3 overflow-hidden rounded-2xl border border-line bg-white [&_svg]:h-auto [&_svg]:w-full"
-            dangerouslySetInnerHTML={{ __html: svg }}
-          />
-        ) : (
-          <p className="mt-6 text-sm text-muted">The tailored one-page resume will show here.</p>
-        )}
-        {gates.length ? (
-          <ul className="mt-3 space-y-1 text-xs text-muted">
-            {gates.map((gate) => (
-              <li key={gate.id}>
-                {gate.ok ? "Pass" : "Fail"} · {gate.label || gate.id}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        <div className="mt-4 flex flex-wrap gap-2">
-          {applyUrl ? (
-            <a href={applyUrl} target="_blank" rel="noreferrer" className="rounded-full bg-accent px-4 py-2 text-sm text-white">
-              Apply
-            </a>
-          ) : null}
-          {pdfUrl ? (
-            <a href={pdfUrl} className="rounded-full border border-line px-4 py-2 text-sm">
-              Download PDF
-            </a>
-          ) : null}
-        </div>
-        {coverLetter ? <p className="mt-4 whitespace-pre-wrap text-sm text-muted">{coverLetter}</p> : null}
-      </aside>
+      <ResumePreview
+        resumeId={resumeId}
+        svg={svg}
+        applyUrl={applyUrl}
+        pdfUrl={pdfUrl}
+        gates={gates}
+        coverLetter={coverLetter}
+      />
     </div>
   );
 }

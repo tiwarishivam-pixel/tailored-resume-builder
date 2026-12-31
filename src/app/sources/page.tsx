@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import { PageHeader } from "@/components/page-header";
 
 type PickerItem = { id: string; title: string };
 
 export default function SourcesRoute() {
   return (
-    <Suspense fallback={<p className="text-sm text-muted">Loading sources...</p>}>
+    <Suspense fallback={<p className="text-sm text-muted">Loading sources</p>}>
       <SourcesPage />
     </Suspense>
   );
@@ -73,7 +74,7 @@ function SourcesPage() {
   }
 
   async function importJson(body: Record<string, unknown>) {
-    setStatus("Importing...");
+    setStatus("Importing");
     setError("");
     const res = await fetch("/api/ingest", {
       method: "POST",
@@ -90,7 +91,7 @@ function SourcesPage() {
   }
 
   async function importFile(connector: string, file: File) {
-    setStatus("Reading file...");
+    setStatus("Reading file");
     setError("");
     const form = new FormData();
     form.set("connector", connector);
@@ -106,7 +107,7 @@ function SourcesPage() {
   }
 
   async function importSelected(path: string, key: string, ids: string[]) {
-    setStatus("Importing selected items...");
+    setStatus("Importing selected items");
     const res = await fetch(path, {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -155,18 +156,16 @@ function SourcesPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-semibold">Import sources</h1>
-        <p className="mt-1 text-sm text-muted">
-          Each connector asks for consent, keeps the smallest scope, and sends extracted facts to review. Only verified facts are used to write a resume.
-        </p>
-      </div>
+    <div className="space-y-3">
+      <PageHeader
+        title="Sources"
+        description="Each connector asks for consent, keeps the smallest scope, and sends extracted facts to review. Only verified facts are used to write a resume."
+      />
       {status ? <p className="text-sm text-accent">{status}</p> : null}
-      {error ? <p className="text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="text-sm danger-text">{error}</p> : null}
 
       <section className="grid gap-4 md:grid-cols-2">
-        <article className="rounded-2xl border border-line bg-card p-5">
+        <article className="os-card p-5">
           <h2 className="font-semibold">Resume upload</h2>
           <p className="mt-1 text-sm text-muted">PDF or DOCX. The file is parsed, then discarded after extraction.</p>
           <input
@@ -180,9 +179,9 @@ function SourcesPage() {
           />
         </article>
 
-        <article className="rounded-2xl border border-line bg-card p-5">
-          <h2 className="font-semibold">LinkedIn export</h2>
-          <p className="mt-1 text-sm text-muted">Save to PDF or the official data-export ZIP. LinkedIn is not scraped.</p>
+        <article className="os-card p-5">
+          <h2 className="font-semibold">Profile export</h2>
+          <p className="mt-1 text-sm text-muted">Upload a Save to PDF file or the official data-export ZIP. The site is not scraped.</p>
           <input
             className="mt-3 text-sm"
             type="file"
@@ -194,14 +193,14 @@ function SourcesPage() {
           />
         </article>
 
-        <article className="rounded-2xl border border-line bg-card p-5">
+        <article className="os-card p-5">
           <h2 className="font-semibold">GitHub</h2>
           <p className="mt-1 text-sm text-muted">Read-only repos, READMEs, languages, and topics. Forks and tutorials are skipped.</p>
-          <div className="mt-3 flex gap-2">
-            <button className="rounded-full bg-accent px-3 py-1.5 text-sm text-white" onClick={() => void startOauth("/api/connectors/github/start")}>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button className="os-btn whitespace-nowrap" onClick={() => void startOauth("/api/connectors/github/start")}>
               Connect GitHub
             </button>
-            <button className="rounded-full border border-line px-3 py-1.5 text-sm" onClick={() => void importJson({ connector: "github" })}>
+            <button className="os-btn-secondary" onClick={() => void importJson({ connector: "github" })}>
               Sync
             </button>
             <button className="text-sm text-muted" onClick={() => void disconnect("github")}>
@@ -210,58 +209,58 @@ function SourcesPage() {
           </div>
         </article>
 
-        <article className="rounded-2xl border border-line bg-card p-5">
+        <article className="os-card p-5">
           <h2 className="font-semibold">Portfolio URL</h2>
-          <input className="mt-3 w-full rounded-lg border border-line px-3 py-2 text-sm" value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="https://" />
-          <button className="mt-3 rounded-full border border-line px-3 py-1.5 text-sm" onClick={() => void importJson({ connector: "website", url: website })}>
+          <input className="os-input mt-3" value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="https://" />
+          <button className="os-btn-secondary mt-3" onClick={() => void importJson({ connector: "website", url: website })}>
             Fetch portfolio
           </button>
         </article>
 
-        <article className="rounded-2xl border border-line bg-card p-5">
+        <article className="os-card p-5">
           <h2 className="font-semibold">Public profiles</h2>
           <div className="mt-3 flex flex-wrap gap-2">
-            <select className="rounded-lg border border-line px-3 py-2 text-sm" value={publicKind} onChange={(e) => setPublicKind(e.target.value)}>
+            <select className="os-input max-w-40" value={publicKind} onChange={(e) => setPublicKind(e.target.value)}>
               {["leetcode", "kaggle", "devpost", "behance", "dribbble", "credly", "coursera"].map((item) => (
                 <option key={item}>{item}</option>
               ))}
             </select>
-            <input className="rounded-lg border border-line px-3 py-2 text-sm" value={handle} onChange={(e) => setHandle(e.target.value)} placeholder="username" />
-            <button className="rounded-full border border-line px-3 py-1.5 text-sm" onClick={() => void importJson({ connector: "public", kind: publicKind, handle })}>
+            <input className="os-input max-w-48" value={handle} onChange={(e) => setHandle(e.target.value)} placeholder="username" />
+            <button className="os-btn-secondary" onClick={() => void importJson({ connector: "public", kind: publicKind, handle })}>
               Import public page
             </button>
           </div>
         </article>
 
-        <article className="rounded-2xl border border-line bg-card p-5">
+        <article className="os-card p-5">
           <h2 className="font-semibold">Notion</h2>
           <p className="mt-1 text-sm text-muted">OAuth, then you pick the pages to import.</p>
-          <button className="mt-3 rounded-full bg-accent px-3 py-1.5 text-sm text-white" onClick={() => void startOauth("/api/connectors/notion/start")}>
+          <button className="os-btn mt-3" onClick={() => void startOauth("/api/connectors/notion/start")}>
             Connect Notion
           </button>
           <Picker items={notionPages} selected={selectedNotion} onChange={setSelectedNotion} />
           {notionPages.length ? (
-            <button className="mt-3 rounded-full border border-line px-3 py-1.5 text-sm" onClick={() => void importSelected("/api/connectors/notion/pages", "pageIds", selectedNotion)}>
+            <button className="os-btn-secondary mt-3" onClick={() => void importSelected("/api/connectors/notion/pages", "pageIds", selectedNotion)}>
               Import selected pages
             </button>
           ) : null}
         </article>
 
-        <article className="rounded-2xl border border-line bg-card p-5">
+        <article className="os-card p-5">
           <h2 className="font-semibold">Google Drive and Docs</h2>
           <p className="mt-1 text-sm text-muted">OAuth, then you pick the files. Nothing else in Drive is read.</p>
-          <button className="mt-3 rounded-full bg-accent px-3 py-1.5 text-sm text-white" onClick={() => void startOauth("/api/connectors/drive/start")}>
+          <button className="os-btn mt-3" onClick={() => void startOauth("/api/connectors/drive/start")}>
             Connect Drive
           </button>
           <Picker items={driveFiles} selected={selectedDrive} onChange={setSelectedDrive} />
           {driveFiles.length ? (
-            <button className="mt-3 rounded-full border border-line px-3 py-1.5 text-sm" onClick={() => void importSelected("/api/connectors/drive/files", "fileIds", selectedDrive)}>
+            <button className="os-btn-secondary mt-3" onClick={() => void importSelected("/api/connectors/drive/files", "fileIds", selectedDrive)}>
               Import selected files
             </button>
           ) : null}
         </article>
 
-        <article className="rounded-2xl border border-line bg-card p-5 md:col-span-2">
+        <article className="os-card p-5 md:col-span-2">
           <h2 className="font-semibold">Slack</h2>
           <p className="mt-1 text-sm text-muted">
             Off by default. Workspace chat can contain other people&apos;s private messages. Enable it only if you want your own Slack profile and channels you explicitly select.
@@ -270,12 +269,12 @@ function SourcesPage() {
             <input type="checkbox" checked={slackConsent} onChange={(e) => setSlackConsent(e.target.checked)} />
             I consent to import my own Slack profile and only the channels I select. I understand this can include workplace messages.
           </label>
-          <button className="mt-3 rounded-full border border-line px-3 py-1.5 text-sm" onClick={() => void enableSlack()}>
+          <button className="os-btn-secondary mt-3" onClick={() => void enableSlack()}>
             Enable Slack
           </button>
           {slackOn ? <Picker items={slackChannels} selected={selectedSlack} onChange={setSelectedSlack} /> : null}
           {slackChannels.length ? (
-            <button className="mt-3 rounded-full border border-line px-3 py-1.5 text-sm" onClick={() => void importSelected("/api/connectors/slack/channels", "channelIds", selectedSlack)}>
+            <button className="os-btn-secondary mt-3" onClick={() => void importSelected("/api/connectors/slack/channels", "channelIds", selectedSlack)}>
               Import selected channels
             </button>
           ) : null}
@@ -283,10 +282,10 @@ function SourcesPage() {
       </section>
 
       <div className="flex flex-wrap gap-3">
-        <Link href="/review" className="rounded-full bg-accent px-4 py-2 text-sm text-white">
+        <Link href="/review" className="os-btn">
           Review extracted facts
         </Link>
-        <button className="rounded-full border border-line px-4 py-2 text-sm" onClick={() => void deleteData()}>
+        <button className="os-btn-secondary" onClick={() => void deleteData()}>
           Delete my data
         </button>
       </div>

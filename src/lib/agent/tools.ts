@@ -353,7 +353,7 @@ export async function executeTool(
       const token = (await readConnectorToken(session.owner, "slack")) ?? undefined;
       await ingestDocument(session.owner, await collectSlack(["demo-profile"], token));
     } else {
-      throw new Error("Re-sync GitHub, Notion, Drive, or Slack. Upload a new resume or LinkedIn export for file sources.");
+      throw new Error("Re-sync GitHub, Notion, Drive, or Slack. Upload a new resume or profile export for file sources.");
     }
     session.profile = await getGenerationProfile(session.owner);
     return { result: { source, status: "synced", name: session.profile.contact.fullName } };

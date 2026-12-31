@@ -2,22 +2,25 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { PageHeader } from "@/components/page-header";
 import { emptyProfile, newId, type Profile } from "@/lib/schema";
 
 export default function ProfilePage() {
   const [profile, setProfile] = useState<Profile>(emptyProfile());
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetch("/api/profile")
       .then((res) => res.json())
       .then((data) => setProfile(data.profile ?? emptyProfile()))
-      .catch(() => setError("Could not load profile."));
+      .catch(() => setError("Could not load profile."))
+      .finally(() => setLoading(false));
   }, []);
 
   async function save() {
-    setStatus("Saving...");
+    setStatus("Saving");
     const res = await fetch("/api/profile", {
       method: "PUT",
       headers: { "content-type": "application/json" },
@@ -42,7 +45,7 @@ export default function ProfilePage() {
   }
 
   async function upload(file: File) {
-    setStatus("Reading resume...");
+    setStatus("Reading resume");
     const form = new FormData();
     form.set("file", file);
     const res = await fetch("/api/profile/upload", { method: "POST", body: form });
@@ -58,30 +61,30 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-3xl font-semibold">Master profile</h1>
-          <p className="mt-1 text-sm text-muted">Review and edit verified facts. Import more sources from the Sources page.</p>
-        </div>
-        <button onClick={save} className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-white">
-          Save profile
-        </button>
-      </div>
-      <div className="flex flex-wrap gap-2">
-        <button onClick={() => loadSample("fresher")} className="rounded-full border border-line px-3 py-1.5 text-sm">
+    <div className="space-y-3">
+      <PageHeader
+        title="Profile"
+        description="Review and edit verified facts. Import more sources from the Sources page."
+        actions={
+          <button onClick={save} className="os-btn">
+            Save profile
+          </button>
+        }
+      />
+      <section className="os-card flex flex-wrap gap-2 p-4">
+        <button onClick={() => loadSample("fresher")} className="os-btn-secondary">
           Fresher sample
         </button>
-        <button onClick={() => loadSample("experienced")} className="rounded-full border border-line px-3 py-1.5 text-sm">
+        <button onClick={() => loadSample("experienced")} className="os-btn-secondary">
           Engineer sample
         </button>
-        <button onClick={() => loadSample("marketing")} className="rounded-full border border-line px-3 py-1.5 text-sm">
+        <button onClick={() => loadSample("marketing")} className="os-btn-secondary">
           Marketing sample
         </button>
-        <Link href="/sources" className="rounded-full border border-line px-3 py-1.5 text-sm">
+        <Link href="/sources" className="os-btn-secondary">
           Import sources
         </Link>
-        <label className="rounded-full border border-line px-3 py-1.5 text-sm">
+        <label className="os-btn-secondary cursor-pointer">
           Upload PDF or DOCX
           <input
             type="file"
@@ -93,18 +96,25 @@ export default function ProfilePage() {
             }}
           />
         </label>
-      </div>
+      </section>
       {status ? <p className="text-sm text-accent">{status}</p> : null}
-      {error ? <p className="text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="text-sm danger-text">{error}</p> : null}
 
-      <section className="grid gap-3 rounded-2xl border border-line bg-card p-5 md:grid-cols-2">
+      {loading ? (
+        <section className="os-card space-y-2 p-4">
+          <div className="skeleton h-4 w-40" />
+          <div className="skeleton h-24 w-full" />
+        </section>
+      ) : null}
+
+      <section className="os-card grid gap-3 p-4 md:grid-cols-2">
         {(
           [
             ["fullName", "Full name"],
             ["email", "Email"],
             ["phone", "Phone"],
             ["location", "Location"],
-            ["linkedin", "LinkedIn"],
+            ["linkedin", "Profile URL"],
             ["github", "GitHub"],
             ["portfolio", "Portfolio"],
             ["website", "Website"],
@@ -113,7 +123,7 @@ export default function ProfilePage() {
           <label key={key} className="text-sm">
             {label}
             <input
-              className="mt-1 w-full rounded-lg border border-line px-3 py-2"
+              className="os-input mt-1"
               value={profile.contact[key]}
               onChange={(event) =>
                 setProfile({ ...profile, contact: { ...profile.contact, [key]: event.target.value } })
@@ -124,7 +134,7 @@ export default function ProfilePage() {
         <label className="text-sm md:col-span-2">
           Summary
           <textarea
-            className="mt-1 min-h-24 w-full rounded-lg border border-line px-3 py-2"
+            className="os-input mt-1 min-h-24"
             value={profile.summary}
             onChange={(event) => setProfile({ ...profile, summary: event.target.value })}
           />
@@ -146,11 +156,11 @@ export default function ProfilePage() {
         })}
         render={(item, update) => (
           <div className="grid gap-2 md:grid-cols-2">
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="Title" value={item.title} onChange={(e) => update({ ...item, title: e.target.value })} />
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="Company" value={item.company} onChange={(e) => update({ ...item, company: e.target.value })} />
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="Start" value={item.start} onChange={(e) => update({ ...item, start: e.target.value })} />
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="End" value={item.end} onChange={(e) => update({ ...item, end: e.target.value })} />
-            <textarea className="min-h-24 rounded-lg border border-line px-3 py-2 md:col-span-2" value={item.bullets.join("\n")} onChange={(e) => update({ ...item, bullets: e.target.value.split("\n") })} />
+            <input className="os-input" placeholder="Title" value={item.title} onChange={(e) => update({ ...item, title: e.target.value })} />
+            <input className="os-input" placeholder="Company" value={item.company} onChange={(e) => update({ ...item, company: e.target.value })} />
+            <input className="os-input" placeholder="Start" value={item.start} onChange={(e) => update({ ...item, start: e.target.value })} />
+            <input className="os-input" placeholder="End" value={item.end} onChange={(e) => update({ ...item, end: e.target.value })} />
+            <textarea className="os-input min-h-24 md:col-span-2" value={item.bullets.join("\n")} onChange={(e) => update({ ...item, bullets: e.target.value.split("\n") })} />
           </div>
         )}
       />
@@ -172,10 +182,10 @@ export default function ProfilePage() {
         })}
         render={(item, update) => (
           <div className="grid gap-2 md:grid-cols-2">
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="School" value={item.school} onChange={(e) => update({ ...item, school: e.target.value })} />
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="Degree" value={item.degree} onChange={(e) => update({ ...item, degree: e.target.value })} />
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="Field" value={item.field} onChange={(e) => update({ ...item, field: e.target.value })} />
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="GPA" value={item.gpa} onChange={(e) => update({ ...item, gpa: e.target.value })} />
+            <input className="os-input" placeholder="School" value={item.school} onChange={(e) => update({ ...item, school: e.target.value })} />
+            <input className="os-input" placeholder="Degree" value={item.degree} onChange={(e) => update({ ...item, degree: e.target.value })} />
+            <input className="os-input" placeholder="Field" value={item.field} onChange={(e) => update({ ...item, field: e.target.value })} />
+            <input className="os-input" placeholder="GPA" value={item.gpa} onChange={(e) => update({ ...item, gpa: e.target.value })} />
           </div>
         )}
       />
@@ -196,9 +206,9 @@ export default function ProfilePage() {
         })}
         render={(item, update) => (
           <div className="grid gap-2">
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="Project name" value={item.name} onChange={(e) => update({ ...item, name: e.target.value })} />
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="Tech, comma separated" value={item.tech.join(", ")} onChange={(e) => update({ ...item, tech: e.target.value.split(",").map((v) => v.trim()).filter(Boolean) })} />
-            <textarea className="min-h-20 rounded-lg border border-line px-3 py-2" value={item.bullets.join("\n")} onChange={(e) => update({ ...item, bullets: e.target.value.split("\n") })} />
+            <input className="os-input" placeholder="Project name" value={item.name} onChange={(e) => update({ ...item, name: e.target.value })} />
+            <input className="os-input" placeholder="Tech, comma separated" value={item.tech.join(", ")} onChange={(e) => update({ ...item, tech: e.target.value.split(",").map((v) => v.trim()).filter(Boolean) })} />
+            <textarea className="os-input min-h-20" value={item.bullets.join("\n")} onChange={(e) => update({ ...item, bullets: e.target.value.split("\n") })} />
           </div>
         )}
       />
@@ -210,8 +220,8 @@ export default function ProfilePage() {
         blank={() => ({ id: newId("sk"), category: "", items: [] })}
         render={(item, update) => (
           <div className="grid gap-2 md:grid-cols-2">
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="Category" value={item.category} onChange={(e) => update({ ...item, category: e.target.value })} />
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="Skills, comma separated" value={item.items.join(", ")} onChange={(e) => update({ ...item, items: e.target.value.split(",").map((v) => v.trim()).filter(Boolean) })} />
+            <input className="os-input" placeholder="Category" value={item.category} onChange={(e) => update({ ...item, category: e.target.value })} />
+            <input className="os-input" placeholder="Skills, comma separated" value={item.items.join(", ")} onChange={(e) => update({ ...item, items: e.target.value.split(",").map((v) => v.trim()).filter(Boolean) })} />
           </div>
         )}
       />
@@ -223,9 +233,9 @@ export default function ProfilePage() {
         blank={() => ({ id: newId("ach"), title: "", date: "", description: "" })}
         render={(item, update) => (
           <div className="grid gap-2">
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="Title" value={item.title} onChange={(e) => update({ ...item, title: e.target.value })} />
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="Date" value={item.date} onChange={(e) => update({ ...item, date: e.target.value })} />
-            <textarea className="min-h-20 rounded-lg border border-line px-3 py-2" value={item.description} onChange={(e) => update({ ...item, description: e.target.value })} />
+            <input className="os-input" placeholder="Title" value={item.title} onChange={(e) => update({ ...item, title: e.target.value })} />
+            <input className="os-input" placeholder="Date" value={item.date} onChange={(e) => update({ ...item, date: e.target.value })} />
+            <textarea className="os-input min-h-20" value={item.description} onChange={(e) => update({ ...item, description: e.target.value })} />
           </div>
         )}
       />
@@ -237,9 +247,9 @@ export default function ProfilePage() {
         blank={() => ({ id: newId("cert"), name: "", issuer: "", date: "" })}
         render={(item, update) => (
           <div className="grid gap-2 md:grid-cols-3">
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="Name" value={item.name} onChange={(e) => update({ ...item, name: e.target.value })} />
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="Issuer" value={item.issuer} onChange={(e) => update({ ...item, issuer: e.target.value })} />
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="Date" value={item.date} onChange={(e) => update({ ...item, date: e.target.value })} />
+            <input className="os-input" placeholder="Name" value={item.name} onChange={(e) => update({ ...item, name: e.target.value })} />
+            <input className="os-input" placeholder="Issuer" value={item.issuer} onChange={(e) => update({ ...item, issuer: e.target.value })} />
+            <input className="os-input" placeholder="Date" value={item.date} onChange={(e) => update({ ...item, date: e.target.value })} />
           </div>
         )}
       />
@@ -251,8 +261,8 @@ export default function ProfilePage() {
         blank={() => ({ id: newId("ex"), label: "", items: [] })}
         render={(item, update) => (
           <div className="grid gap-2 md:grid-cols-2">
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="Label" value={item.label} onChange={(e) => update({ ...item, label: e.target.value })} />
-            <input className="rounded-lg border border-line px-3 py-2" placeholder="Items, comma separated" value={item.items.join(", ")} onChange={(e) => update({ ...item, items: e.target.value.split(",").map((v) => v.trim()).filter(Boolean) })} />
+            <input className="os-input" placeholder="Label" value={item.label} onChange={(e) => update({ ...item, label: e.target.value })} />
+            <input className="os-input" placeholder="Items, comma separated" value={item.items.join(", ")} onChange={(e) => update({ ...item, items: e.target.value.split(",").map((v) => v.trim()).filter(Boolean) })} />
           </div>
         )}
       />
@@ -274,15 +284,15 @@ function ListEditor<T extends { id: string }>({
   render: (item: T, update: (item: T) => void) => React.ReactNode;
 }) {
   return (
-    <section className="space-y-3 rounded-2xl border border-line bg-card p-5">
+    <section className="os-card space-y-3 p-4">
       <div className="flex items-center justify-between">
         <h2 className="font-semibold">{title}</h2>
-        <button className="text-sm text-accent" onClick={() => onChange([...items, blank()])}>
+        <button className="text-sm font-semibold text-accent" onClick={() => onChange([...items, blank()])}>
           Add
         </button>
       </div>
       {items.map((item, index) => (
-        <div key={item.id} className="rounded-xl border border-line p-3">
+        <div key={item.id} className="rounded-lg border border-line p-3">
           {render(item, (next) => onChange(items.map((row, i) => (i === index ? next : row))))}
           <button className="mt-2 text-xs text-muted" onClick={() => onChange(items.filter((_, i) => i !== index))}>
             Remove

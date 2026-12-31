@@ -40,7 +40,9 @@ Connector tokens are encrypted at rest. Disconnect a source or delete your data 
 
 ## Chat agent
 
-The main screen is a streaming agent chat. It can find jobs, read a pasted job link or description, tailor a one-page resume, and follow up with requests such as shorten, swap template, cover letter, or similar jobs. Tool progress is shown in the chat. Apply opens the original job URL. The user submits the application.
+The home feed opens the product. The agent chat lives at `/chat`. It can find jobs, read a pasted job link or description, tailor a one-page resume, and follow up with requests such as shorten, swap template, cover letter, or similar jobs. Tool progress is shown in the chat. Apply opens the original job URL. The user submits the application.
+
+The interface uses a light theme and a dark theme. The default follows the system setting, and Settings can pin light or dark.
 
 Job search uses public Greenhouse, Lever, and Ashby board APIs. Adzuna and JSearch are optional aggregators behind `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, and `JSEARCH_API_KEY`. LinkedIn, Naukri, and Internshala are not scraped. A pasted job URL is fetched once.
 

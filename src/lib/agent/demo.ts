@@ -60,7 +60,7 @@ export async function runDemoAgent(session: AgentSession, message: string, emit:
 
   if (mentionsBlockedBoard(text) && /\b(search|find|scrape|jobs on)\b/.test(lower)) {
     const reply =
-      "I do not search LinkedIn, Naukri, or Internshala. I can search public Greenhouse, Lever, and Ashby boards, or you can paste one job link or the job description.";
+      "I do not search those job boards. I can search public Greenhouse, Lever, and Ashby boards, or you can paste one job link or the job description.";
     emit({ type: "text", text: reply });
     return reply;
   }

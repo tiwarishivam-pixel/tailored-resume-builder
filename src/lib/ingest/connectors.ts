@@ -24,7 +24,7 @@ export async function collectLinkedIn(file: File): Promise<RawDocument> {
     return { connector: "linkedin", sourceRef: file.name, text };
   }
   if (!name.endsWith(".zip")) {
-    throw new Error("Upload a LinkedIn Save to PDF file or the official data-export ZIP.");
+    throw new Error("Upload a Save to PDF file or the official data-export ZIP.");
   }
   const zip = await JSZip.loadAsync(Buffer.from(await file.arrayBuffer()));
   const csv: Record<string, string> = {};
@@ -33,7 +33,7 @@ export async function collectLinkedIn(file: File): Promise<RawDocument> {
     const base = path.split("/").pop() ?? path;
     csv[base] = await entry.async("string");
   }
-  if (!Object.keys(csv).length) throw new Error("That ZIP has no LinkedIn CSV files.");
+  if (!Object.keys(csv).length) throw new Error("That ZIP has no profile CSV files.");
   return {
     connector: "linkedin",
     sourceRef: file.name,

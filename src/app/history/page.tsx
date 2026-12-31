@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { PageHeader } from "@/components/page-header";
 
 type Row = {
   id: string;
@@ -15,20 +16,42 @@ type Row = {
 
 export default function HistoryPage() {
   const [rows, setRows] = useState<Row[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetch("/api/resumes")
       .then((res) => res.json())
-      .then((data) => setRows(data.resumes ?? []));
+      .then((data) => setRows(data.resumes ?? []))
+      .finally(() => setLoading(false));
   }, []);
 
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-semibold">History</h1>
-      {rows.length === 0 ? <p className="text-sm text-muted">No tailored resumes yet.</p> : null}
+    <div className="space-y-3">
+      <PageHeader
+        title="Resumes"
+        description="Open a tailored resume, switch its template, or start a new one."
+        actions={
+          <Link href="/new" className="os-btn">
+            Tailor a job
+          </Link>
+        }
+      />
+      {loading
+        ? [1, 2, 3].map((item) => (
+            <section key={item} className="os-card space-y-2 p-4">
+              <div className="skeleton h-4 w-48" />
+              <div className="skeleton h-3 w-32" />
+            </section>
+          ))
+        : null}
+      {!loading && rows.length === 0 ? (
+        <section className="os-card p-4">
+          <p className="text-sm text-muted">No tailored resumes yet.</p>
+        </section>
+      ) : null}
       <div className="space-y-3">
         {rows.map((row) => (
-          <Link key={row.id} href={`/r/${row.id}`} className="block rounded-2xl border border-line bg-card p-4">
+          <Link key={row.id} href={`/r/${row.id}`} className="os-card block p-4">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <div className="font-medium">{row.title}</div>
@@ -36,7 +59,7 @@ export default function HistoryPage() {
                   {row.company || "Company not named"} · {new Date(row.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}
                 </div>
               </div>
-              <div className="text-sm text-accent">{row.matchScore}% match</div>
+              <div className="text-sm font-semibold text-accent">{row.matchScore}% match</div>
             </div>
             {row.usedFallback ? <p className="mt-2 text-xs text-muted">Conservative fallback wording was used.</p> : null}
           </Link>

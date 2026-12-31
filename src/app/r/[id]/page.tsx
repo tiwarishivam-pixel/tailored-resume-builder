@@ -75,8 +75,21 @@ export default function ResultPage() {
     setSvg(data.svg ?? "");
   }
 
-  if (error) return <p className="text-sm text-red-700">{error}</p>;
-  if (!record || !resume) return <p className="text-sm text-muted">Loading resume...</p>;
+  if (error) return <p className="text-sm danger-text">{error}</p>;
+  if (!record || !resume) {
+    return (
+      <div className="grid gap-3 lg:grid-cols-2">
+        <section className="os-card space-y-2 p-4">
+          <div className="skeleton h-5 w-48" />
+          <div className="skeleton h-80 w-full" />
+        </section>
+        <section className="os-card space-y-2 p-4">
+          <div className="skeleton h-5 w-32" />
+          <div className="skeleton h-24 w-full" />
+        </section>
+      </div>
+    );
+  }
 
   const pipeline = (record.pipeline ?? {}) as {
     gates?: Gate[];
@@ -90,38 +103,38 @@ export default function ResultPage() {
   const jobUrl = String(record.jobUrl ?? "");
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-      <div className="space-y-4">
-        <div>
-          <h1 className="text-3xl font-semibold">{String(record.title)}</h1>
+    <div className="grid gap-3 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+      <div className="space-y-3">
+        <section className="os-card p-4">
+          <h1 className="text-xl font-semibold">{String(record.title)}</h1>
           <p className="text-sm text-muted">{String(record.company || "Tailored resume")}</p>
-        </div>
-        <div className="overflow-auto rounded-2xl border border-line bg-white p-3">
-          {svg ? <div dangerouslySetInnerHTML={{ __html: svg }} /> : <p className="text-sm text-muted">Rendering preview...</p>}
+        </section>
+        <div className="os-paper overflow-auto p-3 [&_svg]:h-auto [&_svg]:w-full">
+          {svg ? <div dangerouslySetInnerHTML={{ __html: svg }} /> : <div className="skeleton h-80 w-full" />}
         </div>
       </div>
-      <div className="space-y-4">
-        <section className="rounded-2xl border border-line bg-card p-4">
+      <div className="space-y-3">
+        <section className="os-card p-4">
           <div className="flex items-center justify-between">
             <h2 className="font-semibold">Match score</h2>
             <span className="text-2xl font-semibold text-accent">{String(record.matchScore)}%</span>
           </div>
           <p className="mt-2 text-sm text-muted">{pipeline.templateReason}</p>
           {record.usedFallback ? (
-            <p className="mt-2 text-sm text-amber-800">
+            <p className="mt-2 text-sm text-muted">
               Conservative fallback: {(record.fallbackNotes as string[] | undefined)?.join(" ")}
             </p>
           ) : null}
         </section>
 
-        <section className="rounded-2xl border border-line bg-card p-4">
+        <section className="os-card p-4">
           <h2 className="font-semibold">Quality gates</h2>
           <ul className="mt-3 space-y-2">
             {(pipeline.gates ?? []).map((gate) => (
-              <li key={gate.id} className="rounded-xl border border-line px-3 py-2 text-sm">
+              <li key={gate.id} className="rounded-lg border border-line px-3 py-2 text-sm">
                 <div className="flex items-center justify-between gap-2">
                   <span>{gate.label}</span>
-                  <span className={gate.ok ? "text-accent" : "text-red-700"}>{gate.ok ? "Pass" : "Fail"}</span>
+                  {gate.ok ? <span className="success-chip">Pass</span> : <span className="danger-text font-semibold">Fail</span>}
                 </div>
                 <p className="mt-1 text-xs text-muted">{gate.detail}</p>
               </li>
@@ -132,7 +145,7 @@ export default function ResultPage() {
           </p>
         </section>
 
-        <section className="rounded-2xl border border-line bg-card p-4">
+        <section className="os-card p-4">
           <h2 className="font-semibold">Keywords</h2>
           <p className="mt-2 text-xs text-muted">Missing keywords are suggestions only. They are never inserted as claims.</p>
           <div className="mt-2 flex flex-wrap gap-1">
@@ -144,7 +157,7 @@ export default function ResultPage() {
           </div>
           <div className="mt-2 flex flex-wrap gap-1">
             {(keywords.missing ?? []).map((item) => (
-              <span key={item} className="rounded-full bg-stone-100 px-2 py-1 text-xs text-muted">
+              <span key={item} className="rounded-full bg-[var(--chip)] px-2 py-1 text-xs text-muted">
                 {item}
               </span>
             ))}
@@ -154,10 +167,10 @@ export default function ResultPage() {
           ) : null}
         </section>
 
-        <section className="rounded-2xl border border-line bg-card p-4">
+        <section className="os-card p-4">
           <h2 className="font-semibold">Template and sections</h2>
           <select
-            className="mt-2 w-full rounded-lg border border-line px-3 py-2 text-sm"
+            className="os-input mt-2"
             value={String(record.templateId)}
             onChange={(event) => void patch({ templateId: event.target.value })}
           >
@@ -212,28 +225,24 @@ export default function ResultPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-line bg-card p-4">
+        <section className="os-card p-4">
           <h2 className="font-semibold">Regenerate a section</h2>
           <div className="mt-2 flex flex-wrap gap-2">
             {(["summary", "experience", "projects", "skills"] as const).map((section) => (
-              <button
-                key={section}
-                className="rounded-full border border-line px-3 py-1 text-sm"
-                onClick={() => void regenerate(section)}
-              >
+              <button key={section} className="os-btn-secondary" onClick={() => void regenerate(section)}>
                 {section}
               </button>
             ))}
           </div>
         </section>
 
-        <section className="rounded-2xl border border-line bg-card p-4">
+        <section className="os-card p-4">
           <h2 className="font-semibold">Edit bullets</h2>
           {resume.experience.map((item, index) => (
             <label key={item.sourceId} className="mt-3 block text-sm">
               {item.heading}
               <textarea
-                className="mt-1 min-h-24 w-full rounded-lg border border-line px-3 py-2"
+                className="os-input mt-1 min-h-24"
                 value={item.bullets.map((bullet) => bullet.text).join("\n")}
                 onBlur={(event) => {
                   const lines = event.target.value.split("\n").map((line) => line.trim()).filter(Boolean);
@@ -261,24 +270,24 @@ export default function ResultPage() {
           ))}
         </section>
 
-        <section className="rounded-2xl border border-line bg-card p-4">
+        <section className="os-card p-4">
           <h2 className="font-semibold">Cover letter</h2>
           <textarea
-            className="mt-2 min-h-32 w-full rounded-lg border border-line px-3 py-2 text-sm"
+            className="os-input mt-2 min-h-32"
             defaultValue={String(record.coverLetter ?? "")}
             onBlur={(event) => void patch({ coverLetter: event.target.value })}
           />
         </section>
 
         <div className="flex flex-wrap gap-2">
-          <a className="rounded-full bg-accent px-4 py-2 text-sm text-white" href={`/api/resumes/${params.id}/pdf`}>
+          <a className="os-btn" href={`/api/resumes/${params.id}/pdf`}>
             Download PDF
           </a>
-          <a className="rounded-full border border-line px-4 py-2 text-sm" href={`/api/resumes/${params.id}/docx`}>
+          <a className="os-btn-secondary" href={`/api/resumes/${params.id}/docx`}>
             Download DOCX
           </a>
           {jobUrl ? (
-            <a className="rounded-full border border-line px-4 py-2 text-sm" href={jobUrl} target="_blank" rel="noreferrer">
+            <a className="os-btn-secondary" href={jobUrl} target="_blank" rel="noreferrer">
               Apply
             </a>
           ) : null}
