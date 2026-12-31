@@ -47,23 +47,23 @@ export default function AdminMetricsPage() {
         <table className="w-full text-left text-sm">
           <thead>
             <tr>
-              <th className="py-2">When</th>
-              <th>Tokens</th>
-              <th>Repairs</th>
-              <th>Failures</th>
-              <th>Score</th>
-              <th>Stages</th>
+              <th className="py-2 pr-4">When</th>
+              <th className="py-2 pr-4">Tokens</th>
+              <th className="py-2 pr-4">Repairs</th>
+              <th className="py-2 pr-4">Failures</th>
+              <th className="py-2 pr-4">Score</th>
+              <th className="py-2">Stages</th>
             </tr>
           </thead>
           <tbody>
             {metrics.map((row) => (
               <tr key={row.id} className="border-t border-line">
-                <td className="py-2">{new Date(row.createdAt).toLocaleString()}</td>
-                <td>{row.tokensIn + row.tokensOut}</td>
-                <td>{row.repairCount}</td>
-                <td>{row.gateFailures.join(", ") || "none"}</td>
-                <td>{row.scores.average ?? row.scores.match ?? "n/a"}</td>
-                <td>{Object.entries(row.latencyMs).map(([name, ms]) => `${name} ${ms}ms`).join(", ")}</td>
+                <td className="py-2 pr-4">{new Date(row.createdAt).toLocaleString()}</td>
+                <td className="py-2 pr-4">{row.tokensIn + row.tokensOut}</td>
+                <td className="py-2 pr-4">{row.repairCount}</td>
+                <td className="py-2 pr-4">{row.gateFailures.join(", ") || "none"}</td>
+                <td className="py-2 pr-4">{row.scores.average ?? row.scores.match ?? "n/a"}</td>
+                <td className="py-2">{Object.entries(row.latencyMs).map(([name, ms]) => `${name} ${ms}ms`).join(", ")}</td>
               </tr>
             ))}
           </tbody>
