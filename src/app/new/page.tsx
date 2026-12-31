@@ -15,6 +15,9 @@ export default function NewResumePage() {
     breakdown?: string;
     items: Array<{ keyword: string; status: string; evidence: Array<{ label: string }> }>;
   } | null>(null);
+  const [gapSkill, setGapSkill] = useState("");
+  const [gapAnswer, setGapAnswer] = useState("");
+  const [gapNote, setGapNote] = useState("");
 
   async function loadSample(key: string) {
     const res = await fetch("/api/samples");
@@ -129,12 +132,79 @@ export default function NewResumePage() {
           <ul className="mt-3 space-y-2 text-sm">
             {fit.items.map((item) => (
               <li key={item.keyword}>
-                <span className="font-semibold">{item.keyword}</span>
+                {item.status === "gap" ? (
+                  <button type="button" className="font-semibold text-accent" onClick={() => setGapSkill(item.keyword)}>
+                    {item.keyword}
+                  </button>
+                ) : (
+                  <span className="font-semibold">{item.keyword}</span>
+                )}
                 {": "}
-                {item.status === "mapped" ? item.evidence.map((entry) => entry.label).join(", ") : "True gap"}
+                {item.status === "mapped" ? item.evidence.map((entry) => entry.label).join(", ") : "True gap. Click to fill or confirm."}
               </li>
             ))}
           </ul>
+          {gapSkill ? (
+            <div className="mt-4 space-y-2 rounded border border-line p-3">
+              <p className="text-sm font-semibold">Where have you used {gapSkill}?</p>
+              <textarea
+                className="os-input min-h-20"
+                value={gapAnswer}
+                onChange={(event) => setGapAnswer(event.target.value)}
+                aria-label={`Experience with ${gapSkill}`}
+              />
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  className="os-btn"
+                  onClick={() => {
+                    void fetch("/api/gaps", {
+                      method: "POST",
+                      headers: { "content-type": "application/json" },
+                      body: JSON.stringify({ skill: gapSkill, answer: gapAnswer, jdText }),
+                    })
+                      .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
+                      .then(({ ok, data }) => {
+                        if (!ok) {
+                          setGapNote(data.error ?? "Could not save that.");
+                          return;
+                        }
+                        if (data.report) setFit(data.report);
+                        setGapNote("Saved. The fit score was updated from your profile.");
+                        setGapSkill("");
+                        setGapAnswer("");
+                      });
+                  }}
+                >
+                  Save real experience
+                </button>
+                <button
+                  type="button"
+                  className="os-btn-secondary"
+                  onClick={() => {
+                    void fetch("/api/gaps", {
+                      method: "POST",
+                      headers: { "content-type": "application/json" },
+                      body: JSON.stringify({ skill: gapSkill, none: true, jdText }),
+                    })
+                      .then((res) => res.json())
+                      .then((data) => {
+                        if (data.report) setFit(data.report);
+                        setGapNote(
+                          data.resource
+                            ? `Marked as a true gap. A place to learn: ${data.resource.title} (${data.resource.url})`
+                            : "Marked as a true gap.",
+                        );
+                        setGapSkill("");
+                      });
+                  }}
+                >
+                  I have none
+                </button>
+              </div>
+            </div>
+          ) : null}
+          {gapNote ? <p className="mt-2 text-sm text-muted">{gapNote}</p> : null}
         </section>
       ) : null}
     </div>

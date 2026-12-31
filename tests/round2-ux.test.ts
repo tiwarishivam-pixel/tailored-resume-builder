@@ -31,6 +31,9 @@ import { searchJobs } from "../src/lib/jobs/search";
 import { isBlockedSearchHost } from "../src/lib/jobs/blocked";
 import { scoreFit, shortJobTitle, skillMatches } from "../src/lib/fit-score";
 import { rankJobs } from "../src/lib/jobs/rank";
+import { POST as gapsPost } from "../src/app/api/gaps/route";
+import { getPrefs } from "../src/lib/prefs";
+import { getProfile as readProfile } from "../src/lib/store";
 
 describe("round 2 landing", () => {
   it("keeps the marketing page public without opening the signed-in app", () => {
@@ -377,5 +380,39 @@ describe("round 2 unified fit score", () => {
       },
     ]);
     expect(ranked[0]?.why).toMatch(/must-have skills matched/);
+  });
+});
+
+describe("round 2 gap fill", () => {
+  it("records real experience or a true gap without inventing a skill", async () => {
+    const { user, cookie } = await sessionFor("gaps@example.com");
+    await saveProfile(user.id, SAMPLE_PROFILES.fresher.profile);
+    const jd =
+      "Software engineer role. Must have TypeScript, React, SQL, and Kubernetes. You will ship features with the team and write tests.";
+    const empty = await gapsPost(authed("http://localhost:3000/api/gaps", cookie, { skill: "Kubernetes", answer: "", jdText: jd }));
+    expect(empty.status).toBe(400);
+
+    const filled = await gapsPost(
+      authed("http://localhost:3000/api/gaps", cookie, {
+        skill: "Kubernetes",
+        answer: "Deployed a class project on a 3-node Kubernetes cluster.",
+        jdText: jd,
+      }),
+    );
+    const filledData = await filled.json();
+    expect(filled.status).toBe(200);
+    expect(filledData.profile.skills.flatMap((group: { items: string[] }) => group.items)).toContain("Kubernetes");
+    expect(filledData.report.score).toBeGreaterThan(0);
+
+    const none = await gapsPost(
+      authed("http://localhost:3000/api/gaps", cookie, { skill: "Rust", none: true, jdText: jd }),
+    );
+    const noneData = await none.json();
+    expect(none.status).toBe(200);
+    expect(noneData.trueGap).toBe(true);
+    expect(noneData.resource.url).toMatch(/^https:/);
+    expect((await getPrefs(user.id)).trueGaps).toContain("Rust");
+    const profile = await readProfile(user.id);
+    expect(profile.skills.flatMap((group) => group.items).join(" ").toLowerCase()).not.toContain("rust");
   });
 });

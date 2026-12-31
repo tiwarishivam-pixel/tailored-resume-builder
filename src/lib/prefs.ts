@@ -3,6 +3,7 @@ import { sql } from "./db";
 export type UserPrefs = {
   roleTrack?: string;
   paperSize?: "a4" | "letter" | "auto";
+  trueGaps?: string[];
 };
 
 export async function getPrefs(owner: string): Promise<UserPrefs> {

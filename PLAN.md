@@ -180,7 +180,7 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
   - Files: `src/lib/fit-score.ts`, `src/lib/fit-gaps.ts`, `src/lib/mock-llm.ts`, fit/generate/jobs/chat callers
   - Test: Go and C match as whole words; "machine learning" needs majority overlap; the breakdown counts must-haves; a one-paragraph JD yields a short title.
 
-- [ ] 9. Click a gap to fill it
+- [x] 9. Click a gap to fill it
   - Approach: Clicking a missing skill opens one question about real experience. A confirmed answer updates the profile and re-scores. If the user has none, mark it as a true gap and suggest a learning resource. Never invent the skill.
   - Files: `src/app/api/gaps/route.ts`, fit UI on `/new` and jobs, profile store
   - Test: a confirmed skill is added and the score rises; "I have none" records a true gap and returns a resource; an empty answer does not add a claim.
