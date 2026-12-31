@@ -78,7 +78,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `src/lib/llm/provider.ts`, LLM route files
   - Test: 400 is not retried; 429 is retried at most twice.
 
-- [ ] 15. Require a real `TOKEN_ENCRYPTION_KEY` in production
+- [x] 15. Require a real `TOKEN_ENCRYPTION_KEY` in production
   - Approach: Accept 64-char hex or base64 that decodes to 32 bytes. Require the env key in production. Never write a generated key into the database.
   - Files: `src/lib/ingest/crypto.ts`, `.env.example`
   - Test: base64 32-byte key works; production without a key throws; no `app_secrets` insert.

@@ -1,26 +1,23 @@
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
-import { sql } from "../db";
+
+let localKey: Buffer | null = null;
+
+export function decodeEncryptionKey(value: string): Buffer {
+  const trimmed = value.trim();
+  if (/^[0-9a-fA-F]{64}$/.test(trimmed)) return Buffer.from(trimmed, "hex");
+  const decoded = Buffer.from(trimmed, "base64");
+  if (decoded.length === 32) return decoded;
+  throw new Error("TOKEN_ENCRYPTION_KEY must be 32 bytes encoded as hex or base64.");
+}
 
 async function encryptionKey(): Promise<Buffer> {
   const fromEnv = process.env.TOKEN_ENCRYPTION_KEY?.trim();
-  if (fromEnv) {
-    if (/^[0-9a-fA-F]{64}$/.test(fromEnv)) return Buffer.from(fromEnv, "hex");
-    return Buffer.from(fromEnv.padEnd(32, "0").slice(0, 32));
+  if (fromEnv) return decodeEncryptionKey(fromEnv);
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("TOKEN_ENCRYPTION_KEY is required in production.");
   }
-  const rows = await sql<{ value: string }>("select value from app_secrets where name = $1", [
-    "token_encryption_key",
-  ]);
-  if (rows[0]?.value) return Buffer.from(rows[0].value, "hex");
-  const generated = randomBytes(32);
-  await sql(
-    `insert into app_secrets (name, value) values ($1, $2)
-     on conflict (name) do nothing`,
-    ["token_encryption_key", generated.toString("hex")],
-  );
-  const stored = await sql<{ value: string }>("select value from app_secrets where name = $1", [
-    "token_encryption_key",
-  ]);
-  return Buffer.from(stored[0]?.value ?? generated.toString("hex"), "hex");
+  localKey ??= randomBytes(32);
+  return localKey;
 }
 
 export async function encryptSecret(plain: string): Promise<string> {

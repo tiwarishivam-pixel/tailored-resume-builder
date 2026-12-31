@@ -27,6 +27,7 @@ import { GET as cronGet } from "../src/app/api/cron/alerts/route";
 import { UNTRUSTED_END, UNTRUSTED_RULES, UNTRUSTED_START, wrapUntrusted } from "../src/lib/llm/untrusted";
 import { readFileSync } from "node:fs";
 import { validateAnthropicModels, withLlmRetries } from "../src/lib/llm/provider";
+import { decodeEncryptionKey, decryptSecret, encryptSecret } from "../src/lib/ingest/crypto";
 import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
@@ -53,6 +54,7 @@ afterEach(() => {
     "ANTHROPIC_API_KEY",
     "ANTHROPIC_MODEL_STRONG",
     "ANTHROPIC_MODEL_FAST",
+    "TOKEN_ENCRYPTION_KEY",
   ]) {
     restoreEnv(name);
   }
@@ -520,5 +522,23 @@ describe("LLM retries", () => {
       }),
     ).rejects.toThrow(/rate limited/);
     expect(retries).toBe(3);
+  });
+});
+
+describe("token encryption key", () => {
+  it("accepts a base64 32-byte key and does not store a generated key", async () => {
+    const key = Buffer.alloc(32, 7).toString("base64");
+    expect(decodeEncryptionKey(key).length).toBe(32);
+    process.env.TOKEN_ENCRYPTION_KEY = key;
+    const cipher = await encryptSecret("connector-token");
+    expect(await decryptSecret(cipher)).toBe("connector-token");
+    const rows = await sql<{ name: string }>("select name from app_secrets where name = $1", ["token_encryption_key"]);
+    expect(rows).toEqual([]);
+  });
+
+  it("requires TOKEN_ENCRYPTION_KEY in production", async () => {
+    process.env.NODE_ENV = "production";
+    delete process.env.TOKEN_ENCRYPTION_KEY;
+    await expect(encryptSecret("secret")).rejects.toThrow(/TOKEN_ENCRYPTION_KEY/);
   });
 });
