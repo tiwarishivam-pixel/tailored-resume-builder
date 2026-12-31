@@ -8,6 +8,8 @@ import { analyzeJobDescription } from "@/lib/llm";
 import { writeLetter } from "@/lib/letters";
 import { enforceLlmQuota } from "@/lib/llm/quota";
 
+export const maxDuration = 60;
+
 export async function POST(request: Request) {
   const viewer = await requireViewer(request);
   if (viewer instanceof Response) return viewer;

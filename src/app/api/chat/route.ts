@@ -13,6 +13,8 @@ import { getGenerationProfile } from "@/lib/ingest/store";
 import { activeProvider, llmMode } from "@/lib/llm";
 import { enforceLlmQuota } from "@/lib/llm/quota";
 
+export const maxDuration = 60;
+
 export async function GET(request: Request) {
   const viewer = await requireViewer(request);
   if (viewer instanceof Response) return viewer;

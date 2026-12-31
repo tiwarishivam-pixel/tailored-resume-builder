@@ -6,6 +6,8 @@ import { getResume, updateResume } from "@/lib/store";
 import { enforceLlmQuota } from "@/lib/llm/quota";
 import { z } from "zod";
 
+export const maxDuration = 60;
+
 export async function POST(request: Request) {
   const viewer = await requireViewer(request);
   if (viewer instanceof Response) return viewer;

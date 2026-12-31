@@ -26,7 +26,7 @@ import { getConnector } from "../src/lib/ingest/store";
 import { GET as cronGet } from "../src/app/api/cron/alerts/route";
 import { UNTRUSTED_END, UNTRUSTED_RULES, UNTRUSTED_START, wrapUntrusted } from "../src/lib/llm/untrusted";
 import { readFileSync } from "node:fs";
-import { validateAnthropicModels } from "../src/lib/llm/provider";
+import { validateAnthropicModels, withLlmRetries } from "../src/lib/llm/provider";
 import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
@@ -494,5 +494,31 @@ describe("Anthropic model validation", () => {
     const listed = vi.fn(async () => new Response(JSON.stringify({ id: "claude-sonnet-5-6" }), { status: 200 })) as unknown as typeof fetch;
     process.env.ANTHROPIC_MODEL_FAST = "claude-haiku-5-5";
     await expect(validateAnthropicModels(listed)).resolves.toBeUndefined();
+  });
+});
+
+describe("LLM retries", () => {
+  it("does not retry a 400 and retries a 429 at most twice", async () => {
+    let permanent = 0;
+    await expect(
+      withLlmRetries(async () => {
+        permanent += 1;
+        const error = new Error("bad request") as Error & { status: number };
+        error.status = 400;
+        throw error;
+      }),
+    ).rejects.toThrow(/bad request/);
+    expect(permanent).toBe(1);
+
+    let retries = 0;
+    await expect(
+      withLlmRetries(async () => {
+        retries += 1;
+        const error = new Error("rate limited") as Error & { status: number };
+        error.status = 429;
+        throw error;
+      }),
+    ).rejects.toThrow(/rate limited/);
+    expect(retries).toBe(3);
   });
 });

@@ -73,7 +73,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
 
 ## Medium
 
-- [ ] 14. Tighten LLM retries and set `maxDuration`
+- [x] 14. Tighten LLM retries and set `maxDuration`
   - Approach: Retry at most twice, only on 429 or 5xx, with backoff. Do not fall back on permanent errors. Export `maxDuration` on LLM routes.
   - Files: `src/lib/llm/provider.ts`, LLM route files
   - Test: 400 is not retried; 429 is retried at most twice.

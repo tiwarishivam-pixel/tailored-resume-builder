@@ -72,6 +72,34 @@ function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+export function llmErrorStatus(error: unknown): number | undefined {
+  if (!error || typeof error !== "object") return undefined;
+  const status = (error as { status?: unknown }).status;
+  if (typeof status === "number") return status;
+  const message = error instanceof Error ? error.message : "";
+  const match = message.match(/\((\d{3})\)/);
+  return match ? Number(match[1]) : undefined;
+}
+
+export function isRetryableLlmError(error: unknown): boolean {
+  const status = llmErrorStatus(error);
+  return status === 429 || (status !== undefined && status >= 500);
+}
+
+export async function withLlmRetries<T>(fn: () => Promise<T>): Promise<T> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= 2; attempt += 1) {
+    try {
+      return await fn();
+    } catch (error) {
+      lastError = error;
+      if (!isRetryableLlmError(error) || attempt === 2) throw error;
+      await sleep(400 * 2 ** attempt);
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error("LLM request failed");
+}
+
 function jsonSchemaFromZod(schema: z.ZodType): Record<string, unknown> {
   const format = zodOutputFormat(schema);
   return format.schema as Record<string, unknown>;
@@ -88,9 +116,8 @@ async function completeAnthropic<T>(
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: 25000, maxRetries: 0 });
   const model = anthropicModel(stage);
   const inputSchema = jsonSchemaFromZod(schema);
-  let lastError: unknown;
 
-  for (let attempt = 1; attempt <= 4; attempt += 1) {
+  return withLlmRetries(async () => {
     try {
       const message = await client.messages.create({
         model,
@@ -140,7 +167,7 @@ async function completeAnthropic<T>(
       }
       throw new Error("Claude returned no structured output");
     } catch (error) {
-      lastError = error;
+      if (!isRetryableLlmError(error) && llmErrorStatus(error) !== undefined) throw error;
       try {
         const parsed = await client.messages.parse({
           model,
@@ -161,12 +188,11 @@ async function completeAnthropic<T>(
         });
         if (parsed.parsed_output) return schema.parse(parsed.parsed_output);
       } catch (fallbackError) {
-        lastError = fallbackError;
+        throw fallbackError;
       }
-      await sleep(400 * 2 ** (attempt - 1));
+      throw error;
     }
-  }
-  throw lastError instanceof Error ? lastError : new Error("Anthropic request failed");
+  });
 }
 
 async function completeOpenAiCompatible<T>(
@@ -186,8 +212,7 @@ async function completeOpenAiCompatible<T>(
   const model =
     process.env.OPENAI_MODEL?.trim() || (openai ? "gpt-4o-mini" : "llama-3.3-70b-versatile");
 
-  let lastError: unknown;
-  for (let attempt = 1; attempt <= 4; attempt += 1) {
+  return withLlmRetries(async () => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 25000);
     try {
@@ -209,7 +234,9 @@ async function completeOpenAiCompatible<T>(
         }),
       });
       if (!response.ok) {
-        throw new Error(`LLM request failed (${response.status})`);
+        const error = new Error(`LLM request failed (${response.status})`) as Error & { status: number };
+        error.status = response.status;
+        throw error;
       }
       const payload = (await response.json()) as {
         choices?: Array<{ message?: { content?: string } }>;
@@ -217,14 +244,10 @@ async function completeOpenAiCompatible<T>(
       const content = payload.choices?.[0]?.message?.content;
       if (!content) throw new Error("LLM returned an empty response");
       return schema.parse(JSON.parse(content));
-    } catch (error) {
-      lastError = error;
-      await sleep(400 * 2 ** (attempt - 1));
     } finally {
       clearTimeout(timer);
     }
-  }
-  throw lastError instanceof Error ? lastError : new Error("LLM request failed");
+  });
 }
 
 export async function completeJson<T>(options: {

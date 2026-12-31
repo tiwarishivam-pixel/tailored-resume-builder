@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { activeProvider } from "../llm/provider";
 import { runDemoAgent } from "./demo";
+import { isRetryableLlmError } from "../llm/provider";
 import { UNTRUSTED_RULES, wrapUntrusted } from "../llm/untrusted";
 import { CLAUDE_TOOLS, executeTool } from "./tools";
 import { TOOL_PROGRESS, type AgentSession, type ChatEvent } from "./types";
@@ -63,6 +64,7 @@ export async function runClaudeAgent(
         break;
       } catch (error) {
         lastError = error;
+        if (!isRetryableLlmError(error) || attempt === 3) break;
         await sleep(300 * attempt);
       }
     }

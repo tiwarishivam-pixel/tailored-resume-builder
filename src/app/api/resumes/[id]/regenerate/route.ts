@@ -9,6 +9,8 @@ import { enforceLlmQuota } from "@/lib/llm/quota";
 
 type Params = { params: Promise<{ id: string }> };
 
+export const maxDuration = 60;
+
 export async function POST(request: Request, { params }: Params) {
   const viewer = await requireViewer(request);
   if (viewer instanceof Response) return viewer;
