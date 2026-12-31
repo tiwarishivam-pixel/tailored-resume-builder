@@ -34,6 +34,8 @@ import { POST as passkeyPost } from "../src/app/api/account/passkey/route";
 import { clientIp, cookieSecure } from "../src/lib/auth/request";
 import { sessionCookieHeader } from "../src/lib/auth/csrf";
 import { buildCsp } from "../src/lib/csp";
+import { validateEnv } from "../src/lib/env";
+import { redact } from "../src/lib/log";
 import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
@@ -682,5 +684,25 @@ describe("CSP and published identity", () => {
     expect(proxy).toContain("CURSOR_APP_ID");
     expect(proxy).not.toContain("process.env.VERCEL");
     expect(config).not.toContain("Content-Security-Policy");
+  });
+});
+
+describe("environment validation and logging", () => {
+  it("fails closed in production without AUTH_SECRET and allows demo without keys", () => {
+    expect(() =>
+      validateEnv({
+        NODE_ENV: "production",
+        ANTHROPIC_API_KEY: "live-key",
+      }),
+    ).toThrow(/AUTH_SECRET/);
+    expect(() => validateEnv({ NODE_ENV: "test" })).not.toThrow();
+  });
+
+  it("redacts secret fields in structured logs", () => {
+    expect(redact({ password: "hunter2", email: "pat@example.com", nested: { token: "abc" } })).toEqual({
+      password: "[redacted]",
+      email: "pat@example.com",
+      nested: { token: "[redacted]" },
+    });
   });
 });

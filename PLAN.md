@@ -118,7 +118,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `package.json`, `package-lock.json`, passkey and auth call sites
   - Test: `npm audit --omit=dev` is clean; existing auth and passkey tests still pass.
 
-- [ ] 23. Validate env at startup and add structured error logging
+- [x] 23. Validate env at startup and add structured error logging
   - Approach: Zod env schema, strict in production and relaxed in demo. Log errors as JSON. Send to Sentry only when `SENTRY_DSN` is set.
   - Files: `src/lib/env.ts`, `src/lib/log.ts`, startup path, `.env.example`
   - Test: production missing `AUTH_SECRET` fails validation; demo without keys passes; logger redacts secrets.
