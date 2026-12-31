@@ -109,12 +109,16 @@ export async function updateUser(
 
 export async function ensureDemoUser(): Promise<UserRecord> {
   const existing = await getUserById("user:dev");
-  if (existing) return existing;
-  return createUser({
-    id: "user:dev",
-    name: "Demo User",
-    email: "dev@example.com",
-    emailVerified: true,
-    username: "demo",
-  });
+  const user =
+    existing ??
+    (await createUser({
+      id: "user:dev",
+      name: "Demo User",
+      email: "dev@example.com",
+      emailVerified: true,
+      username: "demo",
+    }));
+  const { seedDemoProfile } = await import("../demo-seed");
+  await seedDemoProfile();
+  return user;
 }

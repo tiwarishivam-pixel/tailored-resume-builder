@@ -150,7 +150,7 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
   - Files: `src/app/try/page.tsx`, `src/app/api/try/route.ts`, watermark helper, `src/proxy.ts`, upload parsers
   - Test: unauthenticated try returns a preview; a sixth rapid request from the same IP is limited; a private job URL is rejected; the PDF is watermarked.
 
-- [ ] 3. Pre-seed the demo account
+- [x] 3. Pre-seed the demo account
   - Approach: When the demo user is created or still has an empty profile, save a realistic verified sample profile so demo users can generate immediately. Mark imported facts verified.
   - Files: `src/lib/auth/users.ts`, `src/app/api/account/demo/route.ts`, profile store, `src/lib/samples.ts`
   - Test: a fresh demo login has a named, verified profile with experience or projects, and generate no longer fails for a missing name.

@@ -8,6 +8,10 @@ import { POST as tryPost } from "../src/app/api/try/route";
 import { GET as tryPdf } from "../src/app/api/try/[token]/pdf/route";
 import { SAMPLE_JDS, SAMPLE_PROFILES } from "../src/lib/samples";
 import { watermarkPdf } from "../src/lib/try-sandbox";
+import { POST as demoPost } from "../src/app/api/account/demo/route";
+import { getGenerationProfile, listFacts } from "../src/lib/ingest/store";
+import { getProfile } from "../src/lib/store";
+import { POST as generatePost } from "../src/app/api/generate/route";
 
 describe("round 2 landing", () => {
   it("keeps the marketing page public without opening the signed-in app", () => {
@@ -124,5 +128,48 @@ describe("round 2 try sandbox", () => {
     const extracted = await extractText(new Uint8Array(marked), { mergePages: true });
     const text = Array.isArray(extracted.text) ? extracted.text.join("\n") : String(extracted.text ?? "");
     expect(text).toContain("OneSheet preview");
+  });
+});
+
+describe("round 2 demo seed", () => {
+  it("gives a fresh demo login a verified sample profile that can generate", async () => {
+    const login = await demoPost(
+      new Request("http://localhost:3000/api/account/demo", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: "http://localhost:3000",
+          host: "localhost:3000",
+          cookie: "onesheet_csrf=test-csrf",
+          "x-csrf-token": "test-csrf",
+        },
+        body: "{}",
+      }),
+    );
+    expect(login.status).toBe(200);
+    const profile = await getProfile("user:dev");
+    expect(profile.contact.fullName).toBe("Ananya Sharma");
+    expect(profile.experience.length + profile.projects.length).toBeGreaterThan(1);
+    const facts = await listFacts("user:dev");
+    expect(facts.some((fact) => fact.status === "verified")).toBe(true);
+    const generation = await getGenerationProfile("user:dev");
+    expect(generation.contact.fullName).toBe("Ananya Sharma");
+
+    const cookie = login.headers.get("set-cookie") ?? "";
+    const session = cookie.match(/onesheet_session=([^;]+)/)?.[1] ?? "";
+    const generated = await generatePost(
+      new Request("http://localhost:3000/api/generate", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: "http://localhost:3000",
+          host: "localhost:3000",
+          cookie: `onesheet_session=${session}; onesheet_csrf=test-csrf`,
+          "x-csrf-token": "test-csrf",
+        },
+        body: JSON.stringify({ jdText: SAMPLE_JDS.fresher.text }),
+      }),
+    );
+    expect(generated.status).toBe(200);
   });
 });
