@@ -6,6 +6,21 @@ export function smtpConfigured(): boolean {
   return Boolean(process.env.SMTP_HOST?.trim() && process.env.SMTP_FROM?.trim());
 }
 
+export function authPreviewAllowed(): boolean {
+  return process.env.NODE_ENV !== "production" && process.env.ALLOW_AUTH_PREVIEW === "true";
+}
+
+export function productionMailUnavailable(): boolean {
+  return process.env.NODE_ENV === "production" && !smtpConfigured();
+}
+
+export function publicMailPayload(mail: { delivered: boolean; preview?: string }): { ok: true; preview?: string } {
+  if (authPreviewAllowed() && !mail.delivered && mail.preview) {
+    return { ok: true, preview: mail.preview };
+  }
+  return { ok: true };
+}
+
 export async function sendMail(input: {
   userId?: string;
   email: string;

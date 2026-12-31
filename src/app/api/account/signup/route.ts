@@ -2,7 +2,7 @@ import { privateJson } from "@/lib/auth";
 import { writeAudit } from "@/lib/auth/audit";
 import { guardPost, appUrl } from "@/lib/auth/http";
 import { isBreachedPassword } from "@/lib/auth/hibp";
-import { sendMail } from "@/lib/auth/mail";
+import { productionMailUnavailable, publicMailPayload, sendMail } from "@/lib/auth/mail";
 import { hashPassword, passwordIssues } from "@/lib/auth/password";
 import { consumeRateLimit } from "@/lib/auth/rate-limit";
 import { clientIp } from "@/lib/auth/request";
@@ -26,6 +26,9 @@ export async function POST(request: Request) {
   } catch (error) {
     return privateJson({ error: error instanceof Error ? error.message : "Password check failed." }, 503);
   }
+  if (productionMailUnavailable()) {
+    return privateJson({ error: "Email delivery is not configured." }, 503);
+  }
   if (await getUserByEmail(parsed.data.email)) {
     return privateJson({ error: "An account with that email already exists." }, 409);
   }
@@ -46,6 +49,6 @@ export async function POST(request: Request) {
   return privateJson({
     ok: true,
     needsVerification: true,
-    preview: mail.delivered ? undefined : mail.preview,
+    preview: publicMailPayload(mail).preview,
   });
 }

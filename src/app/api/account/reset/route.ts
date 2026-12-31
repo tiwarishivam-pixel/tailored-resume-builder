@@ -1,7 +1,7 @@
 import { privateJson } from "@/lib/auth";
 import { appUrl, guardPost } from "@/lib/auth/http";
 import { isBreachedPassword } from "@/lib/auth/hibp";
-import { sendMail } from "@/lib/auth/mail";
+import { productionMailUnavailable, publicMailPayload, sendMail } from "@/lib/auth/mail";
 import { hashPassword, passwordIssues } from "@/lib/auth/password";
 import { consumeRateLimit } from "@/lib/auth/rate-limit";
 import { clientIp } from "@/lib/auth/request";
@@ -42,6 +42,9 @@ export async function POST(request: Request) {
   if (!parsed.success) return privateJson({ error: "Enter a valid email." }, 400);
   const limited = await consumeRateLimit(`reset-send:${parsed.data.email}:${clientIp(request)}`, 5);
   if (!limited.ok) return privateJson({ error: limited.error }, 429);
+  if (productionMailUnavailable()) {
+    return privateJson({ error: "Email delivery is not configured." }, 503);
+  }
   const user = await getUserByEmail(parsed.data.email);
   if (!user) return privateJson({ ok: true });
   const token = await issueToken(user.email, "reset", 30 * 60 * 1000);
@@ -52,5 +55,5 @@ export async function POST(request: Request) {
     subject: "Reset your OneSheet password",
     body: `Reset your password with this single-use link:\n${link}\nIt expires in 30 minutes.`,
   });
-  return privateJson({ ok: true, preview: mail.delivered ? undefined : mail.preview });
+  return privateJson(publicMailPayload(mail));
 }

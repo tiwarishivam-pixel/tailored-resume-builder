@@ -1,0 +1,72 @@
+import { afterEach, describe, expect, it } from "vitest";
+import { POST as magicPost } from "../src/app/api/account/magic/route";
+import { POST as resetPost } from "../src/app/api/account/reset/route";
+import { createUser } from "../src/lib/auth/users";
+
+const originalEnv = { ...process.env };
+
+afterEach(() => {
+  process.env.NODE_ENV = originalEnv.NODE_ENV;
+  process.env.ALLOW_AUTH_PREVIEW = originalEnv.ALLOW_AUTH_PREVIEW;
+  process.env.SMTP_HOST = originalEnv.SMTP_HOST;
+  process.env.SMTP_FROM = originalEnv.SMTP_FROM;
+});
+
+function csrfRequest(url: string, body: unknown) {
+  return new Request(url, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      origin: "http://localhost:3000",
+      host: "localhost:3000",
+      cookie: "onesheet_csrf=test-csrf",
+      "x-csrf-token": "test-csrf",
+    },
+    body: JSON.stringify(body),
+  });
+}
+
+describe("magic link and reset previews", () => {
+  it("returns the same response for missing and existing emails when preview is off", async () => {
+    process.env.NODE_ENV = "test";
+    delete process.env.ALLOW_AUTH_PREVIEW;
+    delete process.env.SMTP_HOST;
+    await createUser({ name: "Pat", email: "pat-preview@example.com", emailVerified: true });
+
+    const missing = await magicPost(csrfRequest("http://localhost:3000/api/account/magic", { email: "nobody-preview@example.com" }));
+    const existing = await magicPost(csrfRequest("http://localhost:3000/api/account/magic", { email: "pat-preview@example.com" }));
+    expect(missing.status).toBe(200);
+    expect(existing.status).toBe(200);
+    expect(await missing.json()).toEqual({ ok: true });
+    expect(await existing.json()).toEqual({ ok: true });
+
+    const resetMissing = await resetPost(csrfRequest("http://localhost:3000/api/account/reset", { email: "nobody-preview@example.com" }));
+    const resetExisting = await resetPost(csrfRequest("http://localhost:3000/api/account/reset", { email: "pat-preview@example.com" }));
+    expect(await resetMissing.json()).toEqual({ ok: true });
+    expect(await resetExisting.json()).toEqual({ ok: true });
+  });
+
+  it("includes a preview only outside production when ALLOW_AUTH_PREVIEW is true", async () => {
+    process.env.NODE_ENV = "test";
+    process.env.ALLOW_AUTH_PREVIEW = "true";
+    delete process.env.SMTP_HOST;
+    await createUser({ name: "Kim", email: "kim-preview@example.com", emailVerified: true });
+    const response = await magicPost(csrfRequest("http://localhost:3000/api/account/magic", { email: "kim-preview@example.com" }));
+    const payload = await response.json();
+    expect(payload.ok).toBe(true);
+    expect(String(payload.preview)).toContain("/magic?email=");
+  });
+
+  it("fails closed in production when SMTP is unset and never returns a link", async () => {
+    process.env.NODE_ENV = "production";
+    process.env.ALLOW_AUTH_PREVIEW = "true";
+    delete process.env.SMTP_HOST;
+    delete process.env.SMTP_FROM;
+    await createUser({ name: "Lee", email: "lee-preview@example.com", emailVerified: true });
+    const response = await magicPost(csrfRequest("http://localhost:3000/api/account/magic", { email: "lee-preview@example.com" }));
+    expect(response.status).toBe(503);
+    const payload = await response.json();
+    expect(payload.preview).toBeUndefined();
+    expect(JSON.stringify(payload)).not.toContain("token=");
+  });
+});

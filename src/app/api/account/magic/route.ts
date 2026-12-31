@@ -1,6 +1,6 @@
 import { privateJson } from "@/lib/auth";
 import { appUrl, guardPost, withSession } from "@/lib/auth/http";
-import { sendMail } from "@/lib/auth/mail";
+import { productionMailUnavailable, publicMailPayload, sendMail } from "@/lib/auth/mail";
 import { consumeRateLimit } from "@/lib/auth/rate-limit";
 import { clientIp, readCookie } from "@/lib/auth/request";
 import { emailOnlySchema, tokenSchema } from "@/lib/auth/schemas";
@@ -35,6 +35,9 @@ export async function POST(request: Request) {
   if (!parsed.success) return privateJson({ error: "Enter a valid email." }, 400);
   const limited = await consumeRateLimit(`magic-send:${parsed.data.email}:${clientIp(request)}`, 5);
   if (!limited.ok) return privateJson({ error: limited.error }, 429);
+  if (productionMailUnavailable()) {
+    return privateJson({ error: "Email delivery is not configured." }, 503);
+  }
   const user = await getUserByEmail(parsed.data.email);
   if (!user) return privateJson({ ok: true });
   const token = await issueToken(user.email, "magic", 15 * 60 * 1000);
@@ -45,5 +48,5 @@ export async function POST(request: Request) {
     subject: "Your OneSheet sign-in link",
     body: `Sign in with this single-use link:\n${link}\nIt expires in 15 minutes.`,
   });
-  return privateJson({ ok: true, preview: mail.delivered ? undefined : mail.preview });
+  return privateJson(publicMailPayload(mail));
 }

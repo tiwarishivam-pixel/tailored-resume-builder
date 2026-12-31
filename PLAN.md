@@ -4,7 +4,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
 
 ## Critical
 
-- [ ] 1. Stop magic-link and reset preview leaks
+- [x] 1. Stop magic-link and reset preview leaks
   - Approach: Return the same `{ ok: true }` whether or not the email exists. Include a mailbox preview only when `NODE_ENV` is not production and `ALLOW_AUTH_PREVIEW=true`. In production, never return the link. If SMTP is unset in production, fail closed with 503 and do not issue a usable public preview.
   - Files: `src/lib/auth/mail.ts`, `src/app/api/account/magic/route.ts`, `src/app/api/account/reset/route.ts`, signup/verify callers if they also return preview, `.env.example`, `README.md`
   - Test: preview is omitted unless the dev flag is on; missing and existing emails get the same JSON shape; production path does not include the token.

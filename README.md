@@ -36,7 +36,7 @@ OpenAI-compatible providers stay optional through `OPENAI_API_KEY` or `GROQ_API_
 
 OneSheet uses Auth.js (NextAuth v5) with database sessions. Passwords are hashed with Argon2id. Sessions live in httpOnly, SameSite=Lax cookies and rotate on login. Published private or team apps can still map a Grok Bot viewer onto an account. Locally, PGlite is used when `DATABASE_URL` is unset.
 
-Sign in with email and password, a magic link, Google, GitHub, LinkedIn, or a passkey. New passwords are checked with the Have I Been Pwned (HIBP) Pwned Passwords k-anonymity range API at `https://api.pwnedpasswords.com/range/{first5sha1}`. Only the first five characters of the SHA-1 hash are sent. Demo mode still works without OAuth, SMTP, or model keys: use Continue with the demo account. Without SMTP, verification, reset, magic-link, and digest messages are stored in the in-app mailbox and shown on the page.
+Sign in with email and password, a magic link, Google, GitHub, LinkedIn, or a passkey. New passwords are checked with the Have I Been Pwned (HIBP) Pwned Passwords k-anonymity range API at `https://api.pwnedpasswords.com/range/{first5sha1}`. Only the first five characters of the SHA-1 hash are sent. Demo mode still works without OAuth, SMTP, or model keys: use Continue with the demo account. Without SMTP, verification, reset, magic-link, and digest messages are stored in the in-app mailbox. API responses include those links only outside production when `ALLOW_AUTH_PREVIEW=true`. Production fails closed if SMTP is unset.
 
 Connector tokens are encrypted at rest with AES-256-GCM. Set `TOKEN_ENCRYPTION_KEY` in production. Revoke or disconnect a source from Settings.
 
