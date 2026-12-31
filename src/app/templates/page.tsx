@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/page-header";
+import { EmptyState } from "@/components/empty-state";
 
 type TemplateCard = {
   id: string;
@@ -44,7 +45,7 @@ export default function TemplatesPage() {
         description={`${templates.length || "ATS-safe"} layouts. Switching a template keeps the content and changes only the layout.`}
       />
       <section className="os-card flex flex-wrap gap-2 p-4">
-        <select className="os-input max-w-48" value={domain} onChange={(e) => setDomain(e.target.value)}>
+        <select className="os-input max-w-48" value={domain} onChange={(e) => setDomain(e.target.value)} aria-label="Domain">
           <option value="all">All domains</option>
           <option value="engineering">Engineering</option>
           <option value="data">Data</option>
@@ -54,7 +55,7 @@ export default function TemplatesPage() {
           <option value="operations">Operations</option>
           <option value="research">Research</option>
         </select>
-        <select className="os-input max-w-48" value={experience} onChange={(e) => setExperience(e.target.value)}>
+        <select className="os-input max-w-48" value={experience} onChange={(e) => setExperience(e.target.value)} aria-label="Experience level">
           <option value="all">All levels</option>
           <option value="fresher">Fresher</option>
           <option value="experienced">Experienced</option>
@@ -72,6 +73,9 @@ export default function TemplatesPage() {
               </article>
             ))
           : null}
+        {!loading && filtered.length === 0 ? (
+          <EmptyState title="No templates match" body="Clear a filter to see the full template gallery." />
+        ) : null}
         {filtered.map((item) => (
           <article key={item.id} className="os-card overflow-hidden">
             <div className="h-36 border-b border-line bg-[var(--input)] p-4">

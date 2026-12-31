@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/page-header";
+import { EmptyState } from "@/components/empty-state";
 
 type Row = {
   id: string;
@@ -53,9 +54,15 @@ export default function HistoryPage() {
           ))
         : null}
       {!loading && rows.length === 0 ? (
-        <section className="os-card p-4">
-          <p className="text-sm text-muted">No tailored resumes yet.</p>
-        </section>
+        <EmptyState
+          title="No tailored resumes yet"
+          body="Paste a job description or pick a role from Jobs. The first resume takes about a minute."
+          action={
+            <Link href="/new" className="os-btn">
+              Tailor a job
+            </Link>
+          }
+        />
       ) : null}
       <div className="space-y-3">
         {rows.map((row) => (

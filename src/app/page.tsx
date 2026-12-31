@@ -29,7 +29,7 @@ const FAQ = [
   },
   {
     q: "Where do job listings come from?",
-    a: "Public Greenhouse, Lever, and Ashby boards, plus Adzuna or JSearch when those keys are set. We do not scrape Naukri, Internshala, or LinkedIn.",
+    a: "Public Greenhouse, Lever, and Ashby boards, plus Adzuna or JSearch when those keys are set. We do not scrape Naukri, Internshala, or other closed job boards.",
   },
   {
     q: "Who can see my resume?",

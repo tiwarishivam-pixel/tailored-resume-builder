@@ -215,7 +215,7 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
   - Files: `src/components/app-shell.tsx`, `src/app/applications/page.tsx`, `src/app/r/[id]/page.tsx`, CSS
   - Test: mobile nav lists the four destinations; tracker exposes move buttons; preview markup includes zoom controls.
 
-- [ ] 16. Empty states, skeletons, hints, and accessibility
+- [x] 16. Empty states, skeletons, hints, and accessibility
   - Approach: Add empty states, skeletons, and first-run hints on every main page. Keyboard navigation, visible focus rings, aria labels, and contrast meet the existing LinkedIn-style UI.
   - Files: main pages, `src/app/globals.css`, shared empty and skeleton components
   - Test: main pages include empty or hint copy; interactive controls have labels; focus styles exist; contrast helper still meets 4.5:1.

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { PageHeader } from "@/components/page-header";
 import { GenerateProgressList } from "@/components/generate-progress";
+import { FirstRunHint } from "@/components/empty-state";
 import { streamGenerate, type GenerateProgress } from "@/lib/generate-client";
 
 export default function NewResumePage() {
@@ -84,6 +85,7 @@ export default function NewResumePage() {
         title="Tailor to a job"
         description="The pipeline analyzes the job description, maps evidence, writes only selected items, then runs quality gates."
       />
+      <FirstRunHint>Paste a job description, or start with a sample. Your text stays here if a generate run fails.</FirstRunHint>
       <section className="os-card space-y-4 p-4">
         <div className="flex flex-wrap gap-2">
           <button onClick={() => loadSample("fresher")} className="os-btn-secondary">

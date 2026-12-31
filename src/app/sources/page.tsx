@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { PageHeader } from "@/components/page-header";
+import { FirstRunHint } from "@/components/empty-state";
 
 type PickerItem = { id: string; title: string };
 
@@ -161,6 +162,7 @@ function SourcesPage() {
         title="Import more"
         description="Optional connectors. Each one is read-only, asks for consent, and can be disconnected in one click. Quick Start is enough if you already have a resume."
       />
+      <FirstRunHint>Connect only what you want. You can disconnect any source later without losing verified facts.</FirstRunHint>
       {status ? <p className="text-sm text-accent">{status}</p> : null}
       {error ? <p className="text-sm danger-text">{error}</p> : null}
 

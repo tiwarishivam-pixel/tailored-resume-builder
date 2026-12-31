@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/page-header";
+import { EmptyState, PageSkeleton } from "@/components/empty-state";
 
 const COLUMNS = ["saved", "applied", "interview", "offer", "rejected"] as const;
 
@@ -37,6 +38,7 @@ export default function ApplicationsPage() {
   const [stats, setStats] = useState<Stats>({ templates: [], versions: [] });
   const [drafts, setDrafts] = useState<Array<{ id: string; title: string; company: string; draft: string }>>([]);
   const [copied, setCopied] = useState("");
+  const [loading, setLoading] = useState(true);
 
   async function load() {
     const res = await fetch("/api/applications");
@@ -45,6 +47,7 @@ export default function ApplicationsPage() {
     setFollowUps(data.followUps ?? []);
     setStats(data.stats ?? { templates: [], versions: [] });
     setDrafts(data.drafts ?? []);
+    setLoading(false);
   }
 
   useEffect(() => {
@@ -57,8 +60,9 @@ export default function ApplicationsPage() {
         setFollowUps(data.followUps ?? []);
         setStats(data.stats ?? { templates: [], versions: [] });
         setDrafts(data.drafts ?? []);
+        setLoading(false);
       })
-      .catch(() => undefined);
+      .catch(() => setLoading(false));
     return () => {
       cancelled = true;
     };
@@ -98,6 +102,13 @@ export default function ApplicationsPage() {
   return (
     <div className="space-y-3">
       <PageHeader title="Applications" description="Track saved roles, interviews, offers, and follow-up dates." />
+      {loading ? <PageSkeleton /> : null}
+      {!loading && rows.length === 0 ? (
+        <EmptyState
+          title="No applications yet"
+          body="Save a role from Jobs, then record the outcome here. Follow-up drafts appear after seven days."
+        />
+      ) : null}
       {stats.templates.length || stats.versions.length ? (
         <section className="os-card p-4">
           <h2 className="font-semibold">What earned a callback</h2>

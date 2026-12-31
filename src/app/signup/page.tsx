@@ -31,9 +31,18 @@ export default function SignUpPage() {
       <section className="os-card p-5">
         <h1 className="text-xl font-semibold">Create an account</h1>
         <form className="mt-4 space-y-3" onSubmit={(event) => void submit(event)}>
-          <input className="os-input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" />
-          <input className="os-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
-          <input className="os-input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" />
+          <label className="block text-sm">
+            Name
+            <input className="os-input mt-1" value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" />
+          </label>
+          <label className="block text-sm">
+            Email
+            <input className="os-input mt-1" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
+          </label>
+          <label className="block text-sm">
+            Password
+            <input className="os-input mt-1" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" />
+          </label>
           <button className="os-btn w-full" type="submit">
             Create account
           </button>

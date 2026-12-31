@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { PageHeader } from "@/components/page-header";
+import { EmptyState } from "@/components/empty-state";
 
 export default function AtsPage() {
   const [result, setResult] = useState<{
@@ -30,16 +31,23 @@ export default function AtsPage() {
     <div className="space-y-3">
       <PageHeader title="ATS checker" description="Upload a PDF or DOCX and see the text and fields an ATS can read." />
       <section className="os-card p-4">
-        <input
-          type="file"
-          accept=".pdf,.docx,application/pdf"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) void upload(file);
-          }}
-        />
+        <label className="block text-sm">
+          Resume file
+          <input
+            className="mt-1 block"
+            type="file"
+            accept=".pdf,.docx,application/pdf"
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (file) void upload(file);
+            }}
+          />
+        </label>
         {error ? <p className="mt-2 text-sm text-[var(--danger)]">{error}</p> : null}
       </section>
+      {!result ? (
+        <EmptyState title="No file checked yet" body="Upload a PDF or DOCX to see which fields an ATS can read." />
+      ) : null}
       {result ? (
         <>
           <section className="os-card p-4">

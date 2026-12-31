@@ -45,6 +45,7 @@ import { scanResume } from "../src/lib/recruiter-scan";
 import { GET as applicationsGet, POST as applicationsPost } from "../src/app/api/applications/route";
 import { callbackStats, followUpDraft } from "../src/lib/follow-up";
 import { insertResume } from "../src/lib/store";
+import { contrastRatio, THEME_CONTRAST_PAIRS } from "../src/lib/contrast";
 
 describe("round 2 landing", () => {
   it("keeps the marketing page public without opening the signed-in app", () => {
@@ -677,5 +678,42 @@ describe("round 2 mobile", () => {
     expect(preview).toContain("Zoom in");
     expect(preview).toContain("onTouchMove");
     expect(readFileSync("src/app/globals.css", "utf8")).toContain("min-height: 44px");
+  });
+});
+
+describe("round 2 empty states and accessibility", () => {
+  it("adds empty or hint copy, labels, focus styles, and contrast", () => {
+    const pages = [
+      "src/app/home/page.tsx",
+      "src/app/jobs/page.tsx",
+      "src/app/history/page.tsx",
+      "src/app/applications/page.tsx",
+      "src/app/interview/page.tsx",
+      "src/app/alerts/page.tsx",
+      "src/app/versions/page.tsx",
+      "src/app/ats/page.tsx",
+      "src/app/templates/page.tsx",
+      "src/app/new/page.tsx",
+      "src/app/start/page.tsx",
+      "src/app/profile/page.tsx",
+      "src/app/sources/page.tsx",
+      "src/app/review/page.tsx",
+      "src/app/settings/page.tsx",
+      "src/components/chat-app.tsx",
+      "src/app/page.tsx",
+      "src/app/try/page.tsx",
+    ];
+    for (const file of pages) {
+      const text = readFileSync(file, "utf8");
+      expect(text, file).toMatch(/EmptyState|FirstRunHint|No |Paste |Upload |Try it free|FAQ|skeleton|PageSkeleton/);
+      expect(text, file).not.toMatch(/[—–]/);
+    }
+    expect(readFileSync("src/app/signin/page.tsx", "utf8")).toContain("Email");
+    expect(readFileSync("src/app/jobs/page.tsx", "utf8")).toContain('aria-label="Role"');
+    expect(readFileSync("src/components/app-shell.tsx", "utf8")).toContain("Skip to content");
+    expect(readFileSync("src/app/globals.css", "utf8")).toContain(":focus-visible");
+    for (const pair of THEME_CONTRAST_PAIRS) {
+      expect(contrastRatio(pair.fg, pair.bg), pair.name).toBeGreaterThanOrEqual(4.5);
+    }
   });
 });

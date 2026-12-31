@@ -58,6 +58,9 @@ export default function PublicProfilePage() {
       </section>
       <section className="os-card p-5">
         <h2 className="font-semibold">Projects</h2>
+        {(data.profile.projects ?? []).length === 0 ? (
+          <p className="mt-2 text-sm text-muted">No public projects on this profile yet.</p>
+        ) : null}
         {(data.profile.projects ?? []).map((project) => (
           <div key={project.name} className="mt-3">
             <p className="font-semibold">{project.name}</p>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/page-header";
+import { FirstRunHint } from "@/components/empty-state";
 
 type Fact = {
   id: string;
@@ -116,6 +117,7 @@ export default function ReviewPage() {
           </div>
         }
       />
+      <FirstRunHint>Verify a fact only if it is true. Rejected facts stay out of generated resumes.</FirstRunHint>
       {error ? <p className="text-sm danger-text">{error}</p> : null}
       {loading ? (
         <section className="os-card space-y-2 p-4">

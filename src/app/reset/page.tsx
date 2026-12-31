@@ -50,14 +50,20 @@ function ResetForm() {
         <h1 className="text-xl font-semibold">Reset password</h1>
         {!token ? (
           <form className="mt-4 space-y-3" onSubmit={(event) => void requestLink(event)}>
-            <input className="os-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
+            <label className="block text-sm">
+              Email
+              <input className="os-input mt-1" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
+            </label>
             <button className="os-btn" type="submit">
               Send reset link
             </button>
           </form>
         ) : (
           <form className="mt-4 space-y-3" onSubmit={(event) => void finish(event)}>
-            <input className="os-input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="New password" />
+            <label className="block text-sm">
+              New password
+              <input className="os-input mt-1" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="New password" />
+            </label>
             <button className="os-btn" type="submit">
               Save password
             </button>

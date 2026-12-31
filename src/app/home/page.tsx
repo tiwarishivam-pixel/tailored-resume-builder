@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { EmptyState } from "@/components/empty-state";
 
 type ResumeRow = { id: string; title: string; company: string; matchScore: number };
 
@@ -92,7 +93,11 @@ export default function HomePage() {
             See all
           </Link>
         </div>
-        {resumes.length === 0 && !loading ? <p className="mt-3 text-sm text-muted">No tailored resumes yet.</p> : null}
+        {resumes.length === 0 && !loading ? (
+          <div className="mt-3">
+            <EmptyState title="No tailored resumes yet" body="Open Jobs or paste a description to make your first one-page resume." />
+          </div>
+        ) : null}
         <div className="mt-3 space-y-2">
           {resumes.map((resume) => (
             <Link key={resume.id} href={`/r/${resume.id}`} className="block rounded-lg border border-line px-3 py-2">

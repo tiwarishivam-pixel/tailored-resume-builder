@@ -96,6 +96,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen pb-16 md:pb-0">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <header className="sticky top-0 z-30 border-b border-line bg-[var(--nav)]">
           <div className="mx-auto flex max-w-[1128px] items-center gap-3 px-3 py-1.5">
             <Link href="/home" className="flex items-center gap-2 pr-2">
@@ -199,7 +202,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </aside>
 
-          <main className="min-w-0">{children}</main>
+          <main id="main" className="min-w-0" tabIndex={-1}>
+            {children}
+          </main>
 
           {hideDefaultRail ? null : (
             <aside className="hidden lg:block">

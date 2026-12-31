@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { PageSkeleton } from "@/components/empty-state";
 
 type RankedJob = {
   id: string;
@@ -257,6 +258,11 @@ export function ChatApp() {
           </p>
         </div>
 
+        {!ready ? (
+          <div className="px-4 pt-4">
+            <PageSkeleton rows={2} />
+          </div>
+        ) : null}
         {ready && !profileName ? (
           <div className="mx-4 mt-4 rounded-lg border border-line bg-accent-soft p-4 text-sm">
             <p className="font-semibold">Set up your profile once.</p>

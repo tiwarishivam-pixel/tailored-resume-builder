@@ -8,6 +8,7 @@ import { emptyProfile, type Profile } from "@/lib/schema";
 import { StudentBoost } from "@/components/student-boost";
 import { GenerateProgressList } from "@/components/generate-progress";
 import { streamGenerate, type GenerateProgress } from "@/lib/generate-client";
+import { FirstRunHint } from "@/components/empty-state";
 
 export default function StartPage() {
   const router = useRouter();
@@ -82,6 +83,7 @@ export default function StartPage() {
         title="Quick Start"
         description="Upload a resume, paste the job, check the facts, and generate one page. Connectors can wait."
       />
+      <FirstRunHint>This is the fastest path. Upload a resume, paste the job, then confirm the facts on this screen.</FirstRunHint>
       <section className="os-card space-y-3 p-4">
         <p className="text-sm font-semibold">What kind of role are you aiming for?</p>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Role track">

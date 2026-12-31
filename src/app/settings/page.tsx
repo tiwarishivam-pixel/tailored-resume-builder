@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { startRegistration } from "@simplewebauthn/browser";
 import { PageHeader } from "@/components/page-header";
 import { ThemePreferenceControl } from "@/components/theme-toggle";
+import { PageSkeleton } from "@/components/empty-state";
 
 type AccountPayload = {
   user: { name: string; email: string; username: string | null; totpEnabled: boolean; hasPassword: boolean } | null;
@@ -235,10 +236,17 @@ export default function SettingsPage() {
   return (
     <div className="space-y-3">
       <PageHeader title="Settings" description="Account, security, connected sources, and privacy." />
+      {!data ? <PageSkeleton rows={2} /> : null}
       <section className="os-card space-y-3 p-4">
         <h2 className="font-semibold">Profile</h2>
-        <input className="os-input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" />
-        <input className="os-input" value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Username" />
+        <label className="block text-sm">
+          Name
+          <input className="os-input mt-1" value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" />
+        </label>
+        <label className="block text-sm">
+          Username
+          <input className="os-input mt-1" value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Username" />
+        </label>
         <p className="text-sm text-muted">{data?.user?.email}</p>
         <button className="os-btn" type="button" onClick={() => void saveProfile()}>
           Save profile

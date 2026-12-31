@@ -131,7 +131,7 @@ export default function JobsPage() {
       <section className="os-card p-4">
         <h1 className="text-xl font-semibold">Jobs</h1>
         <p className="mt-1 text-sm text-muted">
-          {boardCount || "Public"} Greenhouse, Lever, and Ashby boards. Ranked against your stored profile. Naukri, Internshala, and LinkedIn are not scraped.
+          {boardCount || "Public"} Greenhouse, Lever, and Ashby boards. Ranked against your stored profile. Naukri, Internshala, and other closed job boards are not scraped.
         </p>
         {!aggregators.adzuna || !aggregators.jsearch ? (
           <p className="mt-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
@@ -149,8 +149,8 @@ export default function JobsPage() {
             void search();
           }}
         >
-          <input className="os-input" value={role} onChange={(e) => setRole(e.target.value)} placeholder="Role" />
-          <input className="os-input" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Location" />
+          <input className="os-input" value={role} onChange={(e) => setRole(e.target.value)} placeholder="Role" aria-label="Role" />
+          <input className="os-input" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Location" aria-label="Location" />
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={remote} onChange={(e) => setRemote(e.target.checked)} />
             Remote
@@ -191,7 +191,9 @@ export default function JobsPage() {
                 </div>
               ))
             : null}
-          {!loading && jobs.length === 0 ? <p className="p-4 text-sm text-muted">No jobs matched those filters.</p> : null}
+          {!loading && jobs.length === 0 ? (
+            <p className="p-4 text-sm text-muted">No jobs matched those filters. Try another city or clear the role.</p>
+          ) : null}
           {jobs.map((job) => (
             <button
               key={job.id}

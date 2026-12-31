@@ -29,7 +29,10 @@ export default function TwoFactorPage() {
         <h1 className="text-xl font-semibold">Two-factor authentication</h1>
         <p className="mt-1 text-sm text-muted">Enter the code from your authenticator app or a backup code.</p>
         <form className="mt-4 space-y-3" onSubmit={(event) => void submit(event)}>
-          <input className="os-input" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Code" />
+          <label className="block text-sm">
+            Code
+            <input className="os-input mt-1" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Code" />
+          </label>
           <button className="os-btn" type="submit">
             Continue
           </button>

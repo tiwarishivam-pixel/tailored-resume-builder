@@ -5,6 +5,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { emptyProfile, newId, type Profile } from "@/lib/schema";
 import { StudentBoost } from "@/components/student-boost";
+import { FirstRunHint } from "@/components/empty-state";
 
 export default function ProfilePage() {
   const [profile, setProfile] = useState<Profile>(emptyProfile());
@@ -104,6 +105,9 @@ export default function ProfilePage() {
           />
         </label>
       </section>
+      {!loading && !profile.contact.fullName ? (
+        <FirstRunHint>Add your name and a few projects, or load a sample, before you tailor a resume.</FirstRunHint>
+      ) : null}
       {status ? <p className="text-sm text-accent">{status}</p> : null}
       {error ? <p className="text-sm danger-text">{error}</p> : null}
 

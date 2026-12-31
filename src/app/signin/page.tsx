@@ -134,8 +134,14 @@ function SignInForm() {
         <h1 className="text-xl font-semibold">Sign in to OneSheet</h1>
         <p className="mt-1 text-sm text-muted">Use email, a magic link, a passkey, or a connected account.</p>
         <form className="mt-4 space-y-3" onSubmit={(event) => void login(event)}>
-          <input className="os-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
-          <input className="os-input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" />
+          <label className="block text-sm">
+            Email
+            <input className="os-input mt-1" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
+          </label>
+          <label className="block text-sm">
+            Password
+            <input className="os-input mt-1" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" />
+          </label>
           <button className="os-btn w-full" type="submit" disabled={busy}>
             Sign in
           </button>

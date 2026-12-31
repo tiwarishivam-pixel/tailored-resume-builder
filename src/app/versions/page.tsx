@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/page-header";
+import { EmptyState, PageSkeleton } from "@/components/empty-state";
 import { savedVersionPerJob } from "@/lib/versions";
 
 type Row = {
@@ -21,6 +22,7 @@ export default function VersionsPage() {
   const [right, setRight] = useState("");
   const [diff, setDiff] = useState<Array<{ kind: string; text: string }>>([]);
   const [stats, setStats] = useState<Array<{ templateId: string; rate: number; callback: number; none: number }>>([]);
+  const [loading, setLoading] = useState(true);
 
   async function load() {
     const res = await fetch("/api/versions");
@@ -41,8 +43,9 @@ export default function VersionsPage() {
         setStats(data.stats ?? []);
         setLeft(data.resumes?.[0]?.id ?? "");
         setRight(data.resumes?.[1]?.id ?? data.resumes?.[0]?.id ?? "");
+        setLoading(false);
       })
-      .catch(() => undefined);
+      .catch(() => setLoading(false));
     return () => {
       cancelled = true;
     };
@@ -66,6 +69,10 @@ export default function VersionsPage() {
   return (
     <div className="space-y-3">
       <PageHeader title="Resume versions" description="Each job keeps a saved version. Compare two versions and record whether each one got a callback." />
+      {loading ? <PageSkeleton /> : null}
+      {!loading && rows.length === 0 ? (
+        <EmptyState title="No versions yet" body="Tailor a resume first. Each job keeps one saved version you can compare later." />
+      ) : null}
       <section className="os-card space-y-3 p-4">
         <h2 className="font-semibold">Saved version per job</h2>
         {savedVersionPerJob(rows).map((row) => (
@@ -73,7 +80,12 @@ export default function VersionsPage() {
             <span>
               {row.title} · {row.company} · {row.matchScore}%
             </span>
-            <select className="os-input w-40" value={row.outcome} onChange={(e) => void outcome(row.id, e.target.value)}>
+            <select
+              className="os-input w-40"
+              aria-label={`Outcome for ${row.title}`}
+              value={row.outcome}
+              onChange={(e) => void outcome(row.id, e.target.value)}
+            >
               <option value="">No outcome yet</option>
               <option value="callback">Callback</option>
               <option value="no_callback">No callback</option>
@@ -88,7 +100,12 @@ export default function VersionsPage() {
             <span>
               {row.title} · {row.company} · {row.matchScore}%
             </span>
-            <select className="os-input w-40" value={row.outcome} onChange={(e) => void outcome(row.id, e.target.value)}>
+            <select
+              className="os-input w-40"
+              aria-label={`Outcome for ${row.title}`}
+              value={row.outcome}
+              onChange={(e) => void outcome(row.id, e.target.value)}
+            >
               <option value="">No outcome yet</option>
               <option value="callback">Callback</option>
               <option value="no_callback">No callback</option>

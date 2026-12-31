@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { PageHeader } from "@/components/page-header";
+import { EmptyState } from "@/components/empty-state";
 
 type Question = {
   id: string;
@@ -48,12 +49,26 @@ export default function InterviewPage() {
     <div className="space-y-3">
       <PageHeader title="Interview prep" description="Questions come from the job post and your projects. Answers stay tied to real work." />
       <section className="os-card space-y-3 p-4">
-        <textarea className="os-input min-h-32" value={jdText} onChange={(e) => setJdText(e.target.value)} placeholder="Paste the job description" />
+        <label className="block text-sm">
+          Job description
+          <textarea
+            className="os-input mt-1 min-h-32"
+            value={jdText}
+            onChange={(e) => setJdText(e.target.value)}
+            placeholder="Paste the job description"
+          />
+        </label>
         <button className="os-btn" type="button" onClick={() => void load()}>
           Build questions
         </button>
         {error ? <p className="text-sm text-[var(--danger)]">{error}</p> : null}
       </section>
+      {questions.length === 0 ? (
+        <EmptyState
+          title="No questions yet"
+          body="Paste a job description to get practice questions tied to your real projects."
+        />
+      ) : null}
       {questions.map((question) => (
         <section key={question.id} className="os-card p-4">
           <button className="text-left font-semibold" type="button" onClick={() => setActive(question)}>
@@ -69,7 +84,10 @@ export default function InterviewPage() {
         <section className="os-card space-y-3 p-4">
           <h2 className="font-semibold">Mock interview</h2>
           <p className="text-sm">{active.prompt}</p>
-          <textarea className="os-input min-h-28" value={answer} onChange={(e) => setAnswer(e.target.value)} />
+          <label className="block text-sm">
+            Your answer
+            <textarea className="os-input mt-1 min-h-28" value={answer} onChange={(e) => setAnswer(e.target.value)} />
+          </label>
           <button className="os-btn" type="button" onClick={() => void send()}>
             Get feedback
           </button>
