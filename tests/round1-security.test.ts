@@ -5,6 +5,9 @@ import { POST as applicationsPost } from "../src/app/api/applications/route";
 import { GET as demoGet, POST as demoPost } from "../src/app/api/account/demo/route";
 import { POST as oauthPost } from "../src/app/api/account/oauth/route";
 import { POST as fitPost } from "../src/app/api/fit/route";
+import { GET as applicationsGet } from "../src/app/api/applications/route";
+import { GET as extensionProfileGet } from "../src/app/api/extension/profile/route";
+import { hashToken, newId, randomToken } from "../src/lib/auth/tokens";
 import { LLM_LIMIT_MESSAGE } from "../src/lib/llm/quota";
 import { saveProfile } from "../src/lib/store";
 import { loadPublicProfile, savePublicSettings } from "../src/lib/public-profile";
@@ -255,5 +258,26 @@ describe("public profile contact leak", () => {
     expect(serialized).not.toContain("ananya.sharma@email.com");
     expect(serialized).not.toContain("+91 98765 43210");
     expect(serialized).not.toContain("98765 43210");
+  });
+});
+
+describe("extension token scope", () => {
+  it("accepts an extension token only on /api/extension routes", async () => {
+    const user = await createUser({ name: "Ext", email: "ext-scope@example.com", emailVerified: true });
+    const token = randomToken();
+    await sql("insert into extension_tokens (id, user_id, token_hash) values ($1, $2, $3)", [
+      newId("ext"),
+      user.id,
+      hashToken(token),
+    ]);
+    const headers = { authorization: `Bearer ${token}` };
+    const blocked = await applicationsGet(
+      new Request("http://localhost:3000/api/applications", { headers }),
+    );
+    expect(blocked.status).toBe(401);
+    const allowed = await extensionProfileGet(
+      new Request("http://localhost:3000/api/extension/profile", { headers }),
+    );
+    expect(allowed.status).toBe(200);
   });
 });

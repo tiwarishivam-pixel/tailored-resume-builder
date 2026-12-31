@@ -31,7 +31,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `src/lib/public-profile.ts`
   - Test: regression that a public profile with email and phone hidden does not contain those values anywhere in the JSON.
 
-- [ ] 6. Accept extension tokens only on `/api/extension/*`
+- [x] 6. Accept extension tokens only on `/api/extension/*`
   - Approach: Add `requireExtensionViewer`. `requireViewer` ignores extension bearer tokens. Extension profile route uses the new helper.
   - Files: `src/lib/auth.ts`, `src/app/api/extension/profile/route.ts`
   - Test: a valid extension token cannot call `/api/applications`; it can call `/api/extension/profile`.

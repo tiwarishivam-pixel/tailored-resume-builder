@@ -1,9 +1,9 @@
-import { requireViewer, privateJson } from "@/lib/auth";
+import { requireExtensionViewer, privateJson } from "@/lib/auth";
 import { getGenerationProfile } from "@/lib/ingest/store";
 import { getResume, listResumes } from "@/lib/store";
 
 export async function GET(request: Request) {
-  const viewer = await requireViewer(request);
+  const viewer = await requireExtensionViewer(request);
   if (viewer instanceof Response) return viewer;
   const url = new URL(request.url);
   const resumeId = url.searchParams.get("resumeId");

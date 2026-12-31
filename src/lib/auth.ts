@@ -52,10 +52,18 @@ function authorizationPresent(request: Request): boolean {
   return request.headers.has("authorization");
 }
 
+export async function requireExtensionViewer(request: Request): Promise<Viewer | Response> {
+  const path = new URL(request.url).pathname;
+  if (!path.startsWith("/api/extension/")) {
+    return Response.json({ error: "Extension tokens are only accepted on extension routes." }, { status: 401 });
+  }
+  const extension = await viewerFromExtension(request);
+  if (extension) return extension;
+  return Response.json({ error: "Invalid authorization token." }, { status: 401 });
+}
+
 export async function requireViewer(request: Request): Promise<Viewer | Response> {
   if (authorizationPresent(request)) {
-    const extension = await viewerFromExtension(request);
-    if (extension) return extension;
     return Response.json({ error: "Invalid authorization token." }, { status: 401 });
   }
 
