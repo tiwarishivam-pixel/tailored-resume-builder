@@ -116,7 +116,7 @@ export default function ApplicationsPage() {
           <ul className="mt-3 space-y-1 text-sm">
             {stats.templates.map((item) => (
               <li key={item.templateId}>
-                Template {item.templateId}: {item.callbacks} of {item.total} ({item.rate}%)
+                {item.templateId === "unlinked" ? "No resume linked" : `Template ${item.templateId}`}: {item.callbacks} of {item.total} ({item.rate}%)
               </li>
             ))}
             {stats.versions.map((item) => (
