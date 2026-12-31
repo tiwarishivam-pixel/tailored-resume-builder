@@ -41,6 +41,7 @@ import { detectPaperSize } from "../src/lib/paper";
 import { renderResume } from "../src/lib/typst-render";
 import { fitOnePage } from "../src/lib/fit";
 import { GENERATE_STEPS } from "../src/lib/generate-progress";
+import { scanResume } from "../src/lib/recruiter-scan";
 
 describe("round 2 landing", () => {
   it("keeps the marketing page public without opening the signed-in app", () => {
@@ -541,5 +542,31 @@ describe("round 2 generate progress", () => {
     expect(page).toContain("Your job description is still here.");
     expect(readFileSync("src/app/start/page.tsx", "utf8")).toContain("streamGenerate");
     expect(readFileSync("src/app/jobs/page.tsx", "utf8")).toContain("streamGenerate");
+  });
+});
+
+describe("round 2 recruiter scan", () => {
+  it("scores a clear top third higher than a vague header", () => {
+    const analysis = mockAnalyzeJd(SAMPLE_JDS.fresher.text);
+    const strong = conservativeResume(SAMPLE_PROFILES.fresher.profile, analysis);
+    strong.summary = "Software engineer for new-grad roles. TypeScript, React, and SQL. Built a dashboard used by 12 analysts.";
+    const vague = {
+      ...strong,
+      summary: "Hard working team player who enjoys learning new things.",
+      skills: [],
+      experience: strong.experience.map((item) => ({
+        ...item,
+        bullets: item.bullets.map((bullet) => ({ ...bullet, text: "Helped the team with various tasks." })),
+      })),
+      projects: strong.projects.map((item) => ({
+        ...item,
+        bullets: item.bullets.map((bullet) => ({ ...bullet, text: "Worked on a college project." })),
+      })),
+    };
+    const strongScan = scanResume(strong, analysis, ["summary", "skills", "experience", "projects"]);
+    const vagueScan = scanResume(vague, analysis, ["summary", "skills", "experience", "projects"]);
+    expect(strongScan.score).toBeGreaterThan(vagueScan.score);
+    expect(vagueScan.fixes.join(" ")).toMatch(/role|skills|number/i);
+    expect(readFileSync("src/app/r/[id]/page.tsx", "utf8")).toContain("Six-second scan");
   });
 });

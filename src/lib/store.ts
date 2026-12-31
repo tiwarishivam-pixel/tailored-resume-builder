@@ -123,6 +123,7 @@ export async function insertResume(
         aiTell: result.aiTell,
         templateReason: result.templateReason,
         paperSize: (result as { paperSize?: string }).paperSize ?? "a4",
+        recruiterScan: result.recruiterScan,
       }),
       result.usedFallback,
       JSON.stringify(result.fallbackNotes),

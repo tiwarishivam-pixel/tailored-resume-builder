@@ -77,6 +77,13 @@ export type PipelineResult = {
   pageCount: number;
   pdfBase64?: string;
   svg?: string;
+  recruiterScan?: {
+    score: number;
+    roleVisible: boolean;
+    skillsVisible: boolean;
+    proofVisible: boolean;
+    fixes: string[];
+  };
 };
 
 export type PipelineInput = {

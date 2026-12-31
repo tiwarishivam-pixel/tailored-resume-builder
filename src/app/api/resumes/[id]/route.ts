@@ -4,6 +4,8 @@ import { getResume, updateResume } from "@/lib/store";
 import { fitOnePage } from "@/lib/fit";
 import { lintResume } from "@/lib/ai-tell";
 import { paperFromRecord, parsePaperSize } from "@/lib/paper";
+import { scanResume } from "@/lib/recruiter-scan";
+import type { JdAnalysis } from "@/lib/schema";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -13,7 +15,15 @@ export async function GET(request: Request, { params }: Params) {
   const { id } = await params;
   const resume = await getResume(viewer.sub, id);
   if (!resume) return privateJson({ error: "Resume not found." }, 404);
-  return privateJson({ resume });
+  const analysis = resume.analysis as JdAnalysis | null;
+  const tailored = tailoredResumeSchema.parse(resume.tailored);
+  const recruiterScan = scanResume(
+    tailored,
+    analysis,
+    resume.sectionOrder as SectionId[],
+    resume.hiddenSections as SectionId[],
+  );
+  return privateJson({ resume: { ...resume, recruiterScan } });
 }
 
 export async function PATCH(request: Request, { params }: Params) {

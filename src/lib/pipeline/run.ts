@@ -12,6 +12,7 @@ import { repairGrammar } from "./grammar";
 import { validateJobDescription } from "./jd-guard";
 import { applyPlan, planResume } from "./plan";
 import type { GateResult, PipelineResult } from "./types";
+import { scanResume } from "../recruiter-scan";
 
 const MAX_REPAIRS = 3;
 
@@ -124,6 +125,7 @@ export async function runPipeline(
   }
 
   const keywords = keywordReport(analysis, rendered.fit.resume);
+  const recruiterScan = scanResume(rendered.fit.resume, analysis, sectionOrder, hiddenSections);
   return {
     ok: allPass(rendered.checked.gates),
     usedFallback,
@@ -146,6 +148,7 @@ export async function runPipeline(
     pageCount: rendered.fit.render.pageCount,
     pdfBase64: rendered.fit.render.pdf.toString("base64"),
     svg: rendered.fit.render.svg,
+    recruiterScan,
   };
 }
 

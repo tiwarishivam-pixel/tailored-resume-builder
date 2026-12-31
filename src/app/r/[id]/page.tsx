@@ -100,6 +100,7 @@ export default function ResultPage() {
     templateReason?: string;
     evidence?: { gaps?: string[] };
     aiTell?: { ok?: boolean };
+    recruiterScan?: { score?: number; fixes?: string[] };
   };
   const keywords = (record.keywords ?? {}) as { covered?: string[]; missing?: string[] };
   const sectionOrder = (record.sectionOrder as SectionId[]) ?? [];
@@ -242,6 +243,24 @@ export default function ResultPage() {
             <p className="mt-2 text-sm text-muted">
               Conservative fallback: {(record.fallbackNotes as string[] | undefined)?.join(" ")}
             </p>
+          ) : null}
+        </section>
+
+        <section className="os-card p-4">
+          <h2 className="font-semibold">Six-second scan</h2>
+          <p className="mt-1 text-sm text-muted">
+            Checks whether the top of page 1 shows the target role, matching skills, and concrete proof.
+          </p>
+          <p className="mt-2 text-2xl font-semibold text-accent">
+            {String((record.recruiterScan as { score?: number } | undefined)?.score ?? pipeline.recruiterScan?.score ?? "n/a")}
+          </p>
+          <ul className="mt-2 space-y-1 text-sm">
+            {((record.recruiterScan as { fixes?: string[] } | undefined)?.fixes ?? pipeline.recruiterScan?.fixes ?? []).map((fix) => (
+              <li key={fix}>{fix}</li>
+            ))}
+          </ul>
+          {!((record.recruiterScan as { fixes?: string[] } | undefined)?.fixes ?? pipeline.recruiterScan?.fixes ?? []).length ? (
+            <p className="mt-2 text-sm text-muted">The top of the page already shows the role, skills, and proof.</p>
           ) : null}
         </section>
 

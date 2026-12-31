@@ -200,7 +200,7 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
   - Files: `src/app/api/generate/route.ts`, `src/lib/pipeline/run.ts`, `src/app/new/page.tsx`, start and chat generate flows
   - Test: the stream emits the six steps in order; a failed generate keeps the JD text and offers retry.
 
-- [ ] 13. Six-second recruiter scan
+- [x] 13. Six-second recruiter scan
   - Approach: Score whether the top third of page 1 shows the target role, the strongest matching skills, and concrete proof. Return a score and specific fixes.
   - Files: `src/lib/recruiter-scan.ts`, resume viewer, generate result
   - Test: a resume whose header names the role, matching skills, and a metric scores higher than a vague header; fixes name the missing piece.
