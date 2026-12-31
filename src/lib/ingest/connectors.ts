@@ -51,6 +51,10 @@ export async function collectLinkedIn(file: File): Promise<RawDocument> {
   if (file.size > LINKEDIN_ZIP_MAX_COMPRESSED) {
     throw new Error("That LinkedIn ZIP is larger than 10 MB.");
   }
+  const header = Buffer.from(await file.slice(0, 2).arrayBuffer());
+  if (header.length < 2 || header[0] !== 0x50 || header[1] !== 0x4b) {
+    throw new Error("That file is not a ZIP.");
+  }
   const zip = await JSZip.loadAsync(Buffer.from(await file.arrayBuffer()));
   const entries = Object.entries(zip.files);
   if (entries.length > LINKEDIN_ZIP_MAX_ENTRIES) {

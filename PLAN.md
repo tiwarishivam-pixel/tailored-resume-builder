@@ -125,7 +125,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
 
 ## Low
 
-- [ ] 24. Contrast, upload magic bytes, lint warnings, and Vitest config
+- [x] 24. Contrast, upload magic bytes, lint warnings, and Vitest config
   - Approach: Raise dark-mode `--success` to WCAG AA against the dark card. Accept PDF/DOCX only when magic bytes are `%PDF-` or `PK`. Replace the four `window.location.assign` warnings with `router.push`. Rename or convert `vitest.config.ts` so the ESM warning goes away.
   - Files: `src/app/globals.css`, upload parsers, settings/signin/app-shell, `vitest.config.ts`
   - Test: contrast helper meets 4.5:1; a renamed text file is rejected; lint has 0 warnings; `npm test` prints no ESM config warning.

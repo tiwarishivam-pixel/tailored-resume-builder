@@ -30,7 +30,7 @@ html[data-theme="dark"] {
   --accent: #71b7fb;
   --accent-hover: #9ec9fc;
   --accent-soft: #1d3348;
-  --success: #057642;
+  --success: #3dd68c;
   --danger: #f5a48c;
   --shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
   --input: #293138;
@@ -185,6 +185,10 @@ select {
   padding: 0.1rem 0.5rem;
   font-size: 0.75rem;
   font-weight: 600;
+}
+
+html[data-theme="dark"] .success-chip {
+  color: #062016;
 }
 
 .danger-text {

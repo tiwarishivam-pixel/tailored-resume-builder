@@ -36,6 +36,7 @@ import { sessionCookieHeader } from "../src/lib/auth/csrf";
 import { buildCsp } from "../src/lib/csp";
 import { validateEnv } from "../src/lib/env";
 import { redact } from "../src/lib/log";
+import { extractResumeText } from "../src/lib/parse-upload";
 import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
@@ -704,5 +705,35 @@ describe("environment validation and logging", () => {
       email: "pat@example.com",
       nested: { token: "[redacted]" },
     });
+  });
+});
+
+describe("upload magic bytes and contrast", () => {
+  it("rejects a text file renamed as PDF or DOCX", async () => {
+    const pdf = new File(["not a pdf"], "resume.pdf", { type: "application/pdf" });
+    const docx = new File(["not a docx"], "resume.docx", {
+      type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    });
+    await expect(extractResumeText(pdf)).rejects.toThrow(/not a PDF/);
+    await expect(extractResumeText(docx)).rejects.toThrow(/not a DOCX/);
+  });
+
+  it("meets WCAG AA contrast for dark-mode success text and chips", () => {
+    const css = readFileSync("src/app/globals.css", "utf8");
+    expect(css).toContain("--success: #3dd68c");
+    const contrast = (a: string, b: string) => {
+      const lum = (hex: string) => {
+        const n = Number.parseInt(hex.slice(1), 16);
+        const channel = (value: number) => {
+          const c = value / 255;
+          return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        };
+        return 0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255);
+      };
+      const [hi, lo] = [lum(a), lum(b)].sort((left, right) => right - left);
+      return (hi + 0.05) / (lo + 0.05);
+    };
+    expect(contrast("#3dd68c", "#1b1f23")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast("#3dd68c", "#062016")).toBeGreaterThanOrEqual(4.5);
   });
 });

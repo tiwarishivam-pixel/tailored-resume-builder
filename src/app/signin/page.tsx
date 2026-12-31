@@ -82,7 +82,7 @@ function SignInForm() {
         setError("That sign-in provider is not configured.");
         return;
       }
-      window.location.assign(`/api/auth/signin/${provider}`);
+      router.push(`/api/auth/signin/${provider}`);
       return;
     }
     const res = await fetch("/api/account/oauth", {

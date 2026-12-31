@@ -129,7 +129,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 className="text-sm text-muted"
                 onClick={() => {
                   void fetch("/api/account/logout", { method: "POST" }).then(() => {
-                    window.location.assign("/signin");
+                    router.push("/signin");
                   });
                 }}
               >

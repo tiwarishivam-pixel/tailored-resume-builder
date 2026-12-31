@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { startRegistration } from "@simplewebauthn/browser";
 import { PageHeader } from "@/components/page-header";
@@ -16,6 +17,7 @@ type AccountPayload = {
 };
 
 export default function SettingsPage() {
+  const router = useRouter();
   const [data, setData] = useState<AccountPayload | null>(null);
   const [name, setName] = useState("");
   const [username, setUsername] = useState("");
@@ -157,7 +159,7 @@ export default function SettingsPage() {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ action: "revoke_all" }),
     });
-    window.location.assign("/signin");
+    router.push("/signin");
   }
 
   async function exportData() {
@@ -182,7 +184,7 @@ export default function SettingsPage() {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ action: "delete" }),
     });
-    window.location.assign("/signin");
+    router.push("/signin");
   }
 
   async function connector(action: "disconnect" | "revoke", connectorId: string) {
@@ -201,7 +203,7 @@ export default function SettingsPage() {
       body: JSON.stringify({ provider, action: "demo" }),
     });
     const payload = await res.json();
-    if (payload.redirect) window.location.assign(String(payload.redirect));
+    if (payload.redirect) router.push(String(payload.redirect));
     await load();
   }
 
