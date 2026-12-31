@@ -205,7 +205,7 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
   - Files: `src/lib/recruiter-scan.ts`, resume viewer, generate result
   - Test: a resume whose header names the role, matching skills, and a metric scores higher than a vague header; fixes name the missing piece.
 
-- [ ] 14. Outcome feedback loop
+- [x] 14. Outcome feedback loop
   - Approach: In the tracker, record callback, interview, offer, rejected, or no reply. Show which templates and resume versions earn callbacks. Offer a 7-day follow-up email draft the user copies and sends themselves. Do not send mail.
   - Files: `src/lib/applications.ts`, migration for outcome, `src/app/applications/page.tsx`, follow-up draft helper
   - Test: outcomes persist; callback stats group by template and version; the draft is returned and no send API is called.

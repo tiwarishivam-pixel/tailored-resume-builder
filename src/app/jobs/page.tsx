@@ -105,6 +105,20 @@ export default function JobsPage() {
         setError(`${result.error} The job details are still here.`);
         return;
       }
+      await fetch("/api/applications", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          title: selected.title,
+          company: selected.company,
+          location: selected.location,
+          url: selected.url,
+          description: selected.description,
+          status: "saved",
+          jobId: selected.id,
+          resumeId: result.id,
+        }),
+      });
       router.push(`/r/${result.id}`);
     } catch {
       setBusy(false);

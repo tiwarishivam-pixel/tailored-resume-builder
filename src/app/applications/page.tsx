@@ -5,6 +5,14 @@ import { PageHeader } from "@/components/page-header";
 
 const COLUMNS = ["saved", "applied", "interview", "offer", "rejected"] as const;
 
+const OUTCOMES = [
+  { id: "callback", label: "Callback" },
+  { id: "interview", label: "Interview" },
+  { id: "offer", label: "Offer" },
+  { id: "rejected", label: "Rejected" },
+  { id: "no_reply", label: "No reply" },
+] as const;
+
 type Application = {
   id: string;
   title: string;
@@ -14,17 +22,29 @@ type Application = {
   notes: string;
   appliedAt: string | null;
   followUpAt: string | null;
+  resumeId: string | null;
+  outcome: string;
+};
+
+type Stats = {
+  templates: Array<{ templateId: string; callbacks: number; total: number; rate: number }>;
+  versions: Array<{ resumeId: string; title: string; callbacks: number; total: number; rate: number }>;
 };
 
 export default function ApplicationsPage() {
   const [rows, setRows] = useState<Application[]>([]);
   const [followUps, setFollowUps] = useState<Application[]>([]);
+  const [stats, setStats] = useState<Stats>({ templates: [], versions: [] });
+  const [drafts, setDrafts] = useState<Array<{ id: string; title: string; company: string; draft: string }>>([]);
+  const [copied, setCopied] = useState("");
 
   async function load() {
     const res = await fetch("/api/applications");
     const data = await res.json();
     setRows(data.applications ?? []);
     setFollowUps(data.followUps ?? []);
+    setStats(data.stats ?? { templates: [], versions: [] });
+    setDrafts(data.drafts ?? []);
   }
 
   useEffect(() => {
@@ -35,6 +55,8 @@ export default function ApplicationsPage() {
         if (cancelled) return;
         setRows(data.applications ?? []);
         setFollowUps(data.followUps ?? []);
+        setStats(data.stats ?? { templates: [], versions: [] });
+        setDrafts(data.drafts ?? []);
       })
       .catch(() => undefined);
     return () => {
@@ -55,6 +77,15 @@ export default function ApplicationsPage() {
     await load();
   }
 
+  async function saveOutcome(row: Application, outcome: string) {
+    await fetch("/api/applications", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...row, outcome }),
+    });
+    await load();
+  }
+
   async function saveNotes(row: Application, notes: string, followUpAt: string) {
     await fetch("/api/applications", {
       method: "POST",
@@ -67,6 +98,48 @@ export default function ApplicationsPage() {
   return (
     <div className="space-y-3">
       <PageHeader title="Applications" description="Track saved roles, interviews, offers, and follow-up dates." />
+      {stats.templates.length || stats.versions.length ? (
+        <section className="os-card p-4">
+          <h2 className="font-semibold">What earned a callback</h2>
+          <p className="mt-1 text-sm text-muted">Callback, interview, and offer count as a yes. You send any follow-up yourself.</p>
+          <ul className="mt-3 space-y-1 text-sm">
+            {stats.templates.map((item) => (
+              <li key={item.templateId}>
+                Template {item.templateId}: {item.callbacks} of {item.total} ({item.rate}%)
+              </li>
+            ))}
+            {stats.versions.map((item) => (
+              <li key={item.resumeId || item.title}>
+                {item.title}: {item.callbacks} of {item.total} ({item.rate}%)
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {drafts.length ? (
+        <section className="os-card p-4">
+          <h2 className="font-semibold">Seven-day follow-up drafts</h2>
+          <p className="mt-1 text-sm text-muted">Copy a draft and send it yourself. OneSheet does not send email for you.</p>
+          {drafts.map((item) => (
+            <div key={item.id} className="mt-3 rounded-lg border border-line p-3">
+              <p className="text-sm font-semibold">
+                {item.title} at {item.company}
+              </p>
+              <pre className="mt-2 whitespace-pre-wrap text-sm">{item.draft}</pre>
+              <button
+                type="button"
+                className="os-btn-secondary mt-2"
+                onClick={() => {
+                  void navigator.clipboard.writeText(item.draft);
+                  setCopied(item.id);
+                }}
+              >
+                {copied === item.id ? "Copied" : "Copy draft"}
+              </button>
+            </div>
+          ))}
+        </section>
+      ) : null}
       {followUps.length ? (
         <section className="os-card p-4">
           <h2 className="font-semibold">Follow-up reminders</h2>
@@ -99,6 +172,19 @@ export default function ApplicationsPage() {
                       defaultValue={row.followUpAt ? row.followUpAt.slice(0, 10) : ""}
                       onBlur={(event) => void saveNotes(row, row.notes, event.target.value)}
                     />
+                    <select
+                      className="os-input mt-2 text-xs"
+                      aria-label={`Outcome for ${row.title}`}
+                      value={row.outcome}
+                      onChange={(event) => void saveOutcome(row, event.target.value)}
+                    >
+                      <option value="">Record outcome</option>
+                      {OUTCOMES.map((outcome) => (
+                        <option key={outcome.id} value={outcome.id}>
+                          {outcome.label}
+                        </option>
+                      ))}
+                    </select>
                     <select
                       className="os-input mt-2 text-xs"
                       value={row.status}

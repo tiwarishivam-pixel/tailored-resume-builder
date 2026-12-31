@@ -42,6 +42,9 @@ import { renderResume } from "../src/lib/typst-render";
 import { fitOnePage } from "../src/lib/fit";
 import { GENERATE_STEPS } from "../src/lib/generate-progress";
 import { scanResume } from "../src/lib/recruiter-scan";
+import { GET as applicationsGet, POST as applicationsPost } from "../src/app/api/applications/route";
+import { callbackStats, followUpDraft } from "../src/lib/follow-up";
+import { insertResume } from "../src/lib/store";
 
 describe("round 2 landing", () => {
   it("keeps the marketing page public without opening the signed-in app", () => {
@@ -568,5 +571,94 @@ describe("round 2 recruiter scan", () => {
     expect(strongScan.score).toBeGreaterThan(vagueScan.score);
     expect(vagueScan.fixes.join(" ")).toMatch(/role|skills|number/i);
     expect(readFileSync("src/app/r/[id]/page.tsx", "utf8")).toContain("Six-second scan");
+  });
+});
+
+describe("round 2 outcome feedback", () => {
+  it("stores outcomes, ranks callbacks, and returns a copy-only follow-up draft", async () => {
+    const stats = callbackStats([
+      { templateId: "classic", resumeId: "r1", resumeTitle: "Paylane SDE", outcome: "callback" },
+      { templateId: "classic", resumeId: "r1", resumeTitle: "Paylane SDE", outcome: "rejected" },
+      { templateId: "modern", resumeId: "r2", resumeTitle: "Nimbus backend", outcome: "interview" },
+    ]);
+    expect(stats.templates[0]?.templateId).toBe("modern");
+    expect(stats.versions[0]?.title).toBe("Nimbus backend");
+    expect(followUpDraft({ title: "SDE", company: "Paylane", name: "Ananya Sharma" })).toContain("follow up");
+
+    const { user, cookie } = await sessionFor("outcome@example.com");
+    await saveProfile(user.id, SAMPLE_PROFILES.fresher.profile);
+    await insertResume(user.id, {
+      id: "r_outcome1",
+      title: "Paylane SDE",
+      company: "Paylane",
+      jobUrl: "https://example.com/jobs/sde",
+      jdText: SAMPLE_JDS.fresher.text,
+      result: {
+        ok: true,
+        usedFallback: false,
+        fallbackNotes: [],
+        analysis: null,
+        evidence: null,
+        plan: null,
+        resume: conservativeResume(SAMPLE_PROFILES.fresher.profile, mockAnalyzeJd(SAMPLE_JDS.fresher.text)),
+        gates: [],
+        fabrication: null,
+        aiTell: null,
+        critic: null,
+        matchScore: 70,
+        coveredKeywords: [],
+        missingKeywords: [],
+        sectionOrder: ["summary", "experience"],
+        hiddenSections: [],
+        templateId: "classic",
+        templateReason: "test",
+        pageCount: 1,
+      },
+      coverLetter: "",
+    });
+    const appliedAt = new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString();
+    const saved = await applicationsPost(
+      authed("http://localhost:3000/api/applications", cookie, {
+        title: "SDE",
+        company: "Paylane",
+        url: "https://example.com/jobs/sde",
+        status: "applied",
+        appliedAt,
+        resumeId: "r_outcome1",
+        outcome: "callback",
+      }),
+    );
+    expect(saved.status).toBe(200);
+    const listed = await applicationsGet(
+      new Request("http://localhost:3000/api/applications", {
+        headers: { cookie, origin: "http://localhost:3000", host: "localhost:3000" },
+      }),
+    );
+    const data = await listed.json();
+    expect(data.applications[0].outcome).toBe("callback");
+    expect(data.stats.templates[0].templateId).toBe("classic");
+    expect(data.stats.versions[0].title).toBe("Paylane SDE");
+
+    await applicationsPost(
+      authed("http://localhost:3000/api/applications", cookie, {
+        id: data.applications[0].id,
+        title: "SDE",
+        company: "Paylane",
+        url: "https://example.com/jobs/sde",
+        status: "applied",
+        appliedAt,
+        resumeId: "r_outcome1",
+        outcome: "no_reply",
+      }),
+    );
+    const again = await applicationsGet(
+      new Request("http://localhost:3000/api/applications", {
+        headers: { cookie, origin: "http://localhost:3000", host: "localhost:3000" },
+      }),
+    );
+    const later = await again.json();
+    expect(later.drafts[0].draft).toContain("Paylane");
+    expect(readFileSync("src/app/api/applications/route.ts", "utf8")).not.toContain("sendMail");
+    expect(readFileSync("src/app/applications/page.tsx", "utf8")).toContain("Copy draft");
   });
 });

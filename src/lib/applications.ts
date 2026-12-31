@@ -17,6 +17,7 @@ export type ApplicationRecord = {
   appliedAt: string | null;
   followUpAt: string | null;
   resumeId: string | null;
+  outcome: string;
   createdAt: string;
   updatedAt: string;
 };
@@ -35,6 +36,7 @@ function mapApp(row: Record<string, unknown>): ApplicationRecord {
     appliedAt: row.applied_at ? String(row.applied_at) : null,
     followUpAt: row.follow_up_at ? String(row.follow_up_at) : null,
     resumeId: row.resume_id ? String(row.resume_id) : null,
+    outcome: String(row.outcome ?? ""),
     createdAt: String(row.created_at),
     updatedAt: String(row.updated_at),
   };
@@ -66,7 +68,7 @@ export async function upsertApplication(
     await sql(
       `update applications set
         title = $3, company = $4, location = $5, url = $6, description = $7, status = $8, notes = $9,
-        applied_at = $10, follow_up_at = $11, resume_id = $12, updated_at = now()
+        applied_at = $10, follow_up_at = $11, resume_id = $12, outcome = $13, updated_at = now()
        where owner_sub = $1 and id = $2`,
       [
         owner,
@@ -81,6 +83,7 @@ export async function upsertApplication(
         input.appliedAt ?? existing.applied_at,
         input.followUpAt ?? existing.follow_up_at,
         input.resumeId ?? existing.resume_id,
+        input.outcome ?? existing.outcome ?? "",
       ],
     );
     const rows = await sql<Record<string, unknown>>("select * from applications where id = $1", [existing.id]);
@@ -89,8 +92,8 @@ export async function upsertApplication(
   const id = input.id || newId("app");
   await sql(
     `insert into applications (
-      id, owner_sub, job_id, title, company, location, url, description, status, notes, applied_at, follow_up_at, resume_id
-    ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
+      id, owner_sub, job_id, title, company, location, url, description, status, notes, applied_at, follow_up_at, resume_id, outcome
+    ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
     [
       id,
       owner,
@@ -105,6 +108,7 @@ export async function upsertApplication(
       input.appliedAt ?? null,
       input.followUpAt ?? null,
       input.resumeId ?? null,
+      input.outcome ?? "",
     ],
   );
   const rows = await sql<Record<string, unknown>>("select * from applications where id = $1", [id]);
