@@ -235,7 +235,7 @@ Baseline: `505fe9c`. Do these items in order. Tick an item only after its code, 
   - Files: `src/lib/pipeline/plan.ts`, `src/lib/pipeline/types.ts`, `src/app/api/plan/route.ts`, `src/app/new/page.tsx`, `src/app/start/page.tsx`, generate route
   - Test: the plan returns 3 or 4 items with reasons; a swapped id is kept; writing does not start until the plan exists.
 
-- [ ] 2. JD vocabulary mirroring
+- [x] 2. JD vocabulary mirroring
   - Approach: Where the profile already supports a skill or tool, rewrite the matching bullet or skill label to the job description's exact term. Never insert a term the profile does not support.
   - Files: `src/lib/pipeline/mirror.ts`, pipeline run, mock tailor
   - Test: a supported synonym becomes the JD term; an unsupported JD term is not added.

@@ -5,6 +5,8 @@ import { analyzeJobDescription } from "../src/lib/llm";
 import { mapEvidence } from "../src/lib/pipeline/evidence";
 import { applySelection, planResume } from "../src/lib/pipeline/plan";
 import { runPipeline } from "../src/lib/pipeline/run";
+import { mirrorJdVocabulary, profileSupportsTerm } from "../src/lib/pipeline/mirror";
+import { mockTailor } from "../src/lib/mock-llm";
 
 describe("round 3 plan then write", () => {
   it("picks 3 or 4 real items with a reason before writing", async () => {
@@ -41,3 +43,24 @@ describe("round 3 plan then write", () => {
     expect(written).toContain(alternate.id);
   });
 });
+
+describe("round 3 JD vocabulary", () => {
+  it("mirrors a supported JD term and refuses an unsupported one", async () => {
+    const profile = structuredClone(SAMPLE_PROFILES.fresher.profile);
+    profile.skills[2]!.items = profile.skills[2]!.items.map((item) => (item === "PostgreSQL" ? "Postgres" : item));
+    profile.projects = profile.projects.map((project) => ({
+      ...project,
+      tech: project.tech.map((tech) => (tech === "PostgreSQL" ? "Postgres" : tech)),
+      bullets: project.bullets.map((bullet) => bullet.replace(/PostgreSQL/g, "Postgres")),
+    }));
+    const analysis = await analyzeJobDescription(`${SAMPLE_JDS.fresher.text}\nMust have:\n- PostgreSQL\n- Kubernetes`);
+    expect(profileSupportsTerm(profile, "PostgreSQL")).toBe(true);
+    expect(profileSupportsTerm(profile, "Kubernetes")).toBe(false);
+    const jd = `${SAMPLE_JDS.fresher.text}\nMust have:\n- PostgreSQL\n- Kubernetes`;
+    const mirrored = mirrorJdVocabulary(profile, analysis, mockTailor(profile, analysis), jd);
+    const text = JSON.stringify(mirrored);
+    expect(text).toMatch(/PostgreSQL/);
+    expect(text).not.toMatch(/Kubernetes/);
+  });
+});
+

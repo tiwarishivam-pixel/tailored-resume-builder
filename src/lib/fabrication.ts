@@ -1,4 +1,5 @@
 import type { FabricationIssue, FabricationReport, Profile, TailoredResume } from "./schema";
+import { profileSupportsTerm } from "./pipeline/mirror";
 import { extractNumbers, normalize } from "./text";
 
 function profileCorpus(profile: Profile): string {
@@ -125,7 +126,7 @@ export function checkFabrication(profile: Profile, tailored: TailoredResume): Fa
       continue;
     }
     for (const tech of item.tech) {
-      if (!skills.has(normalize(tech)) && !normalize(source).includes(normalize(tech))) {
+      if (!skills.has(normalize(tech)) && !normalize(source).includes(normalize(tech)) && !profileSupportsTerm(profile, tech)) {
         issues.push({
           path: `projects[${index}].tech`,
           claim: tech,
@@ -164,7 +165,7 @@ export function checkFabrication(profile: Profile, tailored: TailoredResume): Fa
 
   for (const [index, group] of tailored.skills.entries()) {
     for (const skill of group.items) {
-      if (!skills.has(normalize(skill))) {
+      if (!skills.has(normalize(skill)) && !profileSupportsTerm(profile, skill)) {
         issues.push({
           path: `skills[${index}]`,
           claim: skill,

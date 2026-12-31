@@ -10,6 +10,7 @@ import { mapEvidence } from "./evidence";
 import { runGates } from "./gates";
 import { repairGrammar } from "./grammar";
 import { validateJobDescription } from "./jd-guard";
+import { mirrorJdVocabulary } from "./mirror";
 import { applyPlan, applySelection, planResume } from "./plan";
 import type { GateResult, PipelineResult } from "./types";
 import { scanResume } from "../recruiter-scan";
@@ -100,7 +101,7 @@ export async function runPipeline(
     ? `${jdText}\n\nEmphasis for this version: ${options.emphasis}. Use only facts already in the profile.`
     : jdText;
   options?.onProgress?.("write");
-  let resume = applyPlan(await tailorResume(profile, analysis, writingJd), plan);
+  let resume = mirrorJdVocabulary(profile, analysis, applyPlan(await tailorResume(profile, analysis, writingJd), plan), jdText);
   options?.onProgress?.("facts");
   let rendered = await renderAndGate(profile, analysis, evidence, resume, sectionOrder, hiddenSections, templateId, options?.paper);
   options?.onProgress?.("fit");
