@@ -77,6 +77,8 @@ describe("round 2 landing", () => {
     expect(previews.afterSvg).toContain("<svg");
     expect(previews.afterTitle.length).toBeGreaterThan(3);
     expect(previews.afterTitle.length).toBeLessThan(80);
+    expect(previews.gallery).toHaveLength(6);
+    expect(previews.gallery.every((item) => item.svg.includes("<svg"))).toBe(true);
   });
 });
 
@@ -394,6 +396,8 @@ describe("round 2 unified fit score", () => {
       },
     ]);
     expect(ranked[0]?.why).toMatch(/must-have skills matched/);
+    expect(ranked[0]?.why).not.toMatch(/Matches backend, engineering, intern/i);
+    expect(ranked[0]?.why).toMatch(/TypeScript|React|SQL|Git/);
   });
 });
 

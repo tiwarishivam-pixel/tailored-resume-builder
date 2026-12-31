@@ -40,6 +40,8 @@ describe("job search sources", () => {
     const ranked = rankJobs(SAMPLE_PROFILES.fresher.profile, MOCK_JOBS);
     expect(ranked[0]?.matchScore).toBeGreaterThan(ranked[ranked.length - 1]?.matchScore ?? 0);
     expect(ranked[0]?.title.toLowerCase()).toMatch(/software|backend|frontend|data|qa/);
+    expect(ranked[0]?.why.toLowerCase()).toMatch(/must-have skills matched/);
+    expect(ranked[0]?.why.toLowerCase()).not.toMatch(/matches backend, engineering, intern/);
     expect(ranked[0]?.why.toLowerCase()).not.toMatch(/\band\b/);
   });
 });

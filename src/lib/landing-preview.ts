@@ -2,6 +2,7 @@ import { mockAnalyzeJd } from "./mock-llm";
 import { conservativeResume } from "./pipeline/conservative";
 import { SAMPLE_JDS, SAMPLE_PROFILES } from "./samples";
 import type { JdAnalysis, TailoredResume } from "./schema";
+import { TEMPLATES } from "./templates/catalog";
 import { renderResume } from "./typst-render";
 
 export type LandingPreview = {
@@ -9,6 +10,7 @@ export type LandingPreview = {
   afterSvg: string;
   beforeTitle: string;
   afterTitle: string;
+  gallery: Array<{ id: string; name: string; svg: string }>;
 };
 
 let cached: Promise<LandingPreview> | null = null;
@@ -54,15 +56,24 @@ export async function loadLandingPreviews(): Promise<LandingPreview> {
       const analysis = mockAnalyzeJd(jd);
       const before = conservativeResume(profile, genericAnalysis());
       const after = withTargetSummary(conservativeResume(profile, analysis), analysis.title || "Software Engineer, New Grad");
-      const [beforeSvg, afterSvg] = await Promise.all([
+      const galleryTemplates = TEMPLATES.filter((item) => item.polished).slice(0, 6);
+      const [beforeSvg, afterSvg, gallery] = await Promise.all([
         renderSvg(before, "classic-navy"),
         renderSvg(after, "fresher-campus"),
+        Promise.all(
+          galleryTemplates.map(async (template) => ({
+            id: template.id,
+            name: template.name,
+            svg: await renderSvg(after, template.id),
+          })),
+        ),
       ]);
       return {
         beforeSvg,
         afterSvg,
         beforeTitle: "Original resume",
         afterTitle: analysis.title || "Tailored resume",
+        gallery,
       };
     })().catch((error) => {
       cached = null;

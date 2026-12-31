@@ -127,16 +127,30 @@ export default async function LandingPage() {
             Switch layouts without rewriting your facts. Each template is built for a one-page ATS scan.
           </p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {gallery.map((template) => (
-              <article key={template.id} className="os-card overflow-hidden">
-                <div className="h-2" style={{ background: template.style.accent }} />
-                <div className="p-4">
-                  <h3 className="font-semibold">{template.name}</h3>
-                  <p className="mt-1 text-sm text-muted">{template.blurb}</p>
-                  <p className="mt-3 text-xs text-muted">{template.experience === "any" ? "Any experience" : template.experience}</p>
-                </div>
-              </article>
-            ))}
+            {gallery.map((template) => {
+              const preview = previews?.gallery.find((item) => item.id === template.id);
+              return (
+                <article key={template.id} className="os-card overflow-hidden">
+                  <div className="h-2" style={{ background: template.style.accent }} />
+                  <div className="landing-gallery bg-white p-2">
+                    {preview ? (
+                      <div
+                        className="landing-svg"
+                        aria-label={`${template.name} resume preview`}
+                        dangerouslySetInnerHTML={{ __html: preview.svg }}
+                      />
+                    ) : (
+                      <p className="p-4 text-sm text-muted">Preview unavailable right now.</p>
+                    )}
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-semibold">{template.name}</h3>
+                    <p className="mt-1 text-sm text-muted">{template.blurb}</p>
+                    <p className="mt-3 text-xs text-muted">{template.experience === "any" ? "Any experience" : template.experience}</p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 

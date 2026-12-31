@@ -225,6 +225,12 @@ html[data-theme="dark"] .success-chip {
   overflow: hidden;
 }
 
+.landing-gallery {
+  max-height: 220px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
 .landing-svg svg {
   display: block;
   width: 100%;

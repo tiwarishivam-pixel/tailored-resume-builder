@@ -1,4 +1,5 @@
-import { scoreProfileAgainstText } from "../fit-score";
+import { scoreFit } from "../fit-score";
+import { mockAnalyzeJd } from "../mock-llm";
 import type { Profile } from "../schema";
 import type { JobFilters, JobPosting, RankedJob } from "./types";
 
@@ -7,11 +8,12 @@ export function rankJobs(profile: Profile, jobs: JobPosting[], filters: JobFilte
 
   return jobs
     .map((job) => {
-      const scored = scoreProfileAgainstText(profile, `${job.title} ${job.description}`);
+      const analysis = mockAnalyzeJd(`${job.title}\n${job.description}`);
+      const scored = scoreFit(profile, analysis);
       let score = scored.score;
       const reasons: string[] = [scored.summary];
       if (scored.matched.length) {
-        reasons.push(`Matches ${scored.matched.slice(0, 4).join(", ")}`);
+        reasons.push(`Matches ${scored.matched.slice(0, 4).map((item) => item.replace(/\s+and\s+/gi, ", ")).join(", ")}`);
       } else {
         reasons.push("Few shared skills with the stored profile");
       }
