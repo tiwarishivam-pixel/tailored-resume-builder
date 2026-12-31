@@ -33,6 +33,7 @@ import { POST as regeneratePost } from "../src/app/api/resumes/[id]/regenerate/r
 import { POST as passkeyPost } from "../src/app/api/account/passkey/route";
 import { clientIp, cookieSecure } from "../src/lib/auth/request";
 import { sessionCookieHeader } from "../src/lib/auth/csrf";
+import { buildCsp } from "../src/lib/csp";
 import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
@@ -664,5 +665,19 @@ describe("extension host permissions", () => {
     expect(manifest.host_permissions.join(" ")).toContain("ashbyhq");
     expect(manifest.host_permissions.join(" ")).toContain("workday");
     expect(manifest.optional_host_permissions).toContain("https://*/*");
+  });
+});
+
+describe("CSP and published identity", () => {
+  it("uses a nonce and drops unsafe-eval in production", () => {
+    const csp = buildCsp("abc123", true);
+    expect(csp).toContain("nonce-abc123");
+    expect(csp).not.toContain("unsafe-eval");
+    expect(csp).not.toContain("unsafe-inline'; script");
+    const proxy = readFileSync("src/proxy.ts", "utf8");
+    const config = readFileSync("next.config.ts", "utf8");
+    expect(proxy).toContain("CURSOR_APP_ID");
+    expect(proxy).not.toContain("process.env.VERCEL");
+    expect(config).not.toContain("Content-Security-Policy");
   });
 });

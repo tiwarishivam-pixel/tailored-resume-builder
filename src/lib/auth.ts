@@ -28,7 +28,7 @@ async function viewerFromExtension(request: Request): Promise<Viewer | null> {
 }
 
 async function viewerFromCursor(request: Request): Promise<Viewer | null> {
-  const published = Boolean(process.env.CURSOR_APP_ID?.trim() || process.env.VERCEL);
+  const published = Boolean(process.env.CURSOR_APP_ID?.trim());
   if (!published) return null;
   const identity = await getIdentity(request);
   if (!identity.verified || identity.kind === "key") return null;

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { CSRF_COOKIE, SESSION_COOKIE } from "@/lib/auth/csrf";
+import { buildCsp, createNonce } from "@/lib/csp";
 
 const PUBLIC_PREFIXES = [
   "/signin",
@@ -32,33 +33,28 @@ function isPublic(pathname: string): boolean {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const response = NextResponse.next();
+  const nonce = createNonce();
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-nonce", nonce);
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  const https =
+    request.nextUrl.protocol === "https:" ||
+    request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() === "https";
   if (!request.cookies.get(CSRF_COOKIE)?.value) {
     const token = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
     response.cookies.set(CSRF_COOKIE, token, {
       httpOnly: false,
       sameSite: "lax",
-      secure: request.nextUrl.protocol === "https:",
+      secure: https,
       path: "/",
     });
   }
 
-  const csp = [
-    "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-    "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
-    "font-src 'self'",
-    "connect-src 'self'",
-    "frame-ancestors 'none'",
-    "base-uri 'self'",
-    "form-action 'self'",
-  ].join("; ");
-  response.headers.set("Content-Security-Policy", csp);
+  response.headers.set("Content-Security-Policy", buildCsp(nonce));
   response.headers.set("X-Frame-Options", "DENY");
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   response.headers.set("X-Content-Type-Options", "nosniff");
-  if (request.nextUrl.protocol === "https:") {
+  if (https) {
     response.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
   }
 
@@ -66,7 +62,7 @@ export function proxy(request: NextRequest) {
     return response;
   }
   if (!request.cookies.get(SESSION_COOKIE)?.value) {
-    const published = Boolean(process.env.CURSOR_APP_ID || process.env.VERCEL);
+    const published = Boolean(process.env.CURSOR_APP_ID?.trim());
     if (!published) {
       const signin = new URL("/signin", request.url);
       signin.searchParams.set("next", pathname);
