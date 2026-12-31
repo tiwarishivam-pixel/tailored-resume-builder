@@ -13,6 +13,10 @@ export default function ResultPage() {
   const [svg, setSvg] = useState("");
   const [templates, setTemplates] = useState<Array<{ id: string; name: string }>>([]);
   const [error, setError] = useState("");
+  const [coachBullet, setCoachBullet] = useState("");
+  const [coachSource, setCoachSource] = useState("");
+  const [coachSuggestion, setCoachSuggestion] = useState("");
+  const [coachNote, setCoachNote] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -112,6 +116,106 @@ export default function ResultPage() {
         <div className="os-paper overflow-auto p-3 [&_svg]:h-auto [&_svg]:w-full">
           {svg ? <div dangerouslySetInnerHTML={{ __html: svg }} /> : <div className="skeleton h-80 w-full" />}
         </div>
+        <section className="os-card p-4">
+          <h2 className="font-semibold">Bullet coach</h2>
+          <p className="mt-1 text-sm text-muted">Click a bullet to tighten it, add a real metric, align it to the job, or rephrase it. You accept or reject every suggestion.</p>
+          <ul className="mt-3 space-y-2 text-sm">
+            {[...resume.experience, ...resume.projects].flatMap((role) =>
+              role.bullets.map((bullet) => (
+                <li key={`${role.sourceId}-${bullet.text}`}>
+                  <button
+                    type="button"
+                    className="text-left text-accent"
+                    onClick={() => {
+                      setCoachBullet(bullet.text);
+                      setCoachSource(bullet.sourceText);
+                      setCoachSuggestion("");
+                      setCoachNote("");
+                    }}
+                  >
+                    {bullet.text}
+                  </button>
+                </li>
+              )),
+            )}
+          </ul>
+          {coachBullet ? (
+            <div className="mt-3 space-y-2">
+              <div className="flex flex-wrap gap-2">
+                {(["metric", "tighten", "align", "rephrase"] as const).map((action) => (
+                  <button
+                    key={action}
+                    type="button"
+                    className="os-btn-secondary"
+                    onClick={() => {
+                      void fetch(`/api/resumes/${params.id}/coach`, {
+                        method: "POST",
+                        headers: { "content-type": "application/json" },
+                        body: JSON.stringify({ action, bullet: coachBullet, sourceText: coachSource }),
+                      })
+                        .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
+                        .then(({ ok, data }) => {
+                          if (!ok) {
+                            setCoachSuggestion("");
+                            setCoachNote(data.error ?? "That suggestion was rejected.");
+                            return;
+                          }
+                          setCoachSuggestion(data.suggestion);
+                          setCoachNote(data.reason);
+                        });
+                    }}
+                  >
+                    {action === "metric" ? "Add a metric" : action === "tighten" ? "Tighten to one line" : action === "align" ? "Align to the job" : "Rephrase"}
+                  </button>
+                ))}
+              </div>
+              {coachSuggestion ? (
+                <div className="rounded border border-line p-3">
+                  <p className="text-sm">{coachSuggestion}</p>
+                  <div className="mt-2 flex gap-2">
+                    <button
+                      type="button"
+                      className="os-btn"
+                      onClick={() => {
+                        void fetch(`/api/resumes/${params.id}/coach`, {
+                          method: "POST",
+                          headers: { "content-type": "application/json" },
+                          body: JSON.stringify({ accept: true, bullet: coachBullet, suggestion: coachSuggestion }),
+                        })
+                          .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
+                          .then(({ ok, data }) => {
+                            if (!ok) {
+                              setCoachNote(data.error ?? "Could not accept that suggestion.");
+                              return;
+                            }
+                            setResume(data.resume.tailored);
+                            setRecord(data.resume);
+                            if (data.svg) setSvg(data.svg);
+                            setCoachBullet("");
+                            setCoachSuggestion("");
+                            setCoachNote("Suggestion accepted.");
+                          });
+                      }}
+                    >
+                      Accept
+                    </button>
+                    <button
+                      type="button"
+                      className="os-btn-secondary"
+                      onClick={() => {
+                        setCoachSuggestion("");
+                        setCoachNote("Suggestion rejected. The bullet is unchanged.");
+                      }}
+                    >
+                      Reject
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+              {coachNote ? <p className="text-sm text-muted">{coachNote}</p> : null}
+            </div>
+          ) : null}
+        </section>
       </div>
       <div className="space-y-3">
         <section className="os-card p-4">

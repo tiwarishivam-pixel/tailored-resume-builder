@@ -185,7 +185,7 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
   - Files: `src/app/api/gaps/route.ts`, fit UI on `/new` and jobs, profile store
   - Test: a confirmed skill is added and the score rises; "I have none" records a true gap and returns a resource; an empty answer does not add a claim.
 
-- [ ] 10. Inline fact-locked bullet coach
+- [x] 10. Inline fact-locked bullet coach
   - Approach: In the resume viewer, click a bullet to add a metric, tighten to one line, align to the JD, or rephrase. Check every suggestion against profile facts and the AI-style lint. The user accepts or rejects it. Rejected suggestions leave the bullet unchanged.
   - Files: `src/lib/bullet-coach.ts`, `src/app/api/resumes/[id]/coach/route.ts`, `src/app/r/[id]/page.tsx`
   - Test: a coached bullet that invents a metric is rejected; a fact-safe tighten can be accepted; reject keeps the original text.

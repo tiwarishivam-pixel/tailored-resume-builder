@@ -33,7 +33,10 @@ import { scoreFit, shortJobTitle, skillMatches } from "../src/lib/fit-score";
 import { rankJobs } from "../src/lib/jobs/rank";
 import { POST as gapsPost } from "../src/app/api/gaps/route";
 import { getPrefs } from "../src/lib/prefs";
-import { getProfile as readProfile } from "../src/lib/store";
+import { getProfile as readProfile, getResume } from "../src/lib/store";
+import { POST as coachPost } from "../src/app/api/resumes/[id]/coach/route";
+import { suggestBullet } from "../src/lib/bullet-coach";
+import { conservativeResume } from "../src/lib/pipeline/conservative";
 
 describe("round 2 landing", () => {
   it("keeps the marketing page public without opening the signed-in app", () => {
@@ -414,5 +417,56 @@ describe("round 2 gap fill", () => {
     expect((await getPrefs(user.id)).trueGaps).toContain("Rust");
     const profile = await readProfile(user.id);
     expect(profile.skills.flatMap((group) => group.items).join(" ").toLowerCase()).not.toContain("rust");
+  });
+});
+
+describe("round 2 bullet coach", () => {
+  it("rejects invented metrics and keeps a rejected bullet unchanged", async () => {
+    const profile = SAMPLE_PROFILES.fresher.profile;
+    const analysis = mockAnalyzeJd(SAMPLE_JDS.fresher.text);
+    const resume = conservativeResume(profile, analysis);
+    const bullet = "Exported weekly CSV reports for the faculty coordinator.";
+    const invented = suggestBullet({
+      action: "metric",
+      bullet,
+      sourceText: bullet,
+      profile,
+      jdText: SAMPLE_JDS.fresher.text,
+      resume,
+      path: "bullet",
+    });
+    expect(invented.ok).toBe(false);
+
+    const tight = suggestBullet({
+      action: "tighten",
+      bullet: "Built a React dashboard used by 12 operations analysts to review failed UPI payments.",
+      sourceText: "Built a React dashboard used by 12 operations analysts to review failed UPI payments.",
+      profile,
+      jdText: SAMPLE_JDS.fresher.text,
+      resume,
+      path: "bullet",
+    });
+    expect(tight.ok).toBe(true);
+
+    const { user, cookie } = await sessionFor("coach@example.com");
+    await saveProfile(user.id, profile);
+    const generated = await generatePost(
+      authed("http://localhost:3000/api/generate", cookie, { jdText: SAMPLE_JDS.fresher.text }),
+    );
+    const generatedData = await generated.json();
+    expect(generated.status).toBe(200);
+    const stored = await getResume(user.id, generatedData.id);
+    const before = JSON.stringify(stored?.tailored);
+    const rejected = await coachPost(
+      authed(`http://localhost:3000/api/resumes/${generatedData.id}/coach`, cookie, {
+        action: "metric",
+        bullet: "Exported weekly CSV reports for the faculty coordinator.",
+        sourceText: "Exported weekly CSV reports for the faculty coordinator.",
+      }),
+      { params: Promise.resolve({ id: generatedData.id }) },
+    );
+    expect(rejected.status).toBe(400);
+    const after = await getResume(user.id, generatedData.id);
+    expect(JSON.stringify(after?.tailored)).toBe(before);
   });
 });
