@@ -51,7 +51,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `src/lib/typst-render.ts`
   - Test: after a render, the temp directory is gone; source no longer contains the unused compiler helper.
 
-- [ ] 10. Bind connector OAuth callbacks to the signed-in owner
+- [x] 10. Bind connector OAuth callbacks to the signed-in owner
   - Approach: Drive, Notion, Slack, and GitHub callbacks require a session whose user id matches the owner stored with the OAuth state.
   - Files: `src/app/api/connectors/{drive,notion,slack,github}/callback/route.ts`, `src/lib/ingest/oauth.ts`
   - Test: callback without a matching session does not save a connector token.

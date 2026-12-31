@@ -19,6 +19,10 @@ import { readdir, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { renderResume } from "../src/lib/typst-render";
 import { SECTION_IDS } from "../src/lib/schema";
+import { GET as driveCallback } from "../src/app/api/connectors/drive/callback/route";
+import { GET as githubCallback } from "../src/app/api/connectors/github/callback/route";
+import { createOauthState } from "../src/lib/ingest/oauth";
+import { getConnector } from "../src/lib/ingest/store";
 import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
@@ -391,5 +395,30 @@ describe("Typst temp cleanup", () => {
     });
     const after = (await readdir(tmpdir())).filter((name) => name.startsWith("onesheet-") && !before.has(name));
     expect(after).toEqual([]);
+  });
+});
+
+describe("connector OAuth callbacks", () => {
+  it("does not save a connector token without a matching signed-in owner", async () => {
+    const owner = await createUser({ name: "Owner", email: "oauth-owner@example.com", emailVerified: true });
+    const other = await createUser({ name: "Other", email: "oauth-other@example.com", emailVerified: true });
+    const state = await createOauthState(owner.id, "drive");
+    const seed = new Request("http://localhost:3000/api/connectors/drive/callback");
+    const otherSession = await createSession({ user: other, request: seed, twoFactorOk: true });
+    const response = await driveCallback(
+      new Request(`http://localhost:3000/api/connectors/drive/callback?code=abc&state=${state}`, {
+        headers: { cookie: `onesheet_session=${encodeURIComponent(otherSession.token)}` },
+      }),
+    );
+    expect(response.status).toBeGreaterThanOrEqual(300);
+    expect(await getConnector(owner.id, "drive")).toBeNull();
+    expect(await getConnector(other.id, "drive")).toBeNull();
+
+    const githubState = await createOauthState(owner.id, "github");
+    const github = await githubCallback(
+      new Request(`http://localhost:3000/api/connectors/github/callback?code=abc&state=${githubState}`),
+    );
+    expect(github.status).toBe(401);
+    expect(await getConnector(owner.id, "github")).toBeNull();
   });
 });

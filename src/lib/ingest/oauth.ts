@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { requireViewer } from "../auth";
 import { sql } from "../db";
 
 export function oauthConfigured(idEnv: string, secretEnv: string): boolean {
@@ -24,6 +25,14 @@ export async function consumeOauthState(connector: string, state: string): Promi
   if (!value) return null;
   const [owner, created] = value.split("|");
   if (!owner || Date.now() - Number(created) > 15 * 60 * 1000) return null;
+  return owner;
+}
+
+export async function requireOauthOwner(request: Request, connector: string, state: string): Promise<string | null> {
+  const viewer = await requireViewer(request);
+  if (viewer instanceof Response) return null;
+  const owner = await consumeOauthState(connector, state);
+  if (!owner || owner !== viewer.sub) return null;
   return owner;
 }
 

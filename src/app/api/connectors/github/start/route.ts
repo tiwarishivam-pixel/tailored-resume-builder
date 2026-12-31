@@ -1,6 +1,7 @@
 import { requireViewer, privateJson } from "@/lib/auth";
 import { collectGithub, githubConfigured } from "@/lib/ingest/connectors";
 import { ingestDocument } from "@/lib/ingest/pipeline";
+import { createOauthState } from "@/lib/ingest/oauth";
 import { saveConnector } from "@/lib/ingest/store";
 
 export async function GET(request: Request) {
@@ -16,7 +17,7 @@ export async function GET(request: Request) {
     client_id: process.env.GITHUB_CLIENT_ID!.trim(),
     redirect_uri: `${origin}/api/connectors/github/callback`,
     scope: "read:user public_repo",
-    state: viewer.sub,
+    state: await createOauthState(viewer.sub, "github"),
   });
   return privateJson({ url: `https://github.com/login/oauth/authorize?${params.toString()}` });
 }
