@@ -80,10 +80,11 @@ function tightenWording(resume: TailoredResume): TailoredResume | null {
   if (next.summary.length > 180) consider(next.summary, (value) => {
     next.summary = value;
   });
-  if (!longest || longest.text.length < 120) return null;
-  const shortened = longest.text.slice(0, 140).replace(/\s+\S*$/, "").replace(/[.,;:]$/, "");
-  if (shortened.length >= longest.text.length) return null;
-  longest.set(`${shortened}.`);
+  const target = longest as { text: string; set: (value: string) => void } | null;
+  if (!target || target.text.length < 120) return null;
+  const shortened = target.text.slice(0, 140).replace(/\s+\S*$/, "").replace(/[.,;:]$/, "");
+  if (shortened.length >= target.text.length) return null;
+  target.set(`${shortened}.`);
   return next;
 }
 
