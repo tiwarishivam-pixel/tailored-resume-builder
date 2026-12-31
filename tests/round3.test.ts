@@ -14,6 +14,7 @@ import { cacheStats, contentHash, resetCacheStats, runWithCacheOwner } from "../
 import { scoreResume } from "../evals/scorecard";
 import { chooseJudge, crossJudge, writerModel } from "../src/lib/pipeline/cross-judge";
 import { parseResumePdf, structuredAtsIssues } from "../src/lib/pipeline/ats-structured";
+import { checkHumanLikeness, repairHumanLikeness } from "../src/lib/human-likeness";
 
 describe("round 3 plan then write", () => {
   it("picks 3 or 4 real items with a reason before writing", async () => {
@@ -239,6 +240,33 @@ describe("round 3 structured ATS parse", () => {
     expect(structuredAtsIssues(parsed, result.resume!)).toEqual([]);
   });
 });
+
+describe("round 3 human likeness", () => {
+  it("flags repeated openers and overused verbs, then repairs them", async () => {
+    const profile = SAMPLE_PROFILES.fresher.profile;
+    const result = await runPipeline(profile, SAMPLE_JDS.fresher.text);
+    const resume = structuredClone(result.resume!);
+    const bullets = resume.experience[0]!.bullets;
+    bullets[0]!.text = "Spearheaded the campus dashboard for 12 analysts.";
+    bullets[0]!.sourceText = "Built a React dashboard used by 12 analysts.";
+    if (bullets[1]) {
+      bullets[1]!.text = "Leveraged SQL checks for the weekly report.";
+      bullets[1]!.sourceText = "Wrote SQL checks for the weekly report.";
+    }
+    if (resume.projects[0]?.bullets[0]) {
+      resume.projects[0].bullets[0].text = "Spearheaded a second dashboard for 8 students.";
+      resume.projects[0].bullets[0].sourceText = "Built a second dashboard for 8 students.";
+    }
+    const flagged = checkHumanLikeness(resume);
+    expect(flagged.ok).toBe(false);
+    expect(flagged.issues.some((issue) => issue.kind === "verb")).toBe(true);
+    const repaired = repairHumanLikeness(resume);
+    expect(checkHumanLikeness(repaired).ok).toBe(true);
+    expect(JSON.stringify(repaired).toLowerCase()).not.toContain("spearheaded");
+    expect(JSON.stringify(repaired).toLowerCase()).not.toContain("leveraged");
+  });
+});
+
 
 
 

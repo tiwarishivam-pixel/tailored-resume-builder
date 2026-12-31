@@ -5,6 +5,7 @@ import { keywordReport } from "../keywords";
 import { tailoredResumeSchema, type JdAnalysis, type Profile, type SectionId, type TailoredResume } from "../schema";
 import { checkAtsParse } from "./ats";
 import { checkGrammar } from "./grammar";
+import { checkHumanLikeness } from "../human-likeness";
 import type { EvidenceMap, GateResult } from "./types";
 import type { RenderResult } from "../typst-render";
 import { formatDates } from "../render-model";
@@ -79,6 +80,14 @@ export async function runGates(options: {
     label: "Grammar and tense",
     ok: grammar.ok,
     detail: grammar.ok ? "Bullets are consistent, unique, and in the right tense." : grammar.issues[0]?.message ?? "Grammar issue.",
+  });
+
+  const human = checkHumanLikeness(ai.resume);
+  gates.push({
+    id: "human",
+    label: "Human likeness",
+    ok: human.ok,
+    detail: human.ok ? "Openers, verbs, and bullet lengths look varied." : human.issues[0]?.message ?? "The draft sounds templated.",
   });
 
   const datesOk = datesConsistent(options.resume);

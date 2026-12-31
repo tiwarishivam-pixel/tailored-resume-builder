@@ -277,7 +277,7 @@ Baseline: `505fe9c`. Do these items in order. Tick an item only after its code, 
   - Files: `src/lib/pipeline/ats-structured.ts`, gates, eval scorecard
   - Test: a rendered sample PDF yields the name, email, phone, a title, a date, and a skill.
 
-- [ ] 10. Human-likeness checks
+- [x] 10. Human-likeness checks
   - Approach: Flag repeated sentence structures, overused verbs, bullets that start with the same word, buzzword density, and uniform bullet lengths. Feed those flags into the repair loop.
   - Files: `src/lib/human-likeness.ts`, pipeline run, gates
   - Test: repeated openers and spearheaded or leveraged are flagged; a repaired resume clears the flag.

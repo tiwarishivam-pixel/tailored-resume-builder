@@ -10,6 +10,7 @@ import { criticPassed, judgeResume } from "./critic";
 import { mapEvidence } from "./evidence";
 import { runGates } from "./gates";
 import { repairGrammar } from "./grammar";
+import { repairHumanLikeness } from "../human-likeness";
 import { validateJobDescription } from "./jd-guard";
 import { mirrorJdVocabulary } from "./mirror";
 import { applyPlan, applySelection, planResume } from "./plan";
@@ -58,7 +59,7 @@ async function renderAndGate(
   paper?: "a4" | "letter",
 ) {
   const linted = lintResume(resume);
-  const cleaned = repairGrammar(linted.resume);
+  const cleaned = repairHumanLikeness(repairGrammar(linted.resume));
   const fit = await fitOnePage({ resume: cleaned, templateId, sectionOrder, hiddenSections, paper });
   const checked = await runGates({
     profile,
@@ -173,6 +174,7 @@ function repairFromGates(
   if (failing.has("fabrication") || failing.has("schema") || failing.has("grammar") || failing.has("ai-tell")) {
     return conservativeResume(profile, analysis);
   }
+  if (failing.has("human")) return repairHumanLikeness(resume);
   return resume;
 }
 

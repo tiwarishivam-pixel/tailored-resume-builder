@@ -14,6 +14,7 @@ export type GateId =
   | "jd-alignment"
   | "ai-tell"
   | "grammar"
+  | "human"
   | "render"
   | "ats";
 
