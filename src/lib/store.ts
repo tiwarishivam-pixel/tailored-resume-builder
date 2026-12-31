@@ -17,6 +17,10 @@ export type ResumeRecord = {
   keywords: unknown;
   fabrication: unknown;
   coverLetter: string;
+  recruiterMessage: string;
+  hiringMessage: string;
+  jobKey: string;
+  outcome: string;
   fitLog: unknown;
   pipeline: unknown;
   usedFallback: boolean;
@@ -45,8 +49,8 @@ export async function saveProfile(owner: string, profile: Profile): Promise<Prof
 export async function listResumes(owner: string): Promise<ResumeRecord[]> {
   const rows = await sql<Record<string, unknown>>(
     `select id, title, company, job_url, jd_text, analysis, tailored, template_id, section_order,
-            hidden_sections, match_score, keywords, fabrication, cover_letter, fit_log, pipeline,
-            used_fallback, fallback_notes, created_at, updated_at
+            hidden_sections, match_score, keywords, fabrication, cover_letter, recruiter_message, hiring_message,
+            job_key, outcome, fit_log, pipeline, used_fallback, fallback_notes, created_at, updated_at
      from resumes where owner_sub = $1 order by created_at desc`,
     [owner],
   );
@@ -56,8 +60,8 @@ export async function listResumes(owner: string): Promise<ResumeRecord[]> {
 export async function getResume(owner: string, id: string): Promise<ResumeRecord | null> {
   const rows = await sql<Record<string, unknown>>(
     `select id, title, company, job_url, jd_text, analysis, tailored, template_id, section_order,
-            hidden_sections, match_score, keywords, fabrication, cover_letter, fit_log, pipeline,
-            used_fallback, fallback_notes, created_at, updated_at
+            hidden_sections, match_score, keywords, fabrication, cover_letter, recruiter_message, hiring_message,
+            job_key, outcome, fit_log, pipeline, used_fallback, fallback_notes, created_at, updated_at
      from resumes where owner_sub = $1 and id = $2`,
     [owner, id],
   );
@@ -74,15 +78,19 @@ export async function insertResume(
     jdText: string;
     result: PipelineResult;
     coverLetter: string;
+    recruiterMessage?: string;
+    hiringMessage?: string;
+    jobKey?: string;
   },
 ): Promise<void> {
   const { result } = input;
   await sql(
     `insert into resumes (
       id, owner_sub, title, company, job_url, jd_text, analysis, tailored, template_id, section_order,
-      hidden_sections, match_score, keywords, fabrication, cover_letter, fit_log, pipeline, used_fallback, fallback_notes
+      hidden_sections, match_score, keywords, fabrication, cover_letter, recruiter_message, hiring_message, job_key,
+      fit_log, pipeline, used_fallback, fallback_notes
     ) values (
-      $1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9,$10::jsonb,$11::jsonb,$12,$13::jsonb,$14::jsonb,$15,$16::jsonb,$17::jsonb,$18,$19::jsonb
+      $1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9,$10::jsonb,$11::jsonb,$12,$13::jsonb,$14::jsonb,$15,$16,$17,$18,$19::jsonb,$20::jsonb,$21,$22::jsonb
     )`,
     [
       input.id,
@@ -100,6 +108,9 @@ export async function insertResume(
       JSON.stringify({ covered: result.coveredKeywords, missing: result.missingKeywords }),
       JSON.stringify(result.fabrication),
       input.coverLetter,
+      input.recruiterMessage ?? "",
+      input.hiringMessage ?? "",
+      input.jobKey ?? (input.jobUrl || `${input.company}|${input.title}`),
       JSON.stringify({ pageCount: result.pageCount }),
       JSON.stringify({
         gates: result.gates,
@@ -123,6 +134,9 @@ export async function updateResume(
     sectionOrder: unknown;
     hiddenSections: unknown;
     coverLetter: string;
+    recruiterMessage: string;
+    hiringMessage: string;
+    outcome: string;
     pipeline: unknown;
   }>,
 ): Promise<void> {
@@ -135,7 +149,10 @@ export async function updateResume(
       section_order = $5::jsonb,
       hidden_sections = $6::jsonb,
       cover_letter = $7,
-      pipeline = $8::jsonb,
+      recruiter_message = $8,
+      hiring_message = $9,
+      outcome = $10,
+      pipeline = $11::jsonb,
       updated_at = now()
      where owner_sub = $1 and id = $2`,
     [
@@ -146,6 +163,9 @@ export async function updateResume(
       JSON.stringify(patch.sectionOrder ?? current.sectionOrder),
       JSON.stringify(patch.hiddenSections ?? current.hiddenSections),
       patch.coverLetter ?? current.coverLetter,
+      patch.recruiterMessage ?? current.recruiterMessage,
+      patch.hiringMessage ?? current.hiringMessage,
+      patch.outcome ?? current.outcome,
       JSON.stringify(patch.pipeline ?? current.pipeline),
     ],
   );
@@ -167,6 +187,10 @@ function mapResume(row: Record<string, unknown>): ResumeRecord {
     keywords: row.keywords,
     fabrication: row.fabrication,
     coverLetter: String(row.cover_letter ?? ""),
+    recruiterMessage: String(row.recruiter_message ?? ""),
+    hiringMessage: String(row.hiring_message ?? ""),
+    jobKey: String(row.job_key ?? ""),
+    outcome: String(row.outcome ?? ""),
     fitLog: row.fit_log,
     pipeline: row.pipeline,
     usedFallback: Boolean(row.used_fallback),

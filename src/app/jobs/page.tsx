@@ -27,6 +27,7 @@ export default function JobsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [askApply, setAskApply] = useState(false);
 
   async function search() {
     setLoading(true);
@@ -176,14 +177,67 @@ export default function JobsPage() {
               </p>
               <p className="mt-2 text-sm">{selected.why}</p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <a className="os-btn" href={selected.url} target="_blank" rel="noreferrer">
+                <button
+                  className="os-btn"
+                  type="button"
+                  onClick={() => {
+                    window.open(selected.url, "_blank", "noreferrer");
+                    setAskApply(true);
+                    void fetch("/api/applications", {
+                      method: "POST",
+                      headers: { "content-type": "application/json" },
+                      body: JSON.stringify({
+                        title: selected.title,
+                        company: selected.company,
+                        location: selected.location,
+                        url: selected.url,
+                        description: selected.description,
+                        status: "saved",
+                        jobId: selected.id,
+                      }),
+                    });
+                  }}
+                >
                   Apply
-                </a>
+                </button>
                 <button className="os-btn-secondary" type="button" onClick={() => void tailor()} disabled={busy}>
                   {busy ? "Tailoring resume" : "Tailor resume"}
                 </button>
               </div>
               <p className="mt-2 text-xs text-muted">Apply opens the original job page. You submit the application yourself.</p>
+              {askApply ? (
+                <div className="mt-3 rounded-lg border border-line p-3">
+                  <p className="text-sm font-semibold">Did you apply?</p>
+                  <div className="mt-2 flex gap-2">
+                    <button
+                      className="os-btn"
+                      type="button"
+                      onClick={() => {
+                        void fetch("/api/applications", {
+                          method: "POST",
+                          headers: { "content-type": "application/json" },
+                          body: JSON.stringify({
+                            title: selected.title,
+                            company: selected.company,
+                            location: selected.location,
+                            url: selected.url,
+                            description: selected.description,
+                            status: "applied",
+                            appliedAt: new Date().toISOString(),
+                            jobId: selected.id,
+                          }),
+                        });
+                        setAskApply(false);
+                      }}
+                    >
+                      Yes
+                    </button>
+                    <button className="os-btn-secondary" type="button" onClick={() => setAskApply(false)}>
+                      Not yet
+                    </button>
+                  </div>
+                </div>
+              ) : null}
               <p className="mt-4 whitespace-pre-wrap text-sm text-muted">{selected.description}</p>
             </>
           ) : null}

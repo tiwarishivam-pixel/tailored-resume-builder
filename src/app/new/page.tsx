@@ -10,6 +10,10 @@ export default function NewResumePage() {
   const [jobUrl, setJobUrl] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [fit, setFit] = useState<{
+    score: number;
+    items: Array<{ keyword: string; status: string; evidence: Array<{ label: string }> }>;
+  } | null>(null);
 
   async function loadSample(key: string) {
     const res = await fetch("/api/samples");
@@ -31,6 +35,21 @@ export default function NewResumePage() {
       return;
     }
     setJdText(data.text);
+  }
+
+  async function checkFit() {
+    setError("");
+    const res = await fetch("/api/fit", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jdText }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setError(data.error ?? "Could not score this job.");
+      return;
+    }
+    setFit(data);
   }
 
   async function generate() {
@@ -92,10 +111,30 @@ export default function NewResumePage() {
           />
         </label>
         {error ? <p className="text-sm danger-text">{error}</p> : null}
-        <button onClick={generate} disabled={busy} className="os-btn">
-          {busy ? "Running quality gates" : "Generate one-page resume"}
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button onClick={() => void checkFit()} className="os-btn-secondary">
+            Check fit
+          </button>
+          <button onClick={generate} disabled={busy} className="os-btn">
+            {busy ? "Running quality gates" : "Generate one-page resume"}
+          </button>
+        </div>
       </section>
+      {fit ? (
+        <section className="os-card p-4">
+          <h2 className="font-semibold">Fit score {fit.score}</h2>
+          <p className="mt-1 text-sm text-muted">Missing keywords are mapped to your real projects or marked as a true gap. Nothing is invented.</p>
+          <ul className="mt-3 space-y-2 text-sm">
+            {fit.items.map((item) => (
+              <li key={item.keyword}>
+                <span className="font-semibold">{item.keyword}</span>
+                {": "}
+                {item.status === "mapped" ? item.evidence.map((entry) => entry.label).join(", ") : "True gap"}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }

@@ -278,6 +278,22 @@ export default function ResultPage() {
             onBlur={(event) => void patch({ coverLetter: event.target.value })}
           />
         </section>
+        <section className="os-card p-4">
+          <h2 className="font-semibold">Recruiter message</h2>
+          <textarea
+            className="os-input mt-2 min-h-24"
+            defaultValue={String(record.recruiterMessage ?? "")}
+            onBlur={(event) => void patch({ recruiterMessage: event.target.value })}
+          />
+        </section>
+        <section className="os-card p-4">
+          <h2 className="font-semibold">Hiring manager message</h2>
+          <textarea
+            className="os-input mt-2 min-h-24"
+            defaultValue={String(record.hiringMessage ?? "")}
+            onBlur={(event) => void patch({ hiringMessage: event.target.value })}
+          />
+        </section>
 
         <div className="flex flex-wrap gap-2">
           <a className="os-btn" href={`/api/resumes/${params.id}/pdf`}>
@@ -287,9 +303,28 @@ export default function ResultPage() {
             Download DOCX
           </a>
           {jobUrl ? (
-            <a className="os-btn-secondary" href={jobUrl} target="_blank" rel="noreferrer">
+            <button
+              className="os-btn-secondary"
+              type="button"
+              onClick={() => {
+                window.open(jobUrl, "_blank", "noreferrer");
+                const applied = window.confirm("Did you apply?");
+                void fetch("/api/applications", {
+                  method: "POST",
+                  headers: { "content-type": "application/json" },
+                  body: JSON.stringify({
+                    title: String(record.title ?? "Role"),
+                    company: String(record.company ?? ""),
+                    url: jobUrl,
+                    status: applied ? "applied" : "saved",
+                    appliedAt: applied ? new Date().toISOString() : null,
+                    resumeId: params.id,
+                  }),
+                });
+              }}
+            >
               Apply
-            </a>
+            </button>
           ) : null}
         </div>
         <p className="text-xs text-muted">

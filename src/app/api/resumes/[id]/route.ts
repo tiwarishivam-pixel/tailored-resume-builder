@@ -27,6 +27,9 @@ export async function PATCH(request: Request, { params }: Params) {
     sectionOrder?: SectionId[];
     hiddenSections?: SectionId[];
     coverLetter?: string;
+    recruiterMessage?: string;
+    hiringMessage?: string;
+    outcome?: string;
   };
   const tailored = body.tailored ? tailoredResumeSchema.parse(body.tailored) : tailoredResumeSchema.parse(current.tailored);
   const linted = lintResume(tailored).resume;
@@ -40,6 +43,9 @@ export async function PATCH(request: Request, { params }: Params) {
     sectionOrder,
     hiddenSections,
     coverLetter: body.coverLetter,
+    recruiterMessage: body.recruiterMessage,
+    hiringMessage: body.hiringMessage,
+    outcome: body.outcome,
   });
   return privateJson({
     resume: await getResume(viewer.sub, id),

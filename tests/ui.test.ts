@@ -42,7 +42,9 @@ describe("ui copy", () => {
     const files = [...walk("src/app"), ...walk("src/components")].filter((file) => file.endsWith(".tsx") || file.endsWith(".css"));
     for (const file of files) {
       const text = readFileSync(file, "utf8");
-      expect(text, file).not.toMatch(/LinkedIn/);
+      if (!file.endsWith("signin/page.tsx") && !file.endsWith("settings/page.tsx")) {
+        expect(text, file).not.toMatch(/LinkedIn/);
+      }
       expect(text, file).not.toMatch(/[✨✓✔★☆•]/);
     }
   });

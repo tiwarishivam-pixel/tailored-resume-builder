@@ -116,7 +116,7 @@ export function mockAnalyzeJd(text: string): JdAnalysis {
     unique(
       block
         .split(/\n|,/)
-        .map((item) => item.replace(/^[-*•]\s*/, "").trim())
+        .map((item) => item.replace(/^[-*•]\s*/, "").replace(/[.?!,;:]+$/g, "").trim())
         .filter((item) => item.length > 1 && item.length < 60),
     );
   const mustHave = takeItems(mustBlock);

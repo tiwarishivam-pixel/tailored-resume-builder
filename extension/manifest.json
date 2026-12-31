@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "OneSheet Autofill",
+  "version": "1.0.0",
+  "description": "Fill Greenhouse, Lever, Ashby, and Workday application forms from your OneSheet profile. The extension never submits the form.",
+  "action": { "default_popup": "popup.html", "default_title": "OneSheet Autofill" },
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://boards.greenhouse.io/*",
+        "https://job-boards.greenhouse.io/*",
+        "https://jobs.lever.co/*",
+        "https://jobs.ashbyhq.com/*",
+        "https://*.myworkdayjobs.com/*",
+        "https://*.workday.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

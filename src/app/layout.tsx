@@ -21,11 +21,30 @@ const themeScript = `
 })();
 `;
 
+const csrfScript = `
+(function () {
+  var orig = window.fetch;
+  window.fetch = function (input, init) {
+    init = init ? Object.assign({}, init) : {};
+    var method = String(init.method || (input && input.method) || "GET").toUpperCase();
+    if (method !== "GET" && method !== "HEAD") {
+      var match = document.cookie.split("; ").find(function (row) { return row.indexOf("onesheet_csrf=") === 0; });
+      var token = match ? decodeURIComponent(match.split("=").slice(1).join("=")) : "";
+      var headers = new Headers(init.headers || (input && input.headers) || undefined);
+      if (token && !headers.has("x-csrf-token")) headers.set("x-csrf-token", token);
+      init.headers = headers;
+    }
+    return orig.call(this, input, init);
+  };
+})();
+`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="h-full" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: csrfScript }} />
       </head>
       <body className="min-h-full">
         <AppShell>{children}</AppShell>

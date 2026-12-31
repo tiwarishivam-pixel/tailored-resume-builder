@@ -34,15 +34,32 @@ OpenAI-compatible providers stay optional through `OPENAI_API_KEY` or `GROQ_API_
 
 ## Auth and storage
 
-Published private or team apps use Grok Bot sign-in. The app reads the viewer from `cursor/identity.ts` and stores each person's profile, sources, and resume history in the app Postgres database (`cursor-app.json`). Locally, PGlite is used when `DATABASE_URL` is unset, and the identity helper simulates a development viewer.
+OneSheet uses Auth.js (NextAuth v5) with database sessions. Passwords are hashed with Argon2id. Sessions live in httpOnly, SameSite=Lax cookies and rotate on login. Published private or team apps can still map a Grok Bot viewer onto an account. Locally, PGlite is used when `DATABASE_URL` is unset.
 
-Connector tokens are encrypted at rest. Disconnect a source or delete your data from the Sources page.
+Sign in with email and password, a magic link, Google, GitHub, LinkedIn, or a passkey. Demo mode still works without OAuth, SMTP, or model keys: use Continue with the demo account. Without SMTP, verification, reset, magic-link, and digest messages are stored in the in-app mailbox and shown on the page.
+
+Connector tokens are encrypted at rest with AES-256-GCM. Set `TOKEN_ENCRYPTION_KEY` in production. Revoke or disconnect a source from Settings.
+
+Copy `.env.example` and fill the values you have. The app runs without those keys.
+
+Needed environment variables:
+
+- `AUTH_SECRET` for Auth.js
+- `TOKEN_ENCRYPTION_KEY` for connector token encryption
+- `CRON_SECRET` for the daily job-alert route
+- `DATABASE_URL` in production
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` for outbound email
+- `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET`, `AUTH_GITHUB_ID` / `AUTH_GITHUB_SECRET`, `AUTH_LINKEDIN_ID` / `AUTH_LINKEDIN_SECRET` for live sign-in OAuth
+- `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET`, `NOTION_CLIENT_ID` / `NOTION_CLIENT_SECRET`, `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`, `SLACK_CLIENT_ID` / `SLACK_CLIENT_SECRET` for profile imports
+- `ANTHROPIC_API_KEY` for live model calls
 
 ## Chat agent
 
 The home feed opens the product. The agent chat lives at `/chat`. It can find jobs, read a pasted job link or description, tailor a one-page resume, and follow up with requests such as shorten, swap template, cover letter, or similar jobs. Tool progress is shown in the chat. Apply opens the original job URL. The user submits the application.
 
 The interface uses a light theme and a dark theme. The default follows the system setting, and Settings can pin light or dark.
+
+After sign-in, the product also includes a fit score before generation, cover letters and recruiter notes, an application tracker, interview prep, job alerts, resume versions, an ATS checker, and a public profile at `/u/[username]`. The Chrome extension in `extension/` fills Greenhouse, Lever, Ashby, and Workday forms and never submits them.
 
 Job search uses public Greenhouse, Lever, and Ashby board APIs. Adzuna and JSearch are optional aggregators behind `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, and `JSEARCH_API_KEY`. LinkedIn, Naukri, and Internshala are not scraped. A pasted job URL is fetched once.
 
@@ -90,6 +107,7 @@ npm start
 - Ingestion merge, provenance, and LinkedIn CSV parsing
 - Ten profile+JD fixtures that must pass every quality gate with zero fabrication
 - Agent tools and a demo path from job search to a tailored resume and apply link
+- Auth helpers, fit and gap mapping, letters, interview prep, resume diffs, ATS parsing, public-profile privacy, and the Chrome extension never-submit rule
 
 ## Limits
 

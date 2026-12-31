@@ -5,6 +5,7 @@ import { filterProfileForJd } from "@/lib/ingest/filter";
 import { getGenerationProfile, markProfileVerified } from "@/lib/ingest/store";
 import { insertResume } from "@/lib/store";
 import { analyzeJobDescription } from "@/lib/llm";
+import { writeLetter } from "@/lib/letters";
 
 export async function POST(request: Request) {
   const viewer = await requireViewer(request);
@@ -23,6 +24,8 @@ export async function POST(request: Request) {
   }
   const id = `r_${Math.random().toString(36).slice(2, 10)}`;
   const coverLetter = await safeCoverLetter(profile, result);
+  const recruiterMessage = result.analysis ? await writeLetter("recruiter", profile, result.analysis) : "";
+  const hiringMessage = result.analysis ? await writeLetter("hiring_manager", profile, result.analysis) : "";
   await insertResume(viewer.sub, {
     id,
     title: result.analysis?.title || "Tailored resume",
@@ -31,6 +34,14 @@ export async function POST(request: Request) {
     jdText,
     result,
     coverLetter,
+    recruiterMessage,
+    hiringMessage,
   });
-  return privateJson({ id, result: { ...result, pdfBase64: undefined, svg: undefined }, coverLetter });
+  return privateJson({
+    id,
+    result: { ...result, pdfBase64: undefined, svg: undefined },
+    coverLetter,
+    recruiterMessage,
+    hiringMessage,
+  });
 }

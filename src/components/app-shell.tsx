@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { profileStrength } from "@/lib/profile-strength";
 import { emptyProfile, type Profile } from "@/lib/schema";
@@ -12,8 +12,6 @@ import {
   ProfileIcon,
   ResumeIcon,
   SettingsIcon,
-  SourcesIcon,
-  TemplateIcon,
 } from "./icons";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -21,24 +19,26 @@ const LINKS = [
   { href: "/", label: "Home", icon: HomeIcon },
   { href: "/chat", label: "Chat", icon: ChatIcon },
   { href: "/jobs", label: "Jobs", icon: JobsIcon },
+  { href: "/applications", label: "Tracker", icon: ResumeIcon },
   { href: "/history", label: "Resumes", icon: ResumeIcon },
-  { href: "/sources", label: "Sources", icon: SourcesIcon },
-  { href: "/templates", label: "Templates", icon: TemplateIcon },
+  { href: "/interview", label: "Interview", icon: ChatIcon },
   { href: "/profile", label: "Profile", icon: ProfileIcon },
 ];
+
+const AUTH_PATHS = ["/signin", "/signup", "/verify", "/reset", "/magic"];
 
 type JobTip = { id: string; title: string; company: string; matchScore: number };
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
-  if (href === "/history") return pathname.startsWith("/history") || pathname.startsWith("/r/") || pathname.startsWith("/new");
-  if (href === "/sources") return pathname.startsWith("/sources") || pathname.startsWith("/review");
-  if (href === "/profile") return pathname.startsWith("/profile") || pathname.startsWith("/settings");
+  if (href === "/history") return pathname.startsWith("/history") || pathname.startsWith("/r/") || pathname.startsWith("/new") || pathname.startsWith("/versions") || pathname.startsWith("/ats");
+  if (href === "/profile") return pathname.startsWith("/profile") || pathname.startsWith("/settings") || pathname.startsWith("/sources") || pathname.startsWith("/alerts");
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [mode, setMode] = useState("");
   const [profile, setProfile] = useState<Profile>(emptyProfile());
   const [loaded, setLoaded] = useState(false);
@@ -46,8 +46,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     fetch("/api/me")
-      .then((res) => res.json())
-      .then((data) => setMode(data.llmMode ?? ""))
+      .then(async (res) => {
+        const data = await res.json();
+        if (res.status === 401 && data.twoFactor) {
+          router.push("/signin/2fa");
+          return;
+        }
+        setMode(data.llmMode ?? "");
+      })
       .catch(() => undefined);
     fetch("/api/jobs", {
       method: "POST",
@@ -57,7 +63,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       .then((res) => res.json())
       .then((data) => setJobs((data.jobs ?? []).slice(0, 4)))
       .catch(() => undefined);
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     fetch("/api/profile")
@@ -75,7 +81,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     .map((part) => part[0]?.toUpperCase())
     .join("");
   const headline = profile.summary || profile.contact.location || "Complete your profile to improve job matches.";
-  const hideDefaultRail = pathname.startsWith("/jobs") || pathname.startsWith("/r/") || pathname.startsWith("/chat");
+  const hideDefaultRail = pathname.startsWith("/jobs") || pathname.startsWith("/r/") || pathname.startsWith("/chat") || pathname.startsWith("/applications");
+  const bare = AUTH_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`)) || pathname.startsWith("/u/");
+
+  if (bare) {
+    return <div className="min-h-screen bg-[var(--paper)] px-3">{children}</div>;
+  }
 
   return (
     <div className="min-h-screen pb-16 md:pb-0">
@@ -107,9 +118,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </nav>
             <div className="ml-auto flex items-center gap-2">
               <ThemeToggle />
+              <Link href="/alerts" className="text-sm font-semibold text-accent">
+                Alerts
+              </Link>
               <Link href="/settings" className="text-muted hover:text-ink" aria-label="Settings">
                 <SettingsIcon className="h-5 w-5" />
               </Link>
+              <button
+                type="button"
+                className="text-sm text-muted"
+                onClick={() => {
+                  void fetch("/api/account/logout", { method: "POST" }).then(() => {
+                    window.location.assign("/signin");
+                  });
+                }}
+              >
+                Sign out
+              </button>
             </div>
           </div>
         </header>

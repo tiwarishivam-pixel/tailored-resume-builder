@@ -3,7 +3,10 @@ import { sql } from "../db";
 
 async function encryptionKey(): Promise<Buffer> {
   const fromEnv = process.env.TOKEN_ENCRYPTION_KEY?.trim();
-  if (fromEnv) return Buffer.from(fromEnv.padEnd(32, "0").slice(0, 32));
+  if (fromEnv) {
+    if (/^[0-9a-fA-F]{64}$/.test(fromEnv)) return Buffer.from(fromEnv, "hex");
+    return Buffer.from(fromEnv.padEnd(32, "0").slice(0, 32));
+  }
   const rows = await sql<{ value: string }>("select value from app_secrets where name = $1", [
     "token_encryption_key",
   ]);

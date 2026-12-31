@@ -15,6 +15,8 @@ export async function GET(request: Request) {
       matchScore: item.matchScore,
       createdAt: item.createdAt,
       usedFallback: item.usedFallback,
+      jobKey: item.jobKey,
+      outcome: item.outcome,
     })),
   });
 }

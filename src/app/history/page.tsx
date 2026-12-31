@@ -31,9 +31,17 @@ export default function HistoryPage() {
         title="Resumes"
         description="Open a tailored resume, switch its template, or start a new one."
         actions={
-          <Link href="/new" className="os-btn">
-            Tailor a job
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/versions" className="os-btn-secondary">
+              Versions
+            </Link>
+            <Link href="/ats" className="os-btn-secondary">
+              ATS checker
+            </Link>
+            <Link href="/new" className="os-btn">
+              Tailor a job
+            </Link>
+          </div>
         }
       />
       {loading
