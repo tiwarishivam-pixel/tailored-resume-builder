@@ -31,6 +31,8 @@ import { decodeEncryptionKey, decryptSecret, encryptSecret } from "../src/lib/in
 import { POST as atsPost } from "../src/app/api/ats/route";
 import { POST as regeneratePost } from "../src/app/api/resumes/[id]/regenerate/route";
 import { POST as passkeyPost } from "../src/app/api/account/passkey/route";
+import { clientIp, cookieSecure } from "../src/lib/auth/request";
+import { sessionCookieHeader } from "../src/lib/auth/csrf";
 import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
@@ -633,5 +635,19 @@ describe("passkey login privacy", () => {
       last = response.status;
     }
     expect(last).toBe(429);
+  });
+});
+
+describe("trusted proxy headers", () => {
+  it("reads the client IP from the trusted header and sets Secure from HTTPS", () => {
+    const spoofed = new Request("http://localhost:3000/api/account/login", {
+      headers: { "x-forwarded-for": "1.2.3.4", "x-vercel-forwarded-for": "9.9.9.9" },
+    });
+    expect(clientIp(spoofed)).toBe("9.9.9.9");
+    const https = new Request("http://localhost:3000/", { headers: { "x-forwarded-proto": "https" } });
+    expect(cookieSecure(https)).toBe(true);
+    expect(sessionCookieHeader("token", https, 60)).toContain("Secure");
+    const http = new Request("http://localhost:3000/");
+    expect(cookieSecure(http)).toBe(false);
   });
 });

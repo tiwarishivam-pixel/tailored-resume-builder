@@ -1,6 +1,8 @@
 export function clientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || request.headers.get("x-real-ip") || "local";
+  const configured = process.env.TRUSTED_PROXY_HEADER?.trim().toLowerCase();
+  const headerName = configured || "x-vercel-forwarded-for";
+  const forwarded = request.headers.get(headerName)?.split(",")[0]?.trim();
+  return forwarded || "local";
 }
 
 export function clientAgent(request: Request): string {
@@ -13,7 +15,8 @@ export function requestOrigin(request: Request): string {
 
 export function cookieSecure(request: Request): boolean {
   const url = new URL(request.url);
-  return url.protocol === "https:" || process.env.NODE_ENV === "production";
+  const forwarded = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim().toLowerCase();
+  return url.protocol === "https:" || forwarded === "https";
 }
 
 export function readCookie(request: Request, name: string): string {

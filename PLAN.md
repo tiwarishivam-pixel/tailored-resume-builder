@@ -98,7 +98,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `src/app/api/account/passkey/route.ts`
   - Test: unknown email and known email without credentials return the same public shape; repeated attempts 429.
 
-- [ ] 19. Trust only configured proxy headers for IP and HTTPS
+- [x] 19. Trust only configured proxy headers for IP and HTTPS
   - Approach: Read client IP from `x-vercel-forwarded-for` or `TRUSTED_PROXY_HEADER`. Set Secure cookies from the request HTTPS protocol or `x-forwarded-proto`.
   - Files: `src/lib/auth/request.ts`, `.env.example`
   - Test: untrusted `x-forwarded-for` is ignored; `x-forwarded-proto: https` marks cookies Secure.
