@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { POST as magicPost } from "../src/app/api/account/magic/route";
 import { POST as resetPost } from "../src/app/api/account/reset/route";
+import { POST as applicationsPost } from "../src/app/api/applications/route";
+import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
 
 const originalEnv = { ...process.env };
@@ -68,5 +70,47 @@ describe("magic link and reset previews", () => {
     const payload = await response.json();
     expect(payload.preview).toBeUndefined();
     expect(JSON.stringify(payload)).not.toContain("token=");
+  });
+});
+
+describe("bearer authorization", () => {
+  it("returns 401 for an invalid bearer even when a session cookie is present", async () => {
+    const user = await createUser({ name: "Bearer", email: "bearer-fallback@example.com", emailVerified: true });
+    const request = new Request("http://localhost:3000/api/applications", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+    });
+    const session = await createSession({ user, request, twoFactorOk: true });
+    const response = await applicationsPost(
+      new Request("http://localhost:3000/api/applications", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: "Bearer invalid-token",
+          cookie: `onesheet_session=${encodeURIComponent(session.token)}; onesheet_csrf=test-csrf`,
+          origin: "http://localhost:3000",
+          host: "localhost:3000",
+          "x-csrf-token": "test-csrf",
+        },
+        body: JSON.stringify({ title: "Should not save" }),
+      }),
+    );
+    expect(response.status).toBe(401);
+    expect(await response.json()).toEqual({ error: "Invalid authorization token." });
+  });
+
+  it("still requires CSRF when Authorization is absent", async () => {
+    const response = await applicationsPost(
+      new Request("http://localhost:3000/api/applications", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: "http://localhost:3000",
+          host: "localhost:3000",
+        },
+        body: JSON.stringify({ title: "No csrf" }),
+      }),
+    );
+    expect(response.status).toBe(403);
   });
 });

@@ -26,8 +26,6 @@ export function clearSessionCookieHeader(request: Request): string {
 export function assertCsrf(request: Request): Response | null {
   const method = request.method.toUpperCase();
   if (method === "GET" || method === "HEAD" || method === "OPTIONS") return null;
-  const auth = request.headers.get("authorization") ?? "";
-  if (auth.toLowerCase().startsWith("bearer ")) return null;
   const origin = request.headers.get("origin");
   const host = request.headers.get("host");
   if (origin && host) {

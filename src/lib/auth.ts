@@ -48,12 +48,19 @@ async function viewerFromCursor(request: Request): Promise<Viewer | null> {
   return { sub: user.id, name: user.name || "You", email: user.email };
 }
 
+function authorizationPresent(request: Request): boolean {
+  return request.headers.has("authorization");
+}
+
 export async function requireViewer(request: Request): Promise<Viewer | Response> {
+  if (authorizationPresent(request)) {
+    const extension = await viewerFromExtension(request);
+    if (extension) return extension;
+    return Response.json({ error: "Invalid authorization token." }, { status: 401 });
+  }
+
   const csrf = assertCsrf(request);
   if (csrf) return csrf;
-
-  const extension = await viewerFromExtension(request);
-  if (extension) return extension;
 
   const current = await readRequestSession(request);
   if (current) {

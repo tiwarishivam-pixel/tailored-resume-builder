@@ -9,7 +9,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `src/lib/auth/mail.ts`, `src/app/api/account/magic/route.ts`, `src/app/api/account/reset/route.ts`, signup/verify callers if they also return preview, `.env.example`, `README.md`
   - Test: preview is omitted unless the dev flag is on; missing and existing emails get the same JSON shape; production path does not include the token.
 
-- [ ] 2. Reject invalid bearer tokens instead of falling back to the cookie session
+- [x] 2. Reject invalid bearer tokens instead of falling back to the cookie session
   - Approach: If an `Authorization` header is present, CSRF may skip cookie checks only after the bearer token is validated. An invalid bearer returns 401 and never uses the session cookie. Confirmed live bug: `POST /api/applications` with `Authorization: Bearer invalid` returned 200.
   - Files: `src/lib/auth/csrf.ts`, `src/lib/auth.ts`
   - Test: regression that an invalid bearer plus a valid session cookie is 401 on a mutating route; a missing Authorization header still requires CSRF.
