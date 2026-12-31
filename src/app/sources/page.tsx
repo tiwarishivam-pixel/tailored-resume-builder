@@ -158,8 +158,8 @@ function SourcesPage() {
   return (
     <div className="space-y-3">
       <PageHeader
-        title="Sources"
-        description="Each connector asks for consent, keeps the smallest scope, and sends extracted facts to review. Only verified facts are used to write a resume."
+        title="Import more"
+        description="Optional connectors. Each one is read-only, asks for consent, and can be disconnected in one click. Quick Start is enough if you already have a resume."
       />
       {status ? <p className="text-sm text-accent">{status}</p> : null}
       {error ? <p className="text-sm danger-text">{error}</p> : null}
@@ -195,7 +195,9 @@ function SourcesPage() {
 
         <article className="os-card p-5">
           <h2 className="font-semibold">GitHub</h2>
-          <p className="mt-1 text-sm text-muted">Read-only repos, READMEs, languages, and topics. Forks and tutorials are skipped.</p>
+          <p className="mt-1 text-sm text-muted">
+            Read-only. We look at public repos, READMEs, languages, and topics. We cannot change your GitHub account. Disconnect removes the token.
+          </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button className="os-btn whitespace-nowrap" onClick={() => void startOauth("/api/connectors/github/start")}>
               Connect GitHub
@@ -234,10 +236,17 @@ function SourcesPage() {
 
         <article className="os-card p-5">
           <h2 className="font-semibold">Notion</h2>
-          <p className="mt-1 text-sm text-muted">OAuth, then you pick the pages to import.</p>
-          <button className="os-btn mt-3" onClick={() => void startOauth("/api/connectors/notion/start")}>
-            Connect Notion
-          </button>
+          <p className="mt-1 text-sm text-muted">
+            Read-only. After you connect, you pick the pages to import. We cannot edit Notion. Disconnect removes the token.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button className="os-btn" onClick={() => void startOauth("/api/connectors/notion/start")}>
+              Connect Notion
+            </button>
+            <button className="os-btn-secondary" onClick={() => void disconnect("notion")}>
+              Disconnect
+            </button>
+          </div>
           <Picker items={notionPages} selected={selectedNotion} onChange={setSelectedNotion} />
           {notionPages.length ? (
             <button className="os-btn-secondary mt-3" onClick={() => void importSelected("/api/connectors/notion/pages", "pageIds", selectedNotion)}>
@@ -248,10 +257,17 @@ function SourcesPage() {
 
         <article className="os-card p-5">
           <h2 className="font-semibold">Google Drive and Docs</h2>
-          <p className="mt-1 text-sm text-muted">OAuth, then you pick the files. Nothing else in Drive is read.</p>
-          <button className="os-btn mt-3" onClick={() => void startOauth("/api/connectors/drive/start")}>
-            Connect Drive
-          </button>
+          <p className="mt-1 text-sm text-muted">
+            Read-only. You pick the files. Nothing else in Drive is read, and we cannot change your files. Disconnect removes the token.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button className="os-btn" onClick={() => void startOauth("/api/connectors/drive/start")}>
+              Connect Drive
+            </button>
+            <button className="os-btn-secondary" onClick={() => void disconnect("drive")}>
+              Disconnect
+            </button>
+          </div>
           <Picker items={driveFiles} selected={selectedDrive} onChange={setSelectedDrive} />
           {driveFiles.length ? (
             <button className="os-btn-secondary mt-3" onClick={() => void importSelected("/api/connectors/drive/files", "fileIds", selectedDrive)}>
@@ -269,9 +285,14 @@ function SourcesPage() {
             <input type="checkbox" checked={slackConsent} onChange={(e) => setSlackConsent(e.target.checked)} />
             I consent to import my own Slack profile and only the channels I select. I understand this can include workplace messages.
           </label>
-          <button className="os-btn-secondary mt-3" onClick={() => void enableSlack()}>
-            Enable Slack
-          </button>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button className="os-btn-secondary" onClick={() => void enableSlack()}>
+              Enable Slack
+            </button>
+            <button className="os-btn-secondary" onClick={() => void disconnect("slack")}>
+              Disconnect
+            </button>
+          </div>
           {slackOn ? <Picker items={slackChannels} selected={selectedSlack} onChange={setSelectedSlack} /> : null}
           {slackChannels.length ? (
             <button className="os-btn-secondary mt-3" onClick={() => void importSelected("/api/connectors/slack/channels", "channelIds", selectedSlack)}>

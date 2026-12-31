@@ -155,7 +155,7 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
   - Files: `src/lib/auth/users.ts`, `src/app/api/account/demo/route.ts`, profile store, `src/lib/samples.ts`
   - Test: a fresh demo login has a named, verified profile with experience or projects, and generate no longer fails for a missing name.
 
-- [ ] 4. Quick Start onboarding
+- [x] 4. Quick Start onboarding
   - Approach: Add `/start` as one screen: upload a resume, paste a JD, generate. Show extracted facts inline for confirm or edit instead of a separate long review. Move GitHub, Notion, Drive, Slack, and LinkedIn export into an optional Import more step. Each connector gets a plain-English read-only scope note and a one-click disconnect.
   - Files: `src/app/start/page.tsx`, `src/app/sources/page.tsx`, connector disconnect routes, onboarding redirect from empty profiles
   - Test: Quick Start extracts and verifies facts on one screen; Import more lists read-only notes; disconnect removes the connector token.

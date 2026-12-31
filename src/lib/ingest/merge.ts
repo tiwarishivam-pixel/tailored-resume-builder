@@ -114,7 +114,7 @@ export function factsFromProfile(profile: Profile, source: ProfileFact["provenan
   }
   for (const item of profile.education) {
     facts.push({
-      id: item.id,
+      id: newId("fact"),
       kind: "education",
       label: `${item.degree} ${item.school}`.trim(),
       payload: { ...item },
@@ -125,7 +125,7 @@ export function factsFromProfile(profile: Profile, source: ProfileFact["provenan
   }
   for (const item of profile.experience) {
     facts.push({
-      id: item.id,
+      id: newId("fact"),
       kind: "experience",
       label: `${item.title} at ${item.company}`.trim(),
       payload: { ...item },
@@ -136,7 +136,7 @@ export function factsFromProfile(profile: Profile, source: ProfileFact["provenan
   }
   for (const item of profile.projects) {
     facts.push({
-      id: item.id,
+      id: newId("fact"),
       kind: "project",
       label: item.name,
       payload: { ...item },
@@ -147,7 +147,7 @@ export function factsFromProfile(profile: Profile, source: ProfileFact["provenan
   }
   for (const item of profile.skills) {
     facts.push({
-      id: item.id,
+      id: newId("fact"),
       kind: "skill",
       label: item.category,
       payload: { ...item },
@@ -158,7 +158,7 @@ export function factsFromProfile(profile: Profile, source: ProfileFact["provenan
   }
   for (const item of profile.achievements) {
     facts.push({
-      id: item.id,
+      id: newId("fact"),
       kind: "achievement",
       label: item.title,
       payload: { ...item },
@@ -169,7 +169,7 @@ export function factsFromProfile(profile: Profile, source: ProfileFact["provenan
   }
   for (const item of profile.certifications) {
     facts.push({
-      id: item.id,
+      id: newId("fact"),
       kind: "certification",
       label: item.name,
       payload: { ...item },
@@ -180,7 +180,7 @@ export function factsFromProfile(profile: Profile, source: ProfileFact["provenan
   }
   for (const item of profile.extras) {
     facts.push({
-      id: item.id,
+      id: newId("fact"),
       kind: "extra",
       label: item.label,
       payload: { ...item },

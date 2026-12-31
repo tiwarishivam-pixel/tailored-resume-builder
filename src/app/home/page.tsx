@@ -50,13 +50,13 @@ export default function HomePage() {
       {!loading && !name ? (
         <section className="os-card p-4">
           <h2 className="font-semibold">Finish setup</h2>
-          <p className="mt-1 text-sm text-muted">Connect a source, review the facts, then ask the agent for jobs.</p>
+          <p className="mt-1 text-sm text-muted">Upload a resume, paste a job, and check the facts on one screen.</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Link href="/sources" className="os-btn">
-              Connect accounts
+            <Link href="/start" className="os-btn">
+              Quick Start
             </Link>
-            <Link href="/review" className="os-btn-secondary">
-              Review facts
+            <Link href="/sources" className="os-btn-secondary">
+              Import more
             </Link>
           </div>
         </section>

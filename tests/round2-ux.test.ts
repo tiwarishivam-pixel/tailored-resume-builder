@@ -12,6 +12,11 @@ import { POST as demoPost } from "../src/app/api/account/demo/route";
 import { getGenerationProfile, listFacts } from "../src/lib/ingest/store";
 import { getProfile } from "../src/lib/store";
 import { POST as generatePost } from "../src/app/api/generate/route";
+import { POST as startPost } from "../src/app/api/start/route";
+import { POST as privacyPost } from "../src/app/api/privacy/route";
+import { createUser } from "../src/lib/auth/users";
+import { createSession } from "../src/lib/auth/session";
+import { getConnector, saveConnector } from "../src/lib/ingest/store";
 
 describe("round 2 landing", () => {
   it("keeps the marketing page public without opening the signed-in app", () => {
@@ -171,5 +176,61 @@ describe("round 2 demo seed", () => {
       }),
     );
     expect(generated.status).toBe(200);
+  });
+});
+
+async function sessionFor(email: string) {
+  const user = await createUser({ name: "Start User", email, emailVerified: true });
+  const session = await createSession({
+    user,
+    request: new Request("http://localhost:3000/api/account/login"),
+    twoFactorOk: true,
+  });
+  return { user, cookie: `onesheet_session=${encodeURIComponent(session.token)}; onesheet_csrf=test-csrf` };
+}
+
+function authed(url: string, cookie: string, body: unknown) {
+  return new Request(url, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      origin: "http://localhost:3000",
+      host: "localhost:3000",
+      cookie,
+      "x-csrf-token": "test-csrf",
+    },
+    body: JSON.stringify(body),
+  });
+}
+
+describe("round 2 quick start", () => {
+  it("extracts facts, confirms them, and disconnects a connector", async () => {
+    const { user, cookie } = await sessionFor("start-quick@example.com");
+    const extracted = await startPost(authed("http://localhost:3000/api/start", cookie, { resumeText: sampleResumeText() }));
+    const extractedData = await extracted.json();
+    expect(extracted.status).toBe(200);
+    expect(extractedData.profile.contact.fullName).toBe("Ananya Sharma");
+
+    const confirmed = await startPost(
+      authed("http://localhost:3000/api/start", cookie, { action: "confirm", profile: extractedData.profile }),
+    );
+    const confirmedData = await confirmed.json();
+    expect(confirmed.status, JSON.stringify(confirmedData)).toBe(200);
+    const facts = await listFacts(user.id);
+    expect(facts.some((fact) => fact.status === "verified")).toBe(true);
+
+    await saveConnector(user.id, "github", { status: "connected", token: "demo-token" });
+    const disconnected = await privacyPost(
+      authed("http://localhost:3000/api/privacy", cookie, { action: "disconnect", connector: "github" }),
+    );
+    expect(disconnected.status).toBe(200);
+    expect(await getConnector(user.id, "github")).toBeNull();
+
+    const startPage = readFileSync("src/app/start/page.tsx", "utf8");
+    const sources = readFileSync("src/app/sources/page.tsx", "utf8");
+    expect(startPage).toContain("Check these facts");
+    expect(startPage).toContain("Import more");
+    expect(sources).toContain("Read-only");
+    expect(sources).toContain("Disconnect");
   });
 });

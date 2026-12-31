@@ -31,7 +31,7 @@ type JobTip = { id: string; title: string; company: string; matchScore: number }
 function isActive(pathname: string, href: string) {
   if (href === "/home") return pathname === "/home";
   if (href === "/history") return pathname.startsWith("/history") || pathname.startsWith("/r/") || pathname.startsWith("/new") || pathname.startsWith("/versions") || pathname.startsWith("/ats");
-  if (href === "/profile") return pathname.startsWith("/profile") || pathname.startsWith("/settings") || pathname.startsWith("/sources") || pathname.startsWith("/alerts");
+  if (href === "/profile") return pathname.startsWith("/profile") || pathname.startsWith("/settings") || pathname.startsWith("/sources") || pathname.startsWith("/alerts") || pathname.startsWith("/start");
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
