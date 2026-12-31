@@ -131,6 +131,7 @@ export function mockAnalyzeJd(text: string): JdAnalysis {
     mustHave: mustHave.length ? mustHave : keywords.slice(0, 6),
     niceToHave,
     keywords,
+    atsKeywords: keywords.slice(0, 16),
     responsibilities: lines.filter((line) => line.startsWith("-") || line.startsWith("•")).slice(0, 8),
   };
 }
@@ -153,6 +154,7 @@ export function mockTailor(profile: Profile, analysis: JdAnalysis): TailoredResu
         .map((bullet) => ({
           text: rewriteBullet(bullet),
           sourceText: bullet,
+          sourceIds: [item.id],
           relevance: Math.max(score(bullet), score(`${item.title} ${item.company}`)),
         }))
         .sort((a, b) => b.relevance - a.relevance);
@@ -161,7 +163,7 @@ export function mockTailor(profile: Profile, analysis: JdAnalysis): TailoredResu
         heading: item.title,
         subheading: item.company,
         location: item.location,
-        dates: [item.start, item.end].filter(Boolean).join(" – "),
+        dates: [item.start, item.end].filter(Boolean).join(" - "),
         bullets,
         relevance: Math.max(score(`${item.title} ${item.company} ${item.bullets.join(" ")}`), 0.2),
       };
@@ -174,7 +176,7 @@ export function mockTailor(profile: Profile, analysis: JdAnalysis): TailoredResu
       heading: item.name,
       subheading: item.role,
       location: "",
-      dates: [item.start, item.end].filter(Boolean).join(" – "),
+      dates: [item.start, item.end].filter(Boolean).join(" - "),
       url: item.url,
       tech: item.tech.filter((tech) =>
         profile.skills.some((group) => group.items.some((skill) => normalize(skill) === normalize(tech))) ||
@@ -184,6 +186,7 @@ export function mockTailor(profile: Profile, analysis: JdAnalysis): TailoredResu
         .map((bullet) => ({
           text: rewriteBullet(bullet),
           sourceText: bullet,
+          sourceIds: [item.id],
           relevance: score(`${bullet} ${item.tech.join(" ")}`),
         }))
         .sort((a, b) => b.relevance - a.relevance),
@@ -197,27 +200,23 @@ export function mockTailor(profile: Profile, analysis: JdAnalysis): TailoredResu
     items: [...group.items].sort((a, b) => score(b) - score(a)),
   }));
 
-  const summaryBits = [
-    profile.summary,
-    analysis.mustHave.filter((skill) => normalize(JSON.stringify(profile)).includes(normalize(skill))).slice(0, 4).join(", "),
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const summary = profile.summary.slice(0, 420);
 
   return {
     contact: { ...profile.contact },
-    summary: summaryBits.slice(0, 500),
+    summary,
     summarySource: profile.summary,
     education: profile.education.map((item) => ({
       sourceId: item.id,
       heading: [item.degree, item.field].filter(Boolean).join(", "),
       subheading: item.school,
       location: item.location,
-      dates: [item.start, item.end].filter(Boolean).join(" – "),
+      dates: [item.start, item.end].filter(Boolean).join(" - "),
       detail: item.gpa,
       highlights: item.highlights.map((highlight) => ({
         text: highlight,
         sourceText: highlight,
+        sourceIds: [item.id],
         relevance: score(highlight),
       })),
       relevance: 0.6,

@@ -1,0 +1,21 @@
+import { requireViewer, privateJson } from "@/lib/auth";
+import { fitOnePage } from "@/lib/fit";
+import { tailoredResumeSchema, type SectionId } from "@/lib/schema";
+import { getResume } from "@/lib/store";
+
+type Params = { params: Promise<{ id: string }> };
+
+export async function GET(request: Request, { params }: Params) {
+  const viewer = await requireViewer(request);
+  if (viewer instanceof Response) return viewer;
+  const { id } = await params;
+  const resume = await getResume(viewer.sub, id);
+  if (!resume) return privateJson({ error: "Resume not found." }, 404);
+  const fit = await fitOnePage({
+    resume: tailoredResumeSchema.parse(resume.tailored),
+    templateId: resume.templateId,
+    sectionOrder: resume.sectionOrder as SectionId[],
+    hiddenSections: resume.hiddenSections as SectionId[],
+  });
+  return privateJson({ svg: fit.render.svg, pageCount: fit.render.pageCount });
+}

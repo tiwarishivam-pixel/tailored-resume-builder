@@ -1,0 +1,212 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import { z } from "zod";
+
+export type LlmMode = "live" | "demo";
+export type LlmStage =
+  | "extract"
+  | "jd"
+  | "evidence"
+  | "write"
+  | "judge"
+  | "repair"
+  | "interview";
+
+export function llmMode(): LlmMode {
+  return process.env.ANTHROPIC_API_KEY?.trim() ||
+    process.env.OPENAI_API_KEY?.trim() ||
+    process.env.GROQ_API_KEY?.trim()
+    ? "live"
+    : "demo";
+}
+
+export function activeProvider(): "anthropic" | "openai" | "groq" | "demo" {
+  if (process.env.ANTHROPIC_API_KEY?.trim()) return "anthropic";
+  if (process.env.OPENAI_API_KEY?.trim()) return "openai";
+  if (process.env.GROQ_API_KEY?.trim()) return "groq";
+  return "demo";
+}
+
+function anthropicModel(stage: LlmStage): string {
+  const strong = process.env.ANTHROPIC_MODEL_STRONG?.trim() || "claude-sonnet-5-6";
+  const fast = process.env.ANTHROPIC_MODEL_FAST?.trim() || "claude-haiku-5-5";
+  if (stage === "write" || stage === "judge") return strong;
+  return fast;
+}
+
+function sleep(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function jsonSchemaFromZod(schema: z.ZodType): Record<string, unknown> {
+  const format = zodOutputFormat(schema);
+  return format.schema as Record<string, unknown>;
+}
+
+async function completeAnthropic<T>(
+  schema: z.ZodType<T>,
+  system: string,
+  user: string,
+  stage: LlmStage,
+  cacheText?: string,
+): Promise<T> {
+  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: 25000, maxRetries: 0 });
+  const model = anthropicModel(stage);
+  const inputSchema = jsonSchemaFromZod(schema);
+  let lastError: unknown;
+
+  for (let attempt = 1; attempt <= 4; attempt += 1) {
+    try {
+      const message = await client.messages.create({
+        model,
+        max_tokens: stage === "write" ? 4000 : 2500,
+        system: [
+          {
+            type: "text",
+            text: system,
+            cache_control: { type: "ephemeral" },
+          },
+        ],
+        tools: [
+          {
+            name: "emit_json",
+            description: "Return the structured result for this pipeline stage.",
+            input_schema: inputSchema as Anthropic.Tool.InputSchema,
+            strict: true,
+            cache_control: { type: "ephemeral" },
+          },
+        ],
+        tool_choice: { type: "tool", name: "emit_json" },
+        messages: [
+          {
+            role: "user",
+            content: [
+              ...(cacheText
+                ? [
+                    {
+                      type: "text" as const,
+                      text: cacheText,
+                      cache_control: { type: "ephemeral" as const },
+                    },
+                  ]
+                : []),
+              { type: "text" as const, text: user },
+            ],
+          },
+        ],
+      });
+      const tool = message.content.find((block) => block.type === "tool_use");
+      if (tool && tool.type === "tool_use") {
+        return schema.parse(tool.input);
+      }
+      const text = message.content.find((block) => block.type === "text");
+      if (text && text.type === "text") {
+        return schema.parse(JSON.parse(text.text));
+      }
+      throw new Error("Claude returned no structured output");
+    } catch (error) {
+      lastError = error;
+      try {
+        const parsed = await client.messages.parse({
+          model,
+          max_tokens: stage === "write" ? 4000 : 2500,
+          system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+          messages: [
+            {
+              role: "user",
+              content: [
+                ...(cacheText
+                  ? [{ type: "text" as const, text: cacheText, cache_control: { type: "ephemeral" as const } }]
+                  : []),
+                { type: "text" as const, text: user },
+              ],
+            },
+          ],
+          output_config: { format: zodOutputFormat(schema) },
+        });
+        if (parsed.parsed_output) return schema.parse(parsed.parsed_output);
+      } catch (fallbackError) {
+        lastError = fallbackError;
+      }
+      await sleep(400 * 2 ** (attempt - 1));
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error("Anthropic request failed");
+}
+
+async function completeOpenAiCompatible<T>(
+  schema: z.ZodType<T>,
+  system: string,
+  user: string,
+  temperature: number,
+): Promise<T> {
+  const openai = process.env.OPENAI_API_KEY?.trim();
+  const groq = process.env.GROQ_API_KEY?.trim();
+  const apiKey = openai || groq;
+  if (!apiKey) throw new Error("No OpenAI-compatible API key configured");
+  const baseUrl = (
+    process.env.OPENAI_BASE_URL?.trim() ||
+    (openai ? "https://api.openai.com/v1" : "https://api.groq.com/openai/v1")
+  ).replace(/\/$/, "");
+  const model =
+    process.env.OPENAI_MODEL?.trim() || (openai ? "gpt-4o-mini" : "llama-3.3-70b-versatile");
+
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= 4; attempt += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
+    try {
+      const response = await fetch(`${baseUrl}/chat/completions`, {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          authorization: `Bearer ${apiKey}`,
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          model,
+          temperature,
+          response_format: { type: "json_object" },
+          messages: [
+            { role: "system", content: system },
+            { role: "user", content: user },
+          ],
+        }),
+      });
+      if (!response.ok) {
+        throw new Error(`LLM request failed (${response.status})`);
+      }
+      const payload = (await response.json()) as {
+        choices?: Array<{ message?: { content?: string } }>;
+      };
+      const content = payload.choices?.[0]?.message?.content;
+      if (!content) throw new Error("LLM returned an empty response");
+      return schema.parse(JSON.parse(content));
+    } catch (error) {
+      lastError = error;
+      await sleep(400 * 2 ** (attempt - 1));
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error("LLM request failed");
+}
+
+export async function completeJson<T>(options: {
+  schema: z.ZodType<T>;
+  system: string;
+  user: string;
+  stage: LlmStage;
+  cacheText?: string;
+  temperature?: number;
+}): Promise<T> {
+  if (activeProvider() === "anthropic") {
+    return completeAnthropic(options.schema, options.system, options.user, options.stage, options.cacheText);
+  }
+  return completeOpenAiCompatible(
+    options.schema,
+    options.system,
+    options.cacheText ? `${options.cacheText}\n\n${options.user}` : options.user,
+    options.temperature ?? (options.stage === "judge" ? 0 : 0.2),
+  );
+}

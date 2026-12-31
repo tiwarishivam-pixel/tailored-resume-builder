@@ -6,6 +6,14 @@ const nextConfig: NextConfig = {
     "@myriaddreamin/typst-ts-node-compiler",
     "pg",
   ],
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
 };
 
 export default nextConfig;

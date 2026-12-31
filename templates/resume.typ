@@ -4,21 +4,21 @@
 #let accent = rgb(style.accent)
 #let body-size = style.bodySize * 1pt
 #let name-size = style.nameSize * 1pt
-#let leading = if style.density == "tight" { 0.52em } else if style.density == "compact" { 0.58em } else { 0.64em }
-#let block-gap = if style.density == "tight" { 5.5pt } else if style.density == "compact" { 7pt } else { 8.5pt }
-#let section-gap = if style.density == "tight" { 8pt } else if style.density == "compact" { 10pt } else { 12pt }
+#let leading = if style.density == "tight" { 0.48em } else if style.density == "compact" { 0.56em } else { 0.62em }
+#let block-gap = if style.density == "tight" { 4.5pt } else if style.density == "compact" { 6.5pt } else { 8pt }
+#let section-gap = if style.density == "tight" { 7pt } else if style.density == "compact" { 9pt } else { 11pt }
 
 #set page(paper: "a4", margin: style.marginMm * 1mm)
 #set text(font: style.fontBody, size: body-size, fill: rgb("#1c1917"), hyphenate: false)
 #set par(leading: leading, justify: false)
 #set list(indent: 0.7em, body-indent: 0.45em, marker: text(fill: accent)[•])
 
-#let contact-line = {
+#let contact-bits = {
   let bits = ()
   for value in (
-    resume.contact.email,
-    resume.contact.phone,
     resume.contact.location,
+    resume.contact.phone,
+    resume.contact.email,
     resume.contact.linkedin,
     resume.contact.github,
     resume.contact.portfolio,
@@ -26,7 +26,18 @@
   ) {
     if value != "" { bits.push(value) }
   }
-  bits.join("  |  ")
+  bits
+}
+
+#let contact-line = {
+  let bits = contact-bits
+  if bits.len() == 0 { return }
+  let mid = calc.min(3, bits.len())
+  text(size: 9pt, fill: rgb("#44403c"))[#bits.slice(0, mid).join("   ·   ")]
+  if bits.len() > mid {
+    linebreak()
+    text(size: 9pt, fill: rgb("#44403c"))[#bits.slice(mid).join("   ·   ")]
+  }
 }
 
 #let header = {

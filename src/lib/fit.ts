@@ -64,6 +64,27 @@ function dropLowestItem(resume: TailoredResume): TailoredResume | null {
   return next;
 }
 
+function dropOverflowSection(resume: TailoredResume): TailoredResume | null {
+  const next = cloneResume(resume);
+  if (next.extras.length) {
+    next.extras = [];
+    return next;
+  }
+  if (next.certifications.length) {
+    next.certifications = [];
+    return next;
+  }
+  if (next.achievements.length) {
+    next.achievements.pop();
+    return next;
+  }
+  if (next.summary.length > 180) {
+    next.summary = next.summary.slice(0, 180).replace(/\s+\S*$/, "") + ".";
+    return next;
+  }
+  return null;
+}
+
 export async function fitOnePage(options: {
   resume: TailoredResume;
   templateId: string;
@@ -106,7 +127,7 @@ export async function fitOnePage(options: {
       });
       continue;
     }
-    const trimmed = dropLowestItem(resume);
+    const trimmed = dropLowestItem(resume) ?? dropOverflowSection(resume);
     if (!trimmed) break;
     resume = trimmed;
     render = await renderResume({ ...options, resume, density: "tight" });

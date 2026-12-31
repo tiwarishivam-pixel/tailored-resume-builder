@@ -121,6 +121,7 @@ export const jdAnalysisSchema = z.object({
   mustHave: z.array(short).max(30),
   niceToHave: z.array(short).max(30),
   keywords: z.array(short).max(40),
+  atsKeywords: z.array(short).max(40).default([]),
   responsibilities: z.array(medium).max(16),
 });
 
@@ -129,6 +130,7 @@ export type JdAnalysis = z.infer<typeof jdAnalysisSchema>;
 export const tailoredBulletSchema = z.object({
   text: long,
   sourceText: long,
+  sourceIds: z.array(short).min(1).max(6),
   relevance: z.number().min(0).max(1),
 });
 
