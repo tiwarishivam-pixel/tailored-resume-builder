@@ -18,6 +18,7 @@ export default function NewResumePage() {
   const [gapSkill, setGapSkill] = useState("");
   const [gapAnswer, setGapAnswer] = useState("");
   const [gapNote, setGapNote] = useState("");
+  const [paperSize, setPaperSize] = useState<"a4" | "letter">("a4");
 
   async function loadSample(key: string) {
     const res = await fetch("/api/samples");
@@ -62,7 +63,7 @@ export default function NewResumePage() {
     const res = await fetch("/api/generate", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ jdText, jobUrl }),
+      body: JSON.stringify({ jdText, jobUrl, paperSize }),
     });
     const data = await res.json();
     setBusy(false);
@@ -110,11 +111,24 @@ export default function NewResumePage() {
           <textarea
             className="os-input mt-1 min-h-64"
             value={jdText}
-            onChange={(event) => setJdText(event.target.value)}
+            onChange={(event) => {
+              const next = event.target.value;
+              setJdText(next);
+              const lower = next.toLowerCase();
+              setPaperSize(/\b(united states|usa|u\.s\.|new york|san francisco|seattle)\b/.test(lower) ? "letter" : "a4");
+            }}
             placeholder="Paste the job description here."
           />
         </label>
         {error ? <p className="text-sm danger-text">{error}</p> : null}
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Paper size">
+          <button type="button" className={paperSize === "a4" ? "os-btn" : "os-btn-secondary"} onClick={() => setPaperSize("a4")}>
+            A4
+          </button>
+          <button type="button" className={paperSize === "letter" ? "os-btn" : "os-btn-secondary"} onClick={() => setPaperSize("letter")}>
+            US Letter
+          </button>
+        </div>
         <div className="flex flex-wrap gap-2">
           <button onClick={() => void checkFit()} className="os-btn-secondary">
             Check fit

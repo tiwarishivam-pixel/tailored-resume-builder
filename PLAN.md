@@ -190,7 +190,7 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
   - Files: `src/lib/bullet-coach.ts`, `src/app/api/resumes/[id]/coach/route.ts`, `src/app/r/[id]/page.tsx`
   - Test: a coached bullet that invents a metric is rejected; a fact-safe tighten can be accepted; reject keeps the original text.
 
-- [ ] 11. A4 or US Letter
+- [x] 11. A4 or US Letter
   - Approach: Add a paper-size toggle. Auto-detect US Letter from a US job location and A4 otherwise. Pass the size into Typst and the one-page check.
   - Files: `templates/resume.typ`, `src/lib/typst-render.ts`, `src/lib/fit.ts`, generate and resume viewer, paper helper
   - Test: a US location selects Letter; an India location selects A4; render and the one-page check use the chosen size.

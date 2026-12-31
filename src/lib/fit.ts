@@ -1,6 +1,7 @@
 import type { SectionId, TailoredBullet, TailoredResume } from "./schema";
 import { renderResume, type RenderResult } from "./typst-render";
 import { MIN_BODY_SIZE, type Density } from "./templates/catalog";
+import type { PaperSize } from "./paper";
 
 export type FitStep = {
   action: string;
@@ -90,6 +91,7 @@ export async function fitOnePage(options: {
   templateId: string;
   sectionOrder: SectionId[];
   hiddenSections: SectionId[];
+  paper?: PaperSize;
 }): Promise<FitResult> {
   let resume = cloneResume(options.resume);
   const densities: Density[] = ["comfortable", "compact", "tight"];

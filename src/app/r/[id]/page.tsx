@@ -112,6 +112,20 @@ export default function ResultPage() {
         <section className="os-card p-4">
           <h1 className="text-xl font-semibold">{String(record.title)}</h1>
           <p className="text-sm text-muted">{String(record.company || "Tailored resume")}</p>
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Paper size">
+            {(["a4", "letter"] as const).map((size) => (
+              <button
+                key={size}
+                type="button"
+                className={
+                  ((record.pipeline as { paperSize?: string } | undefined)?.paperSize ?? "a4") === size ? "os-btn" : "os-btn-secondary"
+                }
+                onClick={() => void patch({ paperSize: size })}
+              >
+                {size === "a4" ? "A4" : "US Letter"}
+              </button>
+            ))}
+          </div>
         </section>
         <div className="os-paper overflow-auto p-3 [&_svg]:h-auto [&_svg]:w-full">
           {svg ? <div dangerouslySetInnerHTML={{ __html: svg }} /> : <div className="skeleton h-80 w-full" />}

@@ -8,7 +8,8 @@
 #let block-gap = if style.density == "tight" { 4.5pt } else if style.density == "compact" { 6.5pt } else { 8pt }
 #let section-gap = if style.density == "tight" { 7pt } else if style.density == "compact" { 9pt } else { 11pt }
 
-#set page(paper: "a4", margin: style.marginMm * 1mm)
+#let paper-name = if "paper" in style { style.paper } else { "a4" }
+#set page(paper: paper-name, margin: style.marginMm * 1mm)
 #set text(font: style.fontBody, size: body-size, fill: rgb("#1c1917"), hyphenate: false)
 #set par(leading: leading, justify: false)
 #set list(indent: 0.7em, body-indent: 0.45em, marker: text(fill: accent)[•])

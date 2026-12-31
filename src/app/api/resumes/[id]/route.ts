@@ -3,6 +3,7 @@ import { tailoredResumeSchema, type SectionId } from "@/lib/schema";
 import { getResume, updateResume } from "@/lib/store";
 import { fitOnePage } from "@/lib/fit";
 import { lintResume } from "@/lib/ai-tell";
+import { paperFromRecord, parsePaperSize } from "@/lib/paper";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -30,13 +31,19 @@ export async function PATCH(request: Request, { params }: Params) {
     recruiterMessage?: string;
     hiringMessage?: string;
     outcome?: string;
+    paperSize?: string;
   };
   const tailored = body.tailored ? tailoredResumeSchema.parse(body.tailored) : tailoredResumeSchema.parse(current.tailored);
   const linted = lintResume(tailored).resume;
   const templateId = body.templateId ?? current.templateId;
   const sectionOrder = body.sectionOrder ?? (current.sectionOrder as SectionId[]);
   const hiddenSections = body.hiddenSections ?? (current.hiddenSections as SectionId[]);
-  const fit = await fitOnePage({ resume: linted, templateId, sectionOrder, hiddenSections });
+  const paperSize = body.paperSize ? parsePaperSize(body.paperSize) : paperFromRecord(current);
+  const fit = await fitOnePage({ resume: linted, templateId, sectionOrder, hiddenSections, paper: paperSize });
+  const pipeline = {
+    ...((current.pipeline && typeof current.pipeline === "object" ? current.pipeline : {}) as Record<string, unknown>),
+    paperSize,
+  };
   await updateResume(viewer.sub, id, {
     tailored: fit.resume,
     templateId,
@@ -46,6 +53,7 @@ export async function PATCH(request: Request, { params }: Params) {
     recruiterMessage: body.recruiterMessage,
     hiringMessage: body.hiringMessage,
     outcome: body.outcome,
+    pipeline,
   });
   return privateJson({
     resume: await getResume(viewer.sub, id),

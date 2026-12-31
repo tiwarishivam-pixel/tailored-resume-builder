@@ -6,6 +6,7 @@ import { PDFDocument } from "pdf-lib";
 import type { SectionId, TailoredResume } from "./schema";
 import { buildRenderModel } from "./render-model";
 import { getTemplate, type Density, type TemplateStyle } from "./templates/catalog";
+import { typstPaper, type PaperSize } from "./paper";
 
 const FONT_DIR = resolve(process.cwd(), "fonts");
 const TEMPLATE_PATH = resolve(process.cwd(), "templates/resume.typ");
@@ -34,9 +35,13 @@ export async function renderResume(options: {
   sectionOrder: SectionId[];
   hiddenSections: SectionId[];
   density?: Density;
+  paper?: PaperSize;
 }): Promise<RenderResult> {
   const template = getTemplate(options.templateId);
-  const style = options.density ? withDensity(template.style, options.density) : template.style;
+  const style = {
+    ...(options.density ? withDensity(template.style, options.density) : template.style),
+    paper: typstPaper(options.paper ?? "a4"),
+  };
   const model = buildRenderModel(options.resume, options.sectionOrder, options.hiddenSections);
   const dir = await mkdtemp(join(tmpdir(), "onesheet-"));
   try {

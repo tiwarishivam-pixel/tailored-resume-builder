@@ -122,6 +122,7 @@ export async function insertResume(
         critic: result.critic,
         aiTell: result.aiTell,
         templateReason: result.templateReason,
+        paperSize: (result as { paperSize?: string }).paperSize ?? "a4",
       }),
       result.usedFallback,
       JSON.stringify(result.fallbackNotes),

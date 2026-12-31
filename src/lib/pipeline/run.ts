@@ -52,10 +52,11 @@ async function renderAndGate(
   sectionOrder: SectionId[],
   hiddenSections: SectionId[],
   templateId: string,
+  paper?: "a4" | "letter",
 ) {
   const linted = lintResume(resume);
   const cleaned = repairGrammar(linted.resume);
-  const fit = await fitOnePage({ resume: cleaned, templateId, sectionOrder, hiddenSections });
+  const fit = await fitOnePage({ resume: cleaned, templateId, sectionOrder, hiddenSections, paper });
   const checked = await runGates({
     profile,
     analysis,
@@ -71,7 +72,7 @@ async function renderAndGate(
 export async function runPipeline(
   inputProfile: Profile,
   jdText: string,
-  options?: { emphasis?: string },
+  options?: { emphasis?: string; paper?: "a4" | "letter" },
 ): Promise<PipelineResult> {
   let profile = inputProfile;
   const guard = validateJobDescription(jdText);
@@ -90,14 +91,14 @@ export async function runPipeline(
     ? `${jdText}\n\nEmphasis for this version: ${options.emphasis}. Use only facts already in the profile.`
     : jdText;
   let resume = applyPlan(await tailorResume(profile, analysis, writingJd), plan);
-  let rendered = await renderAndGate(profile, analysis, evidence, resume, sectionOrder, hiddenSections, templateId);
+  let rendered = await renderAndGate(profile, analysis, evidence, resume, sectionOrder, hiddenSections, templateId, options?.paper);
   let critic = await judgeResume(profile, analysis, rendered.fit.resume, rendered.checked.gates);
   let repairs = 0;
 
   while ((!allPass(rendered.checked.gates) || !criticPassed(critic)) && repairs < MAX_REPAIRS) {
     repairs += 1;
     resume = repairFromGates(profile, analysis, rendered.fit.resume, rendered.checked.gates);
-    rendered = await renderAndGate(profile, analysis, evidence, resume, sectionOrder, hiddenSections, templateId);
+    rendered = await renderAndGate(profile, analysis, evidence, resume, sectionOrder, hiddenSections, templateId, options?.paper);
     critic = await judgeResume(profile, analysis, rendered.fit.resume, rendered.checked.gates);
   }
 
@@ -112,7 +113,7 @@ export async function runPipeline(
       fallbackNotes.push(`Not claimed because the profile has no evidence: ${evidence.gaps.slice(0, 6).join(", ")}.`);
     }
     resume = applyPlan(conservativeResume(profile, analysis), plan);
-    rendered = await renderAndGate(profile, analysis, evidence, resume, sectionOrder, hiddenSections, templateId);
+    rendered = await renderAndGate(profile, analysis, evidence, resume, sectionOrder, hiddenSections, templateId, options?.paper);
     critic = await judgeResume(profile, analysis, rendered.fit.resume, rendered.checked.gates);
   }
 

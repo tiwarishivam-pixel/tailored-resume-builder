@@ -2,6 +2,7 @@ import { requireViewer, privateJson } from "@/lib/auth";
 import { fitOnePage } from "@/lib/fit";
 import { tailoredResumeSchema, type SectionId } from "@/lib/schema";
 import { getResume } from "@/lib/store";
+import { paperFromRecord } from "@/lib/paper";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -16,6 +17,7 @@ export async function GET(request: Request, { params }: Params) {
     templateId: resume.templateId,
     sectionOrder: resume.sectionOrder as SectionId[],
     hiddenSections: resume.hiddenSections as SectionId[],
+    paper: paperFromRecord(resume),
   });
   return privateJson({ svg: fit.render.svg, pageCount: fit.render.pageCount });
 }

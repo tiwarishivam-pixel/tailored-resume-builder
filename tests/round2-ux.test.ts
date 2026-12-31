@@ -37,6 +37,9 @@ import { getProfile as readProfile, getResume } from "../src/lib/store";
 import { POST as coachPost } from "../src/app/api/resumes/[id]/coach/route";
 import { suggestBullet } from "../src/lib/bullet-coach";
 import { conservativeResume } from "../src/lib/pipeline/conservative";
+import { detectPaperSize } from "../src/lib/paper";
+import { renderResume } from "../src/lib/typst-render";
+import { fitOnePage } from "../src/lib/fit";
 
 describe("round 2 landing", () => {
   it("keeps the marketing page public without opening the signed-in app", () => {
@@ -468,5 +471,30 @@ describe("round 2 bullet coach", () => {
     expect(rejected.status).toBe(400);
     const after = await getResume(user.id, generatedData.id);
     expect(JSON.stringify(after?.tailored)).toBe(before);
+  });
+});
+
+describe("round 2 paper size", () => {
+  it("detects Letter for US jobs and renders the chosen size", async () => {
+    expect(detectPaperSize("Software engineer, San Francisco, USA")).toBe("letter");
+    expect(detectPaperSize("Software engineer, Mumbai, India")).toBe("a4");
+    const resume = conservativeResume(SAMPLE_PROFILES.fresher.profile, mockAnalyzeJd(SAMPLE_JDS.fresher.text));
+    const letter = await renderResume({
+      resume,
+      templateId: "classic-navy",
+      sectionOrder: ["summary", "education", "experience", "projects", "skills"],
+      hiddenSections: [],
+      paper: "letter",
+    });
+    const a4 = await fitOnePage({
+      resume,
+      templateId: "classic-navy",
+      sectionOrder: ["summary", "education", "experience", "projects", "skills"],
+      hiddenSections: [],
+      paper: "a4",
+    });
+    expect(letter.pageCount).toBeGreaterThan(0);
+    expect(a4.render.pageCount).toBe(1);
+    expect(letter.svg).toContain("<svg");
   });
 });
