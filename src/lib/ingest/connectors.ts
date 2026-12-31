@@ -17,6 +17,28 @@ export async function collectResume(file: File): Promise<RawDocument> {
   return { connector: "resume", sourceRef: file.name, text };
 }
 
+const LINKEDIN_ZIP_MAX_COMPRESSED = 10 * 1024 * 1024;
+const LINKEDIN_ZIP_MAX_ENTRIES = 50;
+const LINKEDIN_ZIP_MAX_DECOMPRESSED = 10 * 1024 * 1024;
+
+function readZipEntry(entry: JSZip.JSZipObject, budget: { remaining: number }): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    const stream = entry.nodeStream("nodebuffer");
+    stream.on("data", (chunk: Buffer) => {
+      budget.remaining -= chunk.length;
+      if (budget.remaining < 0) {
+        stream.pause();
+        reject(new Error("That LinkedIn ZIP is larger than 10 MB when unpacked."));
+        return;
+      }
+      chunks.push(chunk);
+    });
+    stream.on("error", reject);
+    stream.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")));
+  });
+}
+
 export async function collectLinkedIn(file: File): Promise<RawDocument> {
   const name = file.name.toLowerCase();
   if (name.endsWith(".pdf")) {
@@ -26,12 +48,22 @@ export async function collectLinkedIn(file: File): Promise<RawDocument> {
   if (!name.endsWith(".zip")) {
     throw new Error("Upload a Save to PDF file or the official data-export ZIP.");
   }
+  if (file.size > LINKEDIN_ZIP_MAX_COMPRESSED) {
+    throw new Error("That LinkedIn ZIP is larger than 10 MB.");
+  }
   const zip = await JSZip.loadAsync(Buffer.from(await file.arrayBuffer()));
+  const entries = Object.entries(zip.files);
+  if (entries.length > LINKEDIN_ZIP_MAX_ENTRIES) {
+    throw new Error("That LinkedIn ZIP has more than 50 files.");
+  }
   const csv: Record<string, string> = {};
-  for (const [path, entry] of Object.entries(zip.files)) {
-    if (entry.dir || !path.toLowerCase().endsWith(".csv")) continue;
+  const budget = { remaining: LINKEDIN_ZIP_MAX_DECOMPRESSED };
+  for (const [path, entry] of entries) {
+    if (entry.dir) continue;
+    const text = await readZipEntry(entry, budget);
+    if (!path.toLowerCase().endsWith(".csv")) continue;
     const base = path.split("/").pop() ?? path;
-    csv[base] = await entry.async("string");
+    csv[base] = text;
   }
   if (!Object.keys(csv).length) throw new Error("That ZIP has no profile CSV files.");
   return {

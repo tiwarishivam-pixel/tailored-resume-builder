@@ -12,6 +12,8 @@ import { LLM_LIMIT_MESSAGE } from "../src/lib/llm/quota";
 import { saveProfile } from "../src/lib/store";
 import { loadPublicProfile, savePublicSettings } from "../src/lib/public-profile";
 import { sql } from "../src/lib/db";
+import JSZip from "jszip";
+import { collectLinkedIn } from "../src/lib/ingest/connectors";
 import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
@@ -279,5 +281,32 @@ describe("extension token scope", () => {
       new Request("http://localhost:3000/api/extension/profile", { headers }),
     );
     expect(allowed.status).toBe(200);
+  });
+});
+
+describe("LinkedIn ZIP limits", () => {
+  it("rejects archives with more than 50 entries", async () => {
+    const zip = new JSZip();
+    for (let index = 0; index < 51; index += 1) zip.file(`file-${index}.csv`, "a,b\n1,2\n");
+    const bytes = await zip.generateAsync({ type: "uint8array" });
+    const file = new File([bytes], "export.zip", { type: "application/zip" });
+    await expect(collectLinkedIn(file)).rejects.toThrow(/50 files/);
+  });
+
+  it("rejects archives that expand past 10 MB", async () => {
+    const zip = new JSZip();
+    zip.file("Profile.csv", "x".repeat(10 * 1024 * 1024 + 1));
+    const bytes = await zip.generateAsync({ type: "uint8array", compression: "DEFLATE" });
+    const file = new File([bytes], "export.zip", { type: "application/zip" });
+    await expect(collectLinkedIn(file)).rejects.toThrow(/10 MB/);
+  });
+
+  it("accepts a small export ZIP", async () => {
+    const zip = new JSZip();
+    zip.file("Profile.csv", "First Name,Last Name\nAnanya,Sharma\n");
+    const bytes = await zip.generateAsync({ type: "uint8array" });
+    const file = new File([bytes], "export.zip", { type: "application/zip" });
+    const doc = await collectLinkedIn(file);
+    expect(doc.text).toContain("Ananya");
   });
 });

@@ -36,7 +36,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `src/lib/auth.ts`, `src/app/api/extension/profile/route.ts`
   - Test: a valid extension token cannot call `/api/applications`; it can call `/api/extension/profile`.
 
-- [ ] 7. Cap LinkedIn ZIP parsing
+- [x] 7. Cap LinkedIn ZIP parsing
   - Approach: Reject archives over 10 MB compressed, more than 50 entries, or more than 10 MB decompressed. Count bytes while streaming each entry.
   - Files: `src/lib/ingest/connectors.ts`
   - Test: oversized zip, too many entries, and a zip bomb style decompressed overflow are rejected; a small valid export still parses.
