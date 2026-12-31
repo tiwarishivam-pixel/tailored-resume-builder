@@ -651,3 +651,18 @@ describe("trusted proxy headers", () => {
     expect(cookieSecure(http)).toBe(false);
   });
 });
+
+describe("extension host permissions", () => {
+  it("scopes required hosts and keeps other sites optional", () => {
+    const manifest = JSON.parse(readFileSync("extension/manifest.json", "utf8")) as {
+      host_permissions: string[];
+      optional_host_permissions: string[];
+    };
+    expect(manifest.host_permissions).not.toContain("https://*/*");
+    expect(manifest.host_permissions.join(" ")).toContain("greenhouse");
+    expect(manifest.host_permissions.join(" ")).toContain("lever.co");
+    expect(manifest.host_permissions.join(" ")).toContain("ashbyhq");
+    expect(manifest.host_permissions.join(" ")).toContain("workday");
+    expect(manifest.optional_host_permissions).toContain("https://*/*");
+  });
+});

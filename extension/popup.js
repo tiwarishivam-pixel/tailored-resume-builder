@@ -13,10 +13,21 @@ document.getElementById("save").addEventListener("click", () => {
   });
 });
 
+async function ensureOriginPermission(origin) {
+  const pattern = `${origin.replace(/\/$/, "")}/*`;
+  const granted = await chrome.permissions.contains({ origins: [pattern] });
+  if (granted) return true;
+  return chrome.permissions.request({ origins: [pattern] });
+}
+
 document.getElementById("fill").addEventListener("click", async () => {
   const origin = originInput.value.trim().replace(/\/$/, "");
   const token = tokenInput.value.trim();
   status.textContent = "Loading profile";
+  if (!(await ensureOriginPermission(origin))) {
+    status.textContent = "Allow access to your OneSheet site to load the profile.";
+    return;
+  }
   const response = await fetch(`${origin}/api/extension/profile`, {
     headers: { authorization: `Bearer ${token}` },
   });

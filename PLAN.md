@@ -103,7 +103,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `src/lib/auth/request.ts`, `.env.example`
   - Test: untrusted `x-forwarded-for` is ignored; `x-forwarded-proto: https` marks cookies Secure.
 
-- [ ] 20. Scope extension host permissions
+- [x] 20. Scope extension host permissions
   - Approach: Required hosts are the OneSheet origin plus Greenhouse, Lever, Ashby, and Workday. Other hosts use `optional_host_permissions`.
   - Files: `extension/manifest.json`, `extension/popup.js`, `tests/features.test.ts`
   - Test: manifest has no `https://*/*` required permission and still lists the four job sites.
