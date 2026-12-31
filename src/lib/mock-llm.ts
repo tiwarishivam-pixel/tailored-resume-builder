@@ -265,7 +265,23 @@ export function mockRecommendTemplate(
     "extras",
   ];
 
-  if (fresher) {
+  const trackTemplate =
+    profile.roleTrack === "product"
+      ? "design-ats"
+      : profile.roleTrack === "business"
+        ? "business-impact"
+        : profile.roleTrack === "student"
+          ? "fresher-campus"
+          : profile.roleTrack === "tech"
+            ? "technical-github"
+            : "";
+  if (trackTemplate && templateIds.includes(trackTemplate)) {
+    templateId = trackTemplate;
+    reason = "This layout matches the role track you picked.";
+    if (profile.roleTrack === "student") {
+      sectionOrder = ["summary", "education", "projects", "experience", "skills", "achievements", "certifications", "extras"];
+    }
+  } else if (fresher) {
     templateId = templateIds.includes("fresher-campus") ? "fresher-campus" : templateIds[0];
     reason = "Education and projects come first because this profile is early-career.";
     sectionOrder = ["summary", "education", "projects", "experience", "skills", "achievements", "certifications", "extras"];

@@ -15,6 +15,16 @@ export default function StartPage() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState("");
+  const [track, setTrack] = useState("tech");
+
+  async function saveTrack(next: string) {
+    setTrack(next);
+    await fetch("/api/role-track", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ track: next }),
+    });
+  }
 
   async function extract() {
     setBusy("Reading your resume");
@@ -69,6 +79,25 @@ export default function StartPage() {
         description="Upload a resume, paste the job, check the facts, and generate one page. Connectors can wait."
       />
       <section className="os-card space-y-3 p-4">
+        <p className="text-sm font-semibold">What kind of role are you aiming for?</p>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Role track">
+          {[
+            ["tech", "Tech"],
+            ["product", "Product and Design"],
+            ["business", "Business and Ops"],
+            ["student", "Student or Fresher"],
+          ].map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              className={track === id ? "os-btn" : "os-btn-secondary"}
+              aria-pressed={track === id}
+              onClick={() => void saveTrack(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
         <label className="block text-sm font-semibold" htmlFor="start-file">
           Resume PDF or DOCX
         </label>

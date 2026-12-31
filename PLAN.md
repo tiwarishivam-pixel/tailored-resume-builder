@@ -165,7 +165,7 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
   - Files: `src/lib/student-boost.ts`, `src/app/api/student-boost/route.ts`, Quick Start and profile UI
   - Test: a thin profile is offered the questions; confirmed answers land on the profile; skipped questions add nothing.
 
-- [ ] 6. Role track at onboarding
+- [x] 6. Role track at onboarding
   - Approach: Ask for Tech, Product and Design, Business and Ops, or Student or Fresher. Store the track on the profile. Use it to pick chat prompts, sample profiles, template recommendations, and job source filters.
   - Files: profile schema, `src/lib/role-track.ts`, `/start`, chat, templates, jobs search
   - Test: each track returns its own sample, template hint, chat prompt, and job filter.

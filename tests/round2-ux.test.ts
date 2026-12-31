@@ -21,6 +21,11 @@ import { GET as boostGet, POST as boostPost } from "../src/app/api/student-boost
 import { applyStudentBoost, needsStudentBoost } from "../src/lib/student-boost";
 import { emptyProfile } from "../src/lib/schema";
 import { saveProfile } from "../src/lib/store";
+import { GET as trackGet, POST as trackPost } from "../src/app/api/role-track/route";
+import { trackChatPrompt, trackJobRole, trackSampleKey, trackTemplateId } from "../src/lib/role-track";
+import { mockRecommendTemplate } from "../src/lib/mock-llm";
+import { mockAnalyzeJd } from "../src/lib/mock-llm";
+import { templateIds } from "../src/lib/templates/catalog";
 
 describe("round 2 landing", () => {
   it("keeps the marketing page public without opening the signed-in app", () => {
@@ -263,5 +268,28 @@ describe("round 2 student boost", () => {
     expect(saved.status).toBe(200);
     expect(savedData.profile.projects[0].bullets[0]).toContain("80 students");
     expect(savedData.profile.achievements).toHaveLength(0);
+  });
+});
+
+describe("round 2 role track", () => {
+  it("returns a sample, template, prompt, and job filter for each track", async () => {
+    const { cookie } = await sessionFor("track@example.com");
+    for (const track of ["tech", "product", "business", "student"] as const) {
+      const saved = await trackPost(authed("http://localhost:3000/api/role-track", cookie, { track }));
+      const data = await saved.json();
+      expect(saved.status).toBe(200);
+      expect(data.sampleKey).toBe(trackSampleKey(track));
+      expect(data.templateId).toBe(trackTemplateId(track));
+      expect(data.jobRole).toBe(trackJobRole(track));
+      expect(data.chatPrompt).toBe(trackChatPrompt(track));
+    }
+    const current = await trackGet(new Request("http://localhost:3000/api/role-track", { headers: { cookie } }));
+    expect((await current.json()).track).toBe("student");
+    const recommended = mockRecommendTemplate(
+      { ...SAMPLE_PROFILES.marketing.profile, roleTrack: "business" },
+      mockAnalyzeJd(SAMPLE_JDS.marketing.text),
+      templateIds(),
+    );
+    expect(recommended.templateId).toBe("business-impact");
   });
 });

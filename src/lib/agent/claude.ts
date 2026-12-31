@@ -3,6 +3,8 @@ import { activeProvider } from "../llm/provider";
 import { runDemoAgent } from "./demo";
 import { isRetryableLlmError } from "../llm/provider";
 import { UNTRUSTED_RULES, wrapUntrusted } from "../llm/untrusted";
+import { getPrefs } from "../prefs";
+import { parseRoleTrack, trackChatPrompt } from "../role-track";
 import { CLAUDE_TOOLS, executeTool } from "./tools";
 import { TOOL_PROGRESS, type AgentSession, type ChatEvent } from "./types";
 
@@ -33,6 +35,8 @@ export async function runClaudeAgent(
     return runDemoAgent(session, message, emit);
   }
 
+  const track = parseRoleTrack((await getPrefs(session.owner)).roleTrack);
+  const system = `${SYSTEM}\n${trackChatPrompt(track)}`;
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: 40000, maxRetries: 0 });
   const { anthropicStrongModel, validateAnthropicModels } = await import("../llm/provider");
   await validateAnthropicModels();
@@ -57,7 +61,7 @@ export async function runClaudeAgent(
         stream = client.messages.stream({
           model,
           max_tokens: 1200,
-          system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
+          system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
           tools: CLAUDE_TOOLS as unknown as Anthropic.Tool[],
           messages,
         });

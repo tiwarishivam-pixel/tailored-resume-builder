@@ -97,6 +97,7 @@ export const profileSchema = z.object({
   achievements: z.array(achievementSchema).max(12),
   certifications: z.array(certificationSchema).max(12),
   extras: z.array(extraSchema).max(8),
+  roleTrack: z.enum(["tech", "product", "business", "student"]).optional(),
 });
 
 export type Profile = z.infer<typeof profileSchema>;

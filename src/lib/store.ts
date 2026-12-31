@@ -36,7 +36,11 @@ export async function getProfile(owner: string): Promise<Profile> {
 }
 
 export async function saveProfile(owner: string, profile: Profile): Promise<Profile> {
-  const data = profileSchema.parse(profile);
+  const current = await getProfile(owner);
+  const data = profileSchema.parse({
+    ...profile,
+    roleTrack: profile.roleTrack ?? current.roleTrack,
+  });
   await sql(
     `insert into profiles (owner_sub, data, updated_at)
      values ($1, $2::jsonb, now())
