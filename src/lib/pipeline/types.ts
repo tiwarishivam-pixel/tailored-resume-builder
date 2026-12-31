@@ -96,6 +96,8 @@ export type PipelineResult = {
     fixes: string[];
   };
   outcomeInsight?: string;
+  repairs?: number;
+  stageMs?: Record<string, number>;
 };
 
 export type PipelineInput = {

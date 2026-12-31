@@ -17,6 +17,8 @@ import { applyPlan, applySelection, planResume } from "./plan";
 import type { GateResult, PipelineResult } from "./types";
 import { scanResume } from "../recruiter-scan";
 import { applyOutcomeToPlan, preferBulletStyle, type OutcomeInsight } from "../outcome-learn";
+import { llmMode } from "../llm/provider";
+import { addUsage, estimateTokens } from "../llm/usage";
 
 const MAX_REPAIRS = 3;
 
@@ -89,13 +91,21 @@ export async function runPipeline(
   const guard = validateJobDescription(jdText);
   if (!guard.ok) return emptyResult(guard.reason);
 
+  const stageMs: Record<string, number> = {};
+  const mark = (name: string, started: number) => {
+    stageMs[name] = Date.now() - started;
+  };
   options?.onProgress?.("read");
+  let started = Date.now();
   const analysis = await analyzeJobDescription(jdText);
+  mark("analyze", started);
   if (!analysis.atsKeywords?.length) analysis.atsKeywords = analysis.keywords;
   profile = filterProfileForJd(profile, analysis);
   options?.onProgress?.("pick");
+  started = Date.now();
   const evidence = await mapEvidence(profile, analysis);
   const planned = await planResume(profile, analysis, evidence);
+  mark("plan", started);
   const weighted = options?.outcomeInsight ? applyOutcomeToPlan(planned, options.outcomeInsight) : planned;
   const plan = options?.selectedIds?.length ? applySelection(weighted, options.selectedIds, profile) : weighted;
   const sectionOrder = plan.template.sectionOrder;
@@ -106,6 +116,7 @@ export async function runPipeline(
     ? `${jdText}\n\nEmphasis for this version: ${options.emphasis}. Use only facts already in the profile.`
     : jdText;
   options?.onProgress?.("write");
+  started = Date.now();
   let resume = repairProvenance(
     profile,
     mirrorJdVocabulary(
@@ -115,8 +126,11 @@ export async function runPipeline(
       jdText,
     ),
   );
+  mark("write", started);
   options?.onProgress?.("facts");
+  started = Date.now();
   let rendered = await renderAndGate(profile, analysis, evidence, resume, sectionOrder, hiddenSections, templateId, options?.paper);
+  mark("gate", started);
   options?.onProgress?.("fit");
   options?.onProgress?.("render");
   let critic = await judgeResume(profile, analysis, rendered.fit.resume, rendered.checked.gates);
@@ -146,6 +160,9 @@ export async function runPipeline(
 
   const keywords = keywordReport(analysis, rendered.fit.resume);
   const recruiterScan = scanResume(rendered.fit.resume, analysis, sectionOrder, hiddenSections);
+  if (llmMode() === "demo") {
+    addUsage(estimateTokens(`${jdText}\n${JSON.stringify(profile)}`), estimateTokens(JSON.stringify(rendered.fit.resume)));
+  }
   return {
     ok: allPass(rendered.checked.gates),
     usedFallback,
@@ -170,6 +187,8 @@ export async function runPipeline(
     svg: rendered.fit.render.svg,
     recruiterScan,
     outcomeInsight: options?.outcomeInsight?.insight,
+    repairs,
+    stageMs,
   };
 }
 

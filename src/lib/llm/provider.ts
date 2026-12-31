@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
+import { addUsage, estimateTokens } from "./usage";
 
 export type LlmMode = "live" | "demo";
 export type LlmStage =
@@ -157,6 +158,10 @@ async function completeAnthropic<T>(
           },
         ],
       });
+      addUsage(
+        message.usage?.input_tokens ?? estimateTokens(`${system}\n${user}`),
+        message.usage?.output_tokens ?? estimateTokens(JSON.stringify(message.content)),
+      );
       const tool = message.content.find((block) => block.type === "tool_use");
       if (tool && tool.type === "tool_use") {
         return schema.parse(tool.input);
@@ -240,8 +245,13 @@ async function completeOpenAiCompatible<T>(
       }
       const payload = (await response.json()) as {
         choices?: Array<{ message?: { content?: string } }>;
+        usage?: { prompt_tokens?: number; completion_tokens?: number };
       };
       const content = payload.choices?.[0]?.message?.content;
+      addUsage(
+        payload.usage?.prompt_tokens ?? estimateTokens(`${system}\n${user}`),
+        payload.usage?.completion_tokens ?? estimateTokens(content ?? ""),
+      );
       if (!content) throw new Error("LLM returned an empty response");
       return schema.parse(JSON.parse(content));
     } finally {

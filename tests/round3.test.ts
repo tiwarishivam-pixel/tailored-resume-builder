@@ -16,6 +16,12 @@ import { chooseJudge, crossJudge, writerModel } from "../src/lib/pipeline/cross-
 import { parseResumePdf, structuredAtsIssues } from "../src/lib/pipeline/ats-structured";
 import { checkHumanLikeness, repairHumanLikeness } from "../src/lib/human-likeness";
 import { insightFromRanks, rankOutcomeChoices } from "../src/lib/outcome-learn";
+import { POST as generatePost } from "../src/app/api/generate/route";
+import { GET as metricsGet } from "../src/app/api/admin/metrics/route";
+import { createUser } from "../src/lib/auth/users";
+import { createSession } from "../src/lib/auth/session";
+import { saveProfile } from "../src/lib/store";
+import { listGenerationMetrics } from "../src/lib/telemetry";
 
 describe("round 3 plan then write", () => {
   it("picks 3 or 4 real items with a reason before writing", async () => {
@@ -287,6 +293,66 @@ describe("round 3 outcome learning", () => {
     expect(insight.bulletStyle).toBe("numbered");
   });
 });
+
+async function sessionFor(email: string) {
+  const user = await createUser({ name: "Round 3", email, emailVerified: true });
+  const session = await createSession({
+    user,
+    request: new Request("http://localhost:3000/api/account/login"),
+    twoFactorOk: true,
+  });
+  return { user, cookie: `onesheet_session=${encodeURIComponent(session.token)}; onesheet_csrf=test-csrf` };
+}
+
+describe("round 3 telemetry", () => {
+  it("logs a generation and limits metrics to admin emails", async () => {
+    const previous = process.env.ADMIN_EMAILS;
+    process.env.ADMIN_EMAILS = "admin-metrics@example.com";
+    try {
+      const userSession = await sessionFor("metrics-user@example.com");
+      await saveProfile(userSession.user.id, SAMPLE_PROFILES.fresher.profile);
+      const generated = await generatePost(
+        new Request("http://localhost:3000/api/generate", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            origin: "http://localhost:3000",
+            host: "localhost:3000",
+            cookie: userSession.cookie,
+            "x-csrf-token": "test-csrf",
+          },
+          body: JSON.stringify({ jdText: SAMPLE_JDS.fresher.text, profile: SAMPLE_PROFILES.fresher.profile }),
+        }),
+      );
+      expect(generated.status).toBe(200);
+      const rows = await listGenerationMetrics(10);
+      expect(rows.length).toBeGreaterThan(0);
+      expect(rows[0]!.tokensIn + rows[0]!.tokensOut).toBeGreaterThan(0);
+      expect(rows[0]!.latencyMs.analyze).toBeGreaterThanOrEqual(0);
+
+      const denied = await metricsGet(
+        new Request("http://localhost:3000/api/admin/metrics", {
+          headers: { cookie: userSession.cookie, origin: "http://localhost:3000", host: "localhost:3000" },
+        }),
+      );
+      expect(denied.status).toBe(403);
+
+      const adminSession = await sessionFor("admin-metrics@example.com");
+      const allowed = await metricsGet(
+        new Request("http://localhost:3000/api/admin/metrics", {
+          headers: { cookie: adminSession.cookie, origin: "http://localhost:3000", host: "localhost:3000" },
+        }),
+      );
+      expect(allowed.status).toBe(200);
+      const payload = await allowed.json();
+      expect(payload.metrics.length).toBeGreaterThan(0);
+    } finally {
+      if (previous === undefined) delete process.env.ADMIN_EMAILS;
+      else process.env.ADMIN_EMAILS = previous;
+    }
+  });
+});
+
 
 
 

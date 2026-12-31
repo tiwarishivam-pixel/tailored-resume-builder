@@ -287,7 +287,7 @@ Baseline: `505fe9c`. Do these items in order. Tick an item only after its code, 
   - Files: `src/lib/outcome-learn.ts`, template recommendation, resume viewer
   - Test: a template with callbacks ranks above one with none for the same track; the insight names the winning template.
 
-- [ ] 12. Telemetry and admin metrics
+- [x] 12. Telemetry and admin metrics
   - Approach: Log tokens, stage latency, repair count, gate failures, and final scores for each generation. Show them at `/admin/metrics`, limited to emails in `ADMIN_EMAILS`.
   - Files: migration, `src/lib/telemetry.ts`, generate route, `src/app/admin/metrics/page.tsx`, `src/app/api/admin/metrics/route.ts`
   - Test: a generation writes a metrics row; a non-admin gets 403; an admin email can read the page data.
