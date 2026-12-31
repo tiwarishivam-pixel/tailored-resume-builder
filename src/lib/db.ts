@@ -49,3 +49,16 @@ async function startLocal(): Promise<PGlite> {
     throw error;
   }
 }
+
+export async function closeDb(): Promise<void> {
+  if (cache.dbLocal) {
+    const db = await cache.dbLocal.catch(() => null);
+    cache.dbLocal = undefined;
+    await db?.close().catch(() => undefined);
+  }
+  if (cache.dbPool) {
+    const pool = cache.dbPool;
+    cache.dbPool = undefined;
+    await pool.end().catch(() => undefined);
+  }
+}

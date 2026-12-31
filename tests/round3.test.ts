@@ -130,6 +130,28 @@ describe("round 3 cache", () => {
   });
 });
 
+describe("round 3 golden eval set", () => {
+  it("stores 50 pairs across the required roles and regions", () => {
+    const pairs = JSON.parse(readFileSync("evals/golden.json", "utf8")) as Array<{
+      kind: string;
+      location: string;
+      jd: string;
+      profile: { contact: { fullName: string } };
+    }>;
+    expect(pairs).toHaveLength(50);
+    for (const kind of ["fresher", "mid", "senior", "marketing", "finance", "ops", "design", "switcher"]) {
+      expect(pairs.some((pair) => pair.kind === kind)).toBe(true);
+    }
+    expect(pairs.some((pair) => pair.location.includes("India"))).toBe(true);
+    expect(pairs.some((pair) => pair.location.includes("USA"))).toBe(true);
+    expect(pairs.every((pair) => pair.profile.contact.fullName.includes(" "))).toBe(true);
+    expect(pairs.every((pair) => !pair.jd.includes("\u2014"))).toBe(true);
+    expect(readFileSync("package.json", "utf8")).toContain('"eval"');
+    expect(readFileSync("evals/run.ts", "utf8")).toContain("runPipeline");
+  });
+});
+
+
 
 
 

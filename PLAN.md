@@ -245,7 +245,7 @@ Baseline: `505fe9c`. Do these items in order. Tick an item only after its code, 
   - Files: `src/lib/schema.ts`, `src/lib/fabrication.ts`, `src/lib/pipeline/gates.ts`, mock tailor, `src/app/r/[id]/page.tsx`
   - Test: a bullet that names an unsupported tool fails; repair drops or rewrites it; hover markup includes the source id.
 
-- [ ] 4. Priority-based page fitting
+- [x] 4. Priority-based page fitting
   - Approach: When the page overflows, drop the lowest-relevance bullets and sections first, then tighten wording, and change font size or margins only within the template safe limits. The loop always stops.
   - Files: `src/lib/fit.ts`, `src/lib/typst-render.ts`, template catalog
   - Test: an overflowing resume drops a low-relevance bullet before shrinking type; the loop ends within the guard; body size stays at or above the minimum.
@@ -257,7 +257,7 @@ Baseline: `505fe9c`. Do these items in order. Tick an item only after its code, 
 
 ## Evaluation
 
-- [ ] 6. Golden eval set
+- [x] 6. Golden eval set
   - Approach: Store 50 realistic profile and JD pairs in `/evals`, covering student or fresher, mid-level, senior, marketing, finance, ops, design, career switchers, and India and US jobs. Add `npm run eval` that runs the full pipeline in demo mode and with real keys.
   - Files: `evals/golden.json`, `evals/run.ts`, `package.json`
   - Test: the set has 50 pairs and the required role mix; `npm run eval` completes in demo mode.

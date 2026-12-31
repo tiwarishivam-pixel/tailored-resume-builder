@@ -43,3 +43,8 @@ next-env.d.ts
 
 # local database
 .pglite/
+
+# generated eval reports
+evals/reports/*.json
+evals/reports/*.html
+!evals/reports/history.jsonl

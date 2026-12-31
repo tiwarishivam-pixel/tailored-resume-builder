@@ -1,0 +1,4592 @@
+[
+  {
+    "id": "eval-01",
+    "label": "Ananya Sharma, fresher, Mumbai, India",
+    "kind": "fresher",
+    "location": "Mumbai, India",
+    "profile": {
+      "contact": {
+        "fullName": "Ananya Sharma",
+        "email": "ananya.sharma@example.com",
+        "phone": "+91 98100 10000",
+        "location": "Mumbai, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Software Engineering Intern with hands-on work in TypeScript, React, SQL.",
+      "education": [
+        {
+          "id": "edu_0",
+          "school": "IIT Bombay",
+          "degree": "B.Tech",
+          "field": "Computer Science",
+          "start": "2021",
+          "end": "2025",
+          "gpa": "",
+          "location": "Mumbai",
+          "highlights": [
+            "Coursework included TypeScript and React."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_0",
+          "company": "CampusKart",
+          "title": "Software Engineering Intern",
+          "location": "Mumbai, India",
+          "start": "2024",
+          "end": "2025",
+          "bullets": [
+            "Built a React dashboard used by 12 analysts and cut a weekly report from 40 minutes to 8 minutes.",
+            "Wrote SQL checks that caught 9 broken records before the campus demo."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_0",
+          "name": "TypeScript portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "TypeScript",
+            "React",
+            "SQL"
+          ],
+          "bullets": [
+            "Delivered a working React project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_0",
+          "category": "Skills",
+          "items": [
+            "TypeScript",
+            "React",
+            "SQL",
+            "Git"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "student"
+    },
+    "jd": "Software Engineer, New Grad, CampusKart hiring team, Mumbai, India\nWe are hiring a software engineer, new grad to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- TypeScript\n- React\n- SQL\n\nNice to have:\n- Git\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-02",
+    "label": "Rohan Iyer, fresher, Bengaluru, India",
+    "kind": "fresher",
+    "location": "Bengaluru, India",
+    "profile": {
+      "contact": {
+        "fullName": "Rohan Iyer",
+        "email": "rohan.iyer@example.com",
+        "phone": "+91 98100 10001",
+        "location": "Bengaluru, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Engineering Intern with hands-on work in TypeScript, React, SQL.",
+      "education": [
+        {
+          "id": "edu_1",
+          "school": "NIT Trichy",
+          "degree": "B.E.",
+          "field": "Information Science",
+          "start": "2021",
+          "end": "2025",
+          "gpa": "",
+          "location": "Bengaluru",
+          "highlights": [
+            "Coursework included TypeScript and React."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_1",
+          "company": "Freshworks",
+          "title": "Engineering Intern",
+          "location": "Bengaluru, India",
+          "start": "2024",
+          "end": "2025",
+          "bullets": [
+            "Built a React dashboard used by 12 analysts and cut a weekly report from 40 minutes to 8 minutes.",
+            "Wrote SQL checks that caught 9 broken records before the campus demo."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_1",
+          "name": "TypeScript portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "TypeScript",
+            "React",
+            "SQL"
+          ],
+          "bullets": [
+            "Delivered a working React project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_1",
+          "category": "Skills",
+          "items": [
+            "TypeScript",
+            "React",
+            "SQL",
+            "Git"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "student"
+    },
+    "jd": "Software Engineer, New Grad, Freshworks hiring team, Bengaluru, India\nWe are hiring a software engineer, new grad to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- TypeScript\n- React\n- SQL\n\nNice to have:\n- Git\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-03",
+    "label": "Meera Joshi, fresher, Pune, India",
+    "kind": "fresher",
+    "location": "Pune, India",
+    "profile": {
+      "contact": {
+        "fullName": "Meera Joshi",
+        "email": "meera.joshi@example.com",
+        "phone": "+91 98100 10002",
+        "location": "Pune, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Software Intern with hands-on work in TypeScript, React, SQL.",
+      "education": [
+        {
+          "id": "edu_2",
+          "school": "COEP",
+          "degree": "B.Tech",
+          "field": "Computer Engineering",
+          "start": "2021",
+          "end": "2025",
+          "gpa": "",
+          "location": "Pune",
+          "highlights": [
+            "Coursework included TypeScript and React."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_2",
+          "company": "Persistent Systems",
+          "title": "Software Intern",
+          "location": "Pune, India",
+          "start": "2024",
+          "end": "2025",
+          "bullets": [
+            "Built a React dashboard used by 12 analysts and cut a weekly report from 40 minutes to 8 minutes.",
+            "Wrote SQL checks that caught 9 broken records before the campus demo."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_2",
+          "name": "TypeScript portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "TypeScript",
+            "React",
+            "SQL"
+          ],
+          "bullets": [
+            "Delivered a working React project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_2",
+          "category": "Skills",
+          "items": [
+            "TypeScript",
+            "React",
+            "SQL",
+            "Git"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "student"
+    },
+    "jd": "Software Engineer, New Grad, Persistent Systems hiring team, Pune, India\nWe are hiring a software engineer, new grad to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- TypeScript\n- React\n- SQL\n\nNice to have:\n- Git\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-04",
+    "label": "Kabir Khan, fresher, Hyderabad, India",
+    "kind": "fresher",
+    "location": "Hyderabad, India",
+    "profile": {
+      "contact": {
+        "fullName": "Kabir Khan",
+        "email": "kabir.khan@example.com",
+        "phone": "+91 98100 10003",
+        "location": "Hyderabad, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Backend Intern with hands-on work in TypeScript, React, SQL.",
+      "education": [
+        {
+          "id": "edu_3",
+          "school": "IIIT Hyderabad",
+          "degree": "B.Tech",
+          "field": "Computer Science",
+          "start": "2021",
+          "end": "2025",
+          "gpa": "",
+          "location": "Hyderabad",
+          "highlights": [
+            "Coursework included TypeScript and React."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_3",
+          "company": "Darwinbox",
+          "title": "Backend Intern",
+          "location": "Hyderabad, India",
+          "start": "2024",
+          "end": "2025",
+          "bullets": [
+            "Built a React dashboard used by 12 analysts and cut a weekly report from 40 minutes to 8 minutes.",
+            "Wrote SQL checks that caught 9 broken records before the campus demo."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_3",
+          "name": "TypeScript portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "TypeScript",
+            "React",
+            "SQL"
+          ],
+          "bullets": [
+            "Delivered a working React project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_3",
+          "category": "Skills",
+          "items": [
+            "TypeScript",
+            "React",
+            "SQL",
+            "Git"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "student"
+    },
+    "jd": "Software Engineer, New Grad, Darwinbox hiring team, Hyderabad, India\nWe are hiring a software engineer, new grad to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- TypeScript\n- React\n- SQL\n\nNice to have:\n- Git\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-05",
+    "label": "Sneha Patel, fresher, Ahmedabad, India",
+    "kind": "fresher",
+    "location": "Ahmedabad, India",
+    "profile": {
+      "contact": {
+        "fullName": "Sneha Patel",
+        "email": "sneha.patel@example.com",
+        "phone": "+91 98100 10004",
+        "location": "Ahmedabad, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Graduate Engineer Trainee with hands-on work in TypeScript, React, SQL.",
+      "education": [
+        {
+          "id": "edu_4",
+          "school": "DAIICT",
+          "degree": "B.Tech",
+          "field": "ICT",
+          "start": "2021",
+          "end": "2025",
+          "gpa": "",
+          "location": "Ahmedabad",
+          "highlights": [
+            "Coursework included TypeScript and React."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_4",
+          "company": "Zoho",
+          "title": "Graduate Engineer Trainee",
+          "location": "Ahmedabad, India",
+          "start": "2024",
+          "end": "2025",
+          "bullets": [
+            "Built a React dashboard used by 12 analysts and cut a weekly report from 40 minutes to 8 minutes.",
+            "Wrote SQL checks that caught 9 broken records before the campus demo."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_4",
+          "name": "TypeScript portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "TypeScript",
+            "React",
+            "SQL"
+          ],
+          "bullets": [
+            "Delivered a working React project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_4",
+          "category": "Skills",
+          "items": [
+            "TypeScript",
+            "React",
+            "SQL",
+            "Git"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "student"
+    },
+    "jd": "Software Engineer, New Grad, Zoho hiring team, Ahmedabad, India\nWe are hiring a software engineer, new grad to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- TypeScript\n- React\n- SQL\n\nNice to have:\n- Git\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-06",
+    "label": "Liam Chen, fresher, San Francisco, USA",
+    "kind": "fresher",
+    "location": "San Francisco, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Liam Chen",
+        "email": "liam.chen@example.com",
+        "phone": "+1 415 555 1005",
+        "location": "San Francisco, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Software Engineering Intern with hands-on work in TypeScript, React, SQL.",
+      "education": [
+        {
+          "id": "edu_5",
+          "school": "UC Berkeley",
+          "degree": "B.S.",
+          "field": "Computer Science",
+          "start": "2021",
+          "end": "2025",
+          "gpa": "",
+          "location": "San Francisco",
+          "highlights": [
+            "Coursework included TypeScript and React."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_5",
+          "company": "Notion",
+          "title": "Software Engineering Intern",
+          "location": "San Francisco, USA",
+          "start": "2024",
+          "end": "2025",
+          "bullets": [
+            "Built a React dashboard used by 12 analysts and cut a weekly report from 40 minutes to 8 minutes.",
+            "Wrote SQL checks that caught 9 broken records before the campus demo."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_5",
+          "name": "TypeScript portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "TypeScript",
+            "React",
+            "SQL"
+          ],
+          "bullets": [
+            "Delivered a working React project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_5",
+          "category": "Skills",
+          "items": [
+            "TypeScript",
+            "React",
+            "SQL",
+            "Git"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "student"
+    },
+    "jd": "Software Engineer, New Grad, Notion hiring team, San Francisco, USA\nWe are hiring a software engineer, new grad to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- TypeScript\n- React\n- SQL\n\nNice to have:\n- Git\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-07",
+    "label": "Ava Brooks, fresher, Seattle, USA",
+    "kind": "fresher",
+    "location": "Seattle, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Ava Brooks",
+        "email": "ava.brooks@example.com",
+        "phone": "+1 415 555 1006",
+        "location": "Seattle, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Software Intern with hands-on work in TypeScript, React, SQL.",
+      "education": [
+        {
+          "id": "edu_6",
+          "school": "University of Washington",
+          "degree": "B.S.",
+          "field": "Informatics",
+          "start": "2021",
+          "end": "2025",
+          "gpa": "",
+          "location": "Seattle",
+          "highlights": [
+            "Coursework included TypeScript and React."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_6",
+          "company": "Expedia",
+          "title": "Software Intern",
+          "location": "Seattle, USA",
+          "start": "2024",
+          "end": "2025",
+          "bullets": [
+            "Built a React dashboard used by 12 analysts and cut a weekly report from 40 minutes to 8 minutes.",
+            "Wrote SQL checks that caught 9 broken records before the campus demo."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_6",
+          "name": "TypeScript portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "TypeScript",
+            "React",
+            "SQL"
+          ],
+          "bullets": [
+            "Delivered a working React project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_6",
+          "category": "Skills",
+          "items": [
+            "TypeScript",
+            "React",
+            "SQL",
+            "Git"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "student"
+    },
+    "jd": "Software Engineer, New Grad, Expedia hiring team, Seattle, USA\nWe are hiring a software engineer, new grad to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- TypeScript\n- React\n- SQL\n\nNice to have:\n- Git\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-08",
+    "label": "Noah Patel, fresher, Austin, USA",
+    "kind": "fresher",
+    "location": "Austin, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Noah Patel",
+        "email": "noah.patel@example.com",
+        "phone": "+1 415 555 1007",
+        "location": "Austin, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Engineering Intern with hands-on work in TypeScript, React, SQL.",
+      "education": [
+        {
+          "id": "edu_7",
+          "school": "UT Austin",
+          "degree": "B.S.",
+          "field": "Computer Science",
+          "start": "2021",
+          "end": "2025",
+          "gpa": "",
+          "location": "Austin",
+          "highlights": [
+            "Coursework included TypeScript and React."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_7",
+          "company": "Indeed",
+          "title": "Engineering Intern",
+          "location": "Austin, USA",
+          "start": "2024",
+          "end": "2025",
+          "bullets": [
+            "Built a React dashboard used by 12 analysts and cut a weekly report from 40 minutes to 8 minutes.",
+            "Wrote SQL checks that caught 9 broken records before the campus demo."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_7",
+          "name": "TypeScript portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "TypeScript",
+            "React",
+            "SQL"
+          ],
+          "bullets": [
+            "Delivered a working React project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_7",
+          "category": "Skills",
+          "items": [
+            "TypeScript",
+            "React",
+            "SQL",
+            "Git"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "student"
+    },
+    "jd": "Software Engineer, New Grad, Indeed hiring team, Austin, USA\nWe are hiring a software engineer, new grad to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- TypeScript\n- React\n- SQL\n\nNice to have:\n- Git\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-09",
+    "label": "Priya Nair, fresher, Delhi, India",
+    "kind": "fresher",
+    "location": "Delhi, India",
+    "profile": {
+      "contact": {
+        "fullName": "Priya Nair",
+        "email": "priya.nair@example.com",
+        "phone": "+91 98100 10008",
+        "location": "Delhi, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "SDE Intern with hands-on work in TypeScript, React, SQL.",
+      "education": [
+        {
+          "id": "edu_8",
+          "school": "DTU",
+          "degree": "B.Tech",
+          "field": "Software Engineering",
+          "start": "2021",
+          "end": "2025",
+          "gpa": "",
+          "location": "Delhi",
+          "highlights": [
+            "Coursework included TypeScript and React."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_8",
+          "company": "Paytm",
+          "title": "SDE Intern",
+          "location": "Delhi, India",
+          "start": "2024",
+          "end": "2025",
+          "bullets": [
+            "Built a React dashboard used by 12 analysts and cut a weekly report from 40 minutes to 8 minutes.",
+            "Wrote SQL checks that caught 9 broken records before the campus demo."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_8",
+          "name": "TypeScript portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "TypeScript",
+            "React",
+            "SQL"
+          ],
+          "bullets": [
+            "Delivered a working React project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_8",
+          "category": "Skills",
+          "items": [
+            "TypeScript",
+            "React",
+            "SQL",
+            "Git"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "student"
+    },
+    "jd": "Software Engineer, New Grad, Paytm hiring team, Delhi, India\nWe are hiring a software engineer, new grad to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- TypeScript\n- React\n- SQL\n\nNice to have:\n- Git\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-10",
+    "label": "Ethan Walker, fresher, New York, USA",
+    "kind": "fresher",
+    "location": "New York, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Ethan Walker",
+        "email": "ethan.walker@example.com",
+        "phone": "+1 415 555 1009",
+        "location": "New York, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Software Intern with hands-on work in TypeScript, React, SQL.",
+      "education": [
+        {
+          "id": "edu_9",
+          "school": "NYU",
+          "degree": "B.S.",
+          "field": "Computer Science",
+          "start": "2021",
+          "end": "2025",
+          "gpa": "",
+          "location": "New York",
+          "highlights": [
+            "Coursework included TypeScript and React."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_9",
+          "company": "Bloomberg",
+          "title": "Software Intern",
+          "location": "New York, USA",
+          "start": "2024",
+          "end": "2025",
+          "bullets": [
+            "Built a React dashboard used by 12 analysts and cut a weekly report from 40 minutes to 8 minutes.",
+            "Wrote SQL checks that caught 9 broken records before the campus demo."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_9",
+          "name": "TypeScript portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "TypeScript",
+            "React",
+            "SQL"
+          ],
+          "bullets": [
+            "Delivered a working React project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_9",
+          "category": "Skills",
+          "items": [
+            "TypeScript",
+            "React",
+            "SQL",
+            "Git"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "student"
+    },
+    "jd": "Software Engineer, New Grad, Bloomberg hiring team, New York, USA\nWe are hiring a software engineer, new grad to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- TypeScript\n- React\n- SQL\n\nNice to have:\n- Git\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-11",
+    "label": "Arjun Mehta, mid, Bengaluru, India",
+    "kind": "mid",
+    "location": "Bengaluru, India",
+    "profile": {
+      "contact": {
+        "fullName": "Arjun Mehta",
+        "email": "arjun.mehta@example.com",
+        "phone": "+91 98100 10010",
+        "location": "Bengaluru, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Backend Engineer with hands-on work in Go, PostgreSQL, Redis.",
+      "education": [
+        {
+          "id": "edu_10",
+          "school": "NIT Surathkal",
+          "degree": "B.Tech",
+          "field": "Computer Science",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Bengaluru",
+          "highlights": [
+            "Coursework included Go and PostgreSQL."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_10",
+          "company": "Razorpay",
+          "title": "Backend Engineer",
+          "location": "Bengaluru, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Shipped Go APIs on AWS that served 20 thousand requests a day with PostgreSQL.",
+            "Added Redis caching and cut p95 latency from 420 ms to 180 ms."
+          ]
+        },
+        {
+          "id": "expb_10",
+          "company": "Infosys",
+          "title": "Software Engineer",
+          "location": "Bengaluru, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Redis for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_10",
+          "name": "Go portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Go",
+            "PostgreSQL",
+            "Redis"
+          ],
+          "bullets": [
+            "Delivered a working PostgreSQL project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_10",
+          "category": "Skills",
+          "items": [
+            "Go",
+            "PostgreSQL",
+            "Redis",
+            "AWS"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "tech"
+    },
+    "jd": "Backend Engineer, Razorpay hiring team, Bengaluru, India\nWe are hiring a backend engineer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Go\n- PostgreSQL\n- AWS\n\nNice to have:\n- AWS\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-12",
+    "label": "Divya Rao, mid, Hyderabad, India",
+    "kind": "mid",
+    "location": "Hyderabad, India",
+    "profile": {
+      "contact": {
+        "fullName": "Divya Rao",
+        "email": "divya.rao@example.com",
+        "phone": "+91 98100 10011",
+        "location": "Hyderabad, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Software Engineer with hands-on work in Go, PostgreSQL, Redis.",
+      "education": [
+        {
+          "id": "edu_11",
+          "school": "BITS Pilani",
+          "degree": "B.E.",
+          "field": "Computer Science",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Hyderabad",
+          "highlights": [
+            "Coursework included Go and PostgreSQL."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_11",
+          "company": "Microsoft",
+          "title": "Software Engineer",
+          "location": "Hyderabad, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Shipped Go APIs on AWS that served 20 thousand requests a day with PostgreSQL.",
+            "Added Redis caching and cut p95 latency from 420 ms to 180 ms."
+          ]
+        },
+        {
+          "id": "expb_11",
+          "company": "Infosys",
+          "title": "Software Engineer",
+          "location": "Hyderabad, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Redis for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_11",
+          "name": "Go portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Go",
+            "PostgreSQL",
+            "Redis"
+          ],
+          "bullets": [
+            "Delivered a working PostgreSQL project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_11",
+          "category": "Skills",
+          "items": [
+            "Go",
+            "PostgreSQL",
+            "Redis",
+            "AWS"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "tech"
+    },
+    "jd": "Backend Engineer, Microsoft hiring team, Hyderabad, India\nWe are hiring a backend engineer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Go\n- PostgreSQL\n- AWS\n\nNice to have:\n- AWS\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-13",
+    "label": "Vikram Singh, mid, Pune, India",
+    "kind": "mid",
+    "location": "Pune, India",
+    "profile": {
+      "contact": {
+        "fullName": "Vikram Singh",
+        "email": "vikram.singh@example.com",
+        "phone": "+91 98100 10012",
+        "location": "Pune, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Software Engineer with hands-on work in Go, PostgreSQL, Redis.",
+      "education": [
+        {
+          "id": "edu_12",
+          "school": "VIT",
+          "degree": "B.Tech",
+          "field": "IT",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Pune",
+          "highlights": [
+            "Coursework included Go and PostgreSQL."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_12",
+          "company": "Thoughtworks",
+          "title": "Software Engineer",
+          "location": "Pune, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Shipped Go APIs on AWS that served 20 thousand requests a day with PostgreSQL.",
+            "Added Redis caching and cut p95 latency from 420 ms to 180 ms."
+          ]
+        },
+        {
+          "id": "expb_12",
+          "company": "Infosys",
+          "title": "Software Engineer",
+          "location": "Pune, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Redis for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_12",
+          "name": "Go portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Go",
+            "PostgreSQL",
+            "Redis"
+          ],
+          "bullets": [
+            "Delivered a working PostgreSQL project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_12",
+          "category": "Skills",
+          "items": [
+            "Go",
+            "PostgreSQL",
+            "Redis",
+            "AWS"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "tech"
+    },
+    "jd": "Backend Engineer, Thoughtworks hiring team, Pune, India\nWe are hiring a backend engineer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Go\n- PostgreSQL\n- AWS\n\nNice to have:\n- AWS\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-14",
+    "label": "Neha Kapoor, mid, Gurugram, India",
+    "kind": "mid",
+    "location": "Gurugram, India",
+    "profile": {
+      "contact": {
+        "fullName": "Neha Kapoor",
+        "email": "neha.kapoor@example.com",
+        "phone": "+91 98100 10013",
+        "location": "Gurugram, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Backend Engineer with hands-on work in Go, PostgreSQL, Redis.",
+      "education": [
+        {
+          "id": "edu_13",
+          "school": "NSUT",
+          "degree": "B.Tech",
+          "field": "Computer Science",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Gurugram",
+          "highlights": [
+            "Coursework included Go and PostgreSQL."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_13",
+          "company": "Zomato",
+          "title": "Backend Engineer",
+          "location": "Gurugram, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Shipped Go APIs on AWS that served 20 thousand requests a day with PostgreSQL.",
+            "Added Redis caching and cut p95 latency from 420 ms to 180 ms."
+          ]
+        },
+        {
+          "id": "expb_13",
+          "company": "Infosys",
+          "title": "Software Engineer",
+          "location": "Gurugram, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Redis for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_13",
+          "name": "Go portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Go",
+            "PostgreSQL",
+            "Redis"
+          ],
+          "bullets": [
+            "Delivered a working PostgreSQL project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_13",
+          "category": "Skills",
+          "items": [
+            "Go",
+            "PostgreSQL",
+            "Redis",
+            "AWS"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "tech"
+    },
+    "jd": "Backend Engineer, Zomato hiring team, Gurugram, India\nWe are hiring a backend engineer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Go\n- PostgreSQL\n- AWS\n\nNice to have:\n- AWS\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-15",
+    "label": "Sofia Alvarez, mid, Austin, USA",
+    "kind": "mid",
+    "location": "Austin, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Sofia Alvarez",
+        "email": "sofia.alvarez@example.com",
+        "phone": "+1 415 555 1014",
+        "location": "Austin, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Software Engineer with hands-on work in Go, PostgreSQL, Redis.",
+      "education": [
+        {
+          "id": "edu_14",
+          "school": "Texas A&M",
+          "degree": "B.S.",
+          "field": "Computer Science",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Austin",
+          "highlights": [
+            "Coursework included Go and PostgreSQL."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_14",
+          "company": "Atlassian",
+          "title": "Software Engineer",
+          "location": "Austin, USA",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Shipped Go APIs on AWS that served 20 thousand requests a day with PostgreSQL.",
+            "Added Redis caching and cut p95 latency from 420 ms to 180 ms."
+          ]
+        },
+        {
+          "id": "expb_14",
+          "company": "Accenture",
+          "title": "Software Engineer",
+          "location": "Austin, USA",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Redis for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_14",
+          "name": "Go portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Go",
+            "PostgreSQL",
+            "Redis"
+          ],
+          "bullets": [
+            "Delivered a working PostgreSQL project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_14",
+          "category": "Skills",
+          "items": [
+            "Go",
+            "PostgreSQL",
+            "Redis",
+            "AWS"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "tech"
+    },
+    "jd": "Backend Engineer, Atlassian hiring team, Austin, USA\nWe are hiring a backend engineer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Go\n- PostgreSQL\n- AWS\n\nNice to have:\n- AWS\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-16",
+    "label": "Marcus Hill, mid, Seattle, USA",
+    "kind": "mid",
+    "location": "Seattle, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Marcus Hill",
+        "email": "marcus.hill@example.com",
+        "phone": "+1 415 555 1015",
+        "location": "Seattle, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "SDE II with hands-on work in Go, PostgreSQL, Redis.",
+      "education": [
+        {
+          "id": "edu_15",
+          "school": "Georgia Tech",
+          "degree": "B.S.",
+          "field": "Computer Science",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Seattle",
+          "highlights": [
+            "Coursework included Go and PostgreSQL."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_15",
+          "company": "Amazon",
+          "title": "SDE II",
+          "location": "Seattle, USA",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Shipped Go APIs on AWS that served 20 thousand requests a day with PostgreSQL.",
+            "Added Redis caching and cut p95 latency from 420 ms to 180 ms."
+          ]
+        },
+        {
+          "id": "expb_15",
+          "company": "Accenture",
+          "title": "Software Engineer",
+          "location": "Seattle, USA",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Redis for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_15",
+          "name": "Go portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Go",
+            "PostgreSQL",
+            "Redis"
+          ],
+          "bullets": [
+            "Delivered a working PostgreSQL project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_15",
+          "category": "Skills",
+          "items": [
+            "Go",
+            "PostgreSQL",
+            "Redis",
+            "AWS"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "tech"
+    },
+    "jd": "Backend Engineer, Amazon hiring team, Seattle, USA\nWe are hiring a backend engineer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Go\n- PostgreSQL\n- AWS\n\nNice to have:\n- AWS\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-17",
+    "label": "Hannah Cole, mid, Chicago, USA",
+    "kind": "mid",
+    "location": "Chicago, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Hannah Cole",
+        "email": "hannah.cole@example.com",
+        "phone": "+1 415 555 1016",
+        "location": "Chicago, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Backend Engineer with hands-on work in Go, PostgreSQL, Redis.",
+      "education": [
+        {
+          "id": "edu_16",
+          "school": "UIUC",
+          "degree": "B.S.",
+          "field": "Computer Science",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Chicago",
+          "highlights": [
+            "Coursework included Go and PostgreSQL."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_16",
+          "company": "Grubhub",
+          "title": "Backend Engineer",
+          "location": "Chicago, USA",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Shipped Go APIs on AWS that served 20 thousand requests a day with PostgreSQL.",
+            "Added Redis caching and cut p95 latency from 420 ms to 180 ms."
+          ]
+        },
+        {
+          "id": "expb_16",
+          "company": "Accenture",
+          "title": "Software Engineer",
+          "location": "Chicago, USA",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Redis for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_16",
+          "name": "Go portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Go",
+            "PostgreSQL",
+            "Redis"
+          ],
+          "bullets": [
+            "Delivered a working PostgreSQL project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_16",
+          "category": "Skills",
+          "items": [
+            "Go",
+            "PostgreSQL",
+            "Redis",
+            "AWS"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "tech"
+    },
+    "jd": "Backend Engineer, Grubhub hiring team, Chicago, USA\nWe are hiring a backend engineer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Go\n- PostgreSQL\n- AWS\n\nNice to have:\n- AWS\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-18",
+    "label": "Ishaan Gupta, mid, Mumbai, India",
+    "kind": "mid",
+    "location": "Mumbai, India",
+    "profile": {
+      "contact": {
+        "fullName": "Ishaan Gupta",
+        "email": "ishaan.gupta@example.com",
+        "phone": "+91 98100 10017",
+        "location": "Mumbai, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Software Engineer with hands-on work in Go, PostgreSQL, Redis.",
+      "education": [
+        {
+          "id": "edu_17",
+          "school": "DJ Sanghvi",
+          "degree": "B.E.",
+          "field": "Computer Engineering",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Mumbai",
+          "highlights": [
+            "Coursework included Go and PostgreSQL."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_17",
+          "company": "PhonePe",
+          "title": "Software Engineer",
+          "location": "Mumbai, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Shipped Go APIs on AWS that served 20 thousand requests a day with PostgreSQL.",
+            "Added Redis caching and cut p95 latency from 420 ms to 180 ms."
+          ]
+        },
+        {
+          "id": "expb_17",
+          "company": "Infosys",
+          "title": "Software Engineer",
+          "location": "Mumbai, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Redis for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_17",
+          "name": "Go portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Go",
+            "PostgreSQL",
+            "Redis"
+          ],
+          "bullets": [
+            "Delivered a working PostgreSQL project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_17",
+          "category": "Skills",
+          "items": [
+            "Go",
+            "PostgreSQL",
+            "Redis",
+            "AWS"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "tech"
+    },
+    "jd": "Backend Engineer, PhonePe hiring team, Mumbai, India\nWe are hiring a backend engineer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Go\n- PostgreSQL\n- AWS\n\nNice to have:\n- AWS\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-19",
+    "label": "Aditi Shah, senior, Bengaluru, India",
+    "kind": "senior",
+    "location": "Bengaluru, India",
+    "profile": {
+      "contact": {
+        "fullName": "Aditi Shah",
+        "email": "aditi.shah@example.com",
+        "phone": "+91 98100 10018",
+        "location": "Bengaluru, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Senior Software Engineer with hands-on work in Java, Kafka, Kubernetes.",
+      "education": [
+        {
+          "id": "edu_18",
+          "school": "IIT Madras",
+          "degree": "B.Tech",
+          "field": "Computer Science",
+          "start": "2016",
+          "end": "2020",
+          "gpa": "",
+          "location": "Bengaluru",
+          "highlights": [
+            "Coursework included Java and Kafka."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_18",
+          "company": "Flipkart",
+          "title": "Senior Software Engineer",
+          "location": "Bengaluru, India",
+          "start": "2018",
+          "end": "2025",
+          "bullets": [
+            "Led a Java service migration and reduced checkout errors by 18 percent.",
+            "Moved order events onto Kafka and kept the nightly batch under 25 minutes."
+          ]
+        },
+        {
+          "id": "expb_18",
+          "company": "Infosys",
+          "title": "Software Engineer",
+          "location": "Bengaluru, India",
+          "start": "2016",
+          "end": "2018",
+          "bullets": [
+            "Supported weekly reporting in Kubernetes for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_18",
+          "name": "Java portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Java",
+            "Kafka",
+            "Kubernetes"
+          ],
+          "bullets": [
+            "Delivered a working Kafka project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_18",
+          "category": "Skills",
+          "items": [
+            "Java",
+            "Kafka",
+            "Kubernetes",
+            "SQL"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "tech"
+    },
+    "jd": "Senior Software Engineer, Flipkart hiring team, Bengaluru, India\nWe are hiring a senior software engineer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Java\n- Kafka\n- SQL\n\nNice to have:\n- SQL\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-20",
+    "label": "Rahul Verma, senior, Hyderabad, India",
+    "kind": "senior",
+    "location": "Hyderabad, India",
+    "profile": {
+      "contact": {
+        "fullName": "Rahul Verma",
+        "email": "rahul.verma@example.com",
+        "phone": "+91 98100 10019",
+        "location": "Hyderabad, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Senior Software Engineer with hands-on work in Java, Kafka, Kubernetes.",
+      "education": [
+        {
+          "id": "edu_19",
+          "school": "IIIT Bangalore",
+          "degree": "M.Tech",
+          "field": "Computer Science",
+          "start": "2016",
+          "end": "2020",
+          "gpa": "",
+          "location": "Hyderabad",
+          "highlights": [
+            "Coursework included Java and Kafka."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_19",
+          "company": "Google",
+          "title": "Senior Software Engineer",
+          "location": "Hyderabad, India",
+          "start": "2018",
+          "end": "2025",
+          "bullets": [
+            "Led a Java service migration and reduced checkout errors by 18 percent.",
+            "Moved order events onto Kafka and kept the nightly batch under 25 minutes."
+          ]
+        },
+        {
+          "id": "expb_19",
+          "company": "Infosys",
+          "title": "Software Engineer",
+          "location": "Hyderabad, India",
+          "start": "2016",
+          "end": "2018",
+          "bullets": [
+            "Supported weekly reporting in Kubernetes for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_19",
+          "name": "Java portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Java",
+            "Kafka",
+            "Kubernetes"
+          ],
+          "bullets": [
+            "Delivered a working Kafka project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_19",
+          "category": "Skills",
+          "items": [
+            "Java",
+            "Kafka",
+            "Kubernetes",
+            "SQL"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "tech"
+    },
+    "jd": "Senior Software Engineer, Google hiring team, Hyderabad, India\nWe are hiring a senior software engineer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Java\n- Kafka\n- SQL\n\nNice to have:\n- SQL\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-21",
+    "label": "Kavya Menon, senior, Chennai, India",
+    "kind": "senior",
+    "location": "Chennai, India",
+    "profile": {
+      "contact": {
+        "fullName": "Kavya Menon",
+        "email": "kavya.menon@example.com",
+        "phone": "+91 98100 10020",
+        "location": "Chennai, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Staff Engineer with hands-on work in Java, Kafka, Kubernetes.",
+      "education": [
+        {
+          "id": "edu_20",
+          "school": "Anna University",
+          "degree": "B.E.",
+          "field": "Computer Science",
+          "start": "2016",
+          "end": "2020",
+          "gpa": "",
+          "location": "Chennai",
+          "highlights": [
+            "Coursework included Java and Kafka."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_20",
+          "company": "Freshworks",
+          "title": "Staff Engineer",
+          "location": "Chennai, India",
+          "start": "2018",
+          "end": "2025",
+          "bullets": [
+            "Led a Java service migration and reduced checkout errors by 18 percent.",
+            "Moved order events onto Kafka and kept the nightly batch under 25 minutes."
+          ]
+        },
+        {
+          "id": "expb_20",
+          "company": "Infosys",
+          "title": "Software Engineer",
+          "location": "Chennai, India",
+          "start": "2016",
+          "end": "2018",
+          "bullets": [
+            "Supported weekly reporting in Kubernetes for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_20",
+          "name": "Java portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Java",
+            "Kafka",
+            "Kubernetes"
+          ],
+          "bullets": [
+            "Delivered a working Kafka project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_20",
+          "category": "Skills",
+          "items": [
+            "Java",
+            "Kafka",
+            "Kubernetes",
+            "SQL"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "tech"
+    },
+    "jd": "Senior Software Engineer, Freshworks hiring team, Chennai, India\nWe are hiring a senior software engineer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Java\n- Kafka\n- SQL\n\nNice to have:\n- SQL\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-22",
+    "label": "Nikhil Bansal, senior, Noida, India",
+    "kind": "senior",
+    "location": "Noida, India",
+    "profile": {
+      "contact": {
+        "fullName": "Nikhil Bansal",
+        "email": "nikhil.bansal@example.com",
+        "phone": "+91 98100 10021",
+        "location": "Noida, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Senior Engineer with hands-on work in Java, Kafka, Kubernetes.",
+      "education": [
+        {
+          "id": "edu_21",
+          "school": "IIT Delhi",
+          "degree": "B.Tech",
+          "field": "Computer Science",
+          "start": "2016",
+          "end": "2020",
+          "gpa": "",
+          "location": "Noida",
+          "highlights": [
+            "Coursework included Java and Kafka."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_21",
+          "company": "Adobe",
+          "title": "Senior Engineer",
+          "location": "Noida, India",
+          "start": "2018",
+          "end": "2025",
+          "bullets": [
+            "Led a Java service migration and reduced checkout errors by 18 percent.",
+            "Moved order events onto Kafka and kept the nightly batch under 25 minutes."
+          ]
+        },
+        {
+          "id": "expb_21",
+          "company": "Infosys",
+          "title": "Software Engineer",
+          "location": "Noida, India",
+          "start": "2016",
+          "end": "2018",
+          "bullets": [
+            "Supported weekly reporting in Kubernetes for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_21",
+          "name": "Java portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Java",
+            "Kafka",
+            "Kubernetes"
+          ],
+          "bullets": [
+            "Delivered a working Kafka project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_21",
+          "category": "Skills",
+          "items": [
+            "Java",
+            "Kafka",
+            "Kubernetes",
+            "SQL"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "tech"
+    },
+    "jd": "Senior Software Engineer, Adobe hiring team, Noida, India\nWe are hiring a senior software engineer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Java\n- Kafka\n- SQL\n\nNice to have:\n- SQL\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-23",
+    "label": "Olivia Grant, senior, San Francisco, USA",
+    "kind": "senior",
+    "location": "San Francisco, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Olivia Grant",
+        "email": "olivia.grant@example.com",
+        "phone": "+1 415 555 1022",
+        "location": "San Francisco, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Senior Software Engineer with hands-on work in Java, Kafka, Kubernetes.",
+      "education": [
+        {
+          "id": "edu_22",
+          "school": "Stanford",
+          "degree": "B.S.",
+          "field": "Computer Science",
+          "start": "2016",
+          "end": "2020",
+          "gpa": "",
+          "location": "San Francisco",
+          "highlights": [
+            "Coursework included Java and Kafka."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_22",
+          "company": "Stripe",
+          "title": "Senior Software Engineer",
+          "location": "San Francisco, USA",
+          "start": "2018",
+          "end": "2025",
+          "bullets": [
+            "Led a Java service migration and reduced checkout errors by 18 percent.",
+            "Moved order events onto Kafka and kept the nightly batch under 25 minutes."
+          ]
+        },
+        {
+          "id": "expb_22",
+          "company": "Accenture",
+          "title": "Software Engineer",
+          "location": "San Francisco, USA",
+          "start": "2016",
+          "end": "2018",
+          "bullets": [
+            "Supported weekly reporting in Kubernetes for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_22",
+          "name": "Java portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Java",
+            "Kafka",
+            "Kubernetes"
+          ],
+          "bullets": [
+            "Delivered a working Kafka project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_22",
+          "category": "Skills",
+          "items": [
+            "Java",
+            "Kafka",
+            "Kubernetes",
+            "SQL"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "tech"
+    },
+    "jd": "Senior Software Engineer, Stripe hiring team, San Francisco, USA\nWe are hiring a senior software engineer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Java\n- Kafka\n- SQL\n\nNice to have:\n- SQL\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-24",
+    "label": "Daniel Ruiz, senior, New York, USA",
+    "kind": "senior",
+    "location": "New York, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Daniel Ruiz",
+        "email": "daniel.ruiz@example.com",
+        "phone": "+1 415 555 1023",
+        "location": "New York, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Senior Engineer with hands-on work in Java, Kafka, Kubernetes.",
+      "education": [
+        {
+          "id": "edu_23",
+          "school": "Columbia",
+          "degree": "B.S.",
+          "field": "Computer Science",
+          "start": "2016",
+          "end": "2020",
+          "gpa": "",
+          "location": "New York",
+          "highlights": [
+            "Coursework included Java and Kafka."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_23",
+          "company": "Datadog",
+          "title": "Senior Engineer",
+          "location": "New York, USA",
+          "start": "2018",
+          "end": "2025",
+          "bullets": [
+            "Led a Java service migration and reduced checkout errors by 18 percent.",
+            "Moved order events onto Kafka and kept the nightly batch under 25 minutes."
+          ]
+        },
+        {
+          "id": "expb_23",
+          "company": "Accenture",
+          "title": "Software Engineer",
+          "location": "New York, USA",
+          "start": "2016",
+          "end": "2018",
+          "bullets": [
+            "Supported weekly reporting in Kubernetes for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_23",
+          "name": "Java portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Java",
+            "Kafka",
+            "Kubernetes"
+          ],
+          "bullets": [
+            "Delivered a working Kafka project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_23",
+          "category": "Skills",
+          "items": [
+            "Java",
+            "Kafka",
+            "Kubernetes",
+            "SQL"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "tech"
+    },
+    "jd": "Senior Software Engineer, Datadog hiring team, New York, USA\nWe are hiring a senior software engineer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Java\n- Kafka\n- SQL\n\nNice to have:\n- SQL\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-25",
+    "label": "Emma Walsh, senior, Seattle, USA",
+    "kind": "senior",
+    "location": "Seattle, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Emma Walsh",
+        "email": "emma.walsh@example.com",
+        "phone": "+1 415 555 1024",
+        "location": "Seattle, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Senior Software Engineer with hands-on work in Java, Kafka, Kubernetes.",
+      "education": [
+        {
+          "id": "edu_24",
+          "school": "University of Michigan",
+          "degree": "B.S.",
+          "field": "Computer Science",
+          "start": "2016",
+          "end": "2020",
+          "gpa": "",
+          "location": "Seattle",
+          "highlights": [
+            "Coursework included Java and Kafka."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_24",
+          "company": "Meta",
+          "title": "Senior Software Engineer",
+          "location": "Seattle, USA",
+          "start": "2018",
+          "end": "2025",
+          "bullets": [
+            "Led a Java service migration and reduced checkout errors by 18 percent.",
+            "Moved order events onto Kafka and kept the nightly batch under 25 minutes."
+          ]
+        },
+        {
+          "id": "expb_24",
+          "company": "Accenture",
+          "title": "Software Engineer",
+          "location": "Seattle, USA",
+          "start": "2016",
+          "end": "2018",
+          "bullets": [
+            "Supported weekly reporting in Kubernetes for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_24",
+          "name": "Java portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Java",
+            "Kafka",
+            "Kubernetes"
+          ],
+          "bullets": [
+            "Delivered a working Kafka project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_24",
+          "category": "Skills",
+          "items": [
+            "Java",
+            "Kafka",
+            "Kubernetes",
+            "SQL"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "tech"
+    },
+    "jd": "Senior Software Engineer, Meta hiring team, Seattle, USA\nWe are hiring a senior software engineer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Java\n- Kafka\n- SQL\n\nNice to have:\n- SQL\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-26",
+    "label": "Siddharth Jain, senior, Pune, India",
+    "kind": "senior",
+    "location": "Pune, India",
+    "profile": {
+      "contact": {
+        "fullName": "Siddharth Jain",
+        "email": "siddharth.jain@example.com",
+        "phone": "+91 98100 10025",
+        "location": "Pune, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Senior Software Engineer with hands-on work in Java, Kafka, Kubernetes.",
+      "education": [
+        {
+          "id": "edu_25",
+          "school": "COEP",
+          "degree": "B.E.",
+          "field": "Computer Science",
+          "start": "2016",
+          "end": "2020",
+          "gpa": "",
+          "location": "Pune",
+          "highlights": [
+            "Coursework included Java and Kafka."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_25",
+          "company": "Barclays",
+          "title": "Senior Software Engineer",
+          "location": "Pune, India",
+          "start": "2018",
+          "end": "2025",
+          "bullets": [
+            "Led a Java service migration and reduced checkout errors by 18 percent.",
+            "Moved order events onto Kafka and kept the nightly batch under 25 minutes."
+          ]
+        },
+        {
+          "id": "expb_25",
+          "company": "Infosys",
+          "title": "Software Engineer",
+          "location": "Pune, India",
+          "start": "2016",
+          "end": "2018",
+          "bullets": [
+            "Supported weekly reporting in Kubernetes for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_25",
+          "name": "Java portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Java",
+            "Kafka",
+            "Kubernetes"
+          ],
+          "bullets": [
+            "Delivered a working Kafka project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_25",
+          "category": "Skills",
+          "items": [
+            "Java",
+            "Kafka",
+            "Kubernetes",
+            "SQL"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "tech"
+    },
+    "jd": "Senior Software Engineer, Barclays hiring team, Pune, India\nWe are hiring a senior software engineer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Java\n- Kafka\n- SQL\n\nNice to have:\n- SQL\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-27",
+    "label": "Pooja Desai, marketing, Mumbai, India",
+    "kind": "marketing",
+    "location": "Mumbai, India",
+    "profile": {
+      "contact": {
+        "fullName": "Pooja Desai",
+        "email": "pooja.desai@example.com",
+        "phone": "+91 98100 10026",
+        "location": "Mumbai, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Growth Marketing Manager with hands-on work in SEO, Google Analytics, Email.",
+      "education": [
+        {
+          "id": "edu_26",
+          "school": "NMIMS",
+          "degree": "MBA",
+          "field": "Marketing",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Mumbai",
+          "highlights": [
+            "Coursework included SEO and Google Analytics."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_26",
+          "company": "Nykaa",
+          "title": "Growth Marketing Manager",
+          "location": "Mumbai, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Grew organic signups by 22 percent with SEO pages and a weekly email.",
+            "Tracked campaign results in Excel and Google Analytics for a team of 6."
+          ]
+        },
+        {
+          "id": "expb_26",
+          "company": "Infosys",
+          "title": "Analyst",
+          "location": "Mumbai, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Email for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_26",
+          "name": "SEO portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "SEO",
+            "Google Analytics",
+            "Email"
+          ],
+          "bullets": [
+            "Delivered a working Google Analytics project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_26",
+          "category": "Skills",
+          "items": [
+            "SEO",
+            "Google Analytics",
+            "Email",
+            "Excel"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "business"
+    },
+    "jd": "Growth Marketing Manager, Nykaa hiring team, Mumbai, India\nWe are hiring a growth marketing manager to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- SEO\n- Email\n- Excel\n\nNice to have:\n- Excel\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-28",
+    "label": "Aisha Rahman, marketing, Bengaluru, India",
+    "kind": "marketing",
+    "location": "Bengaluru, India",
+    "profile": {
+      "contact": {
+        "fullName": "Aisha Rahman",
+        "email": "aisha.rahman@example.com",
+        "phone": "+91 98100 10027",
+        "location": "Bengaluru, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Marketing Manager with hands-on work in SEO, Google Analytics, Email.",
+      "education": [
+        {
+          "id": "edu_27",
+          "school": "Christ University",
+          "degree": "BBA",
+          "field": "Marketing",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Bengaluru",
+          "highlights": [
+            "Coursework included SEO and Google Analytics."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_27",
+          "company": "Swiggy",
+          "title": "Marketing Manager",
+          "location": "Bengaluru, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Grew organic signups by 22 percent with SEO pages and a weekly email.",
+            "Tracked campaign results in Excel and Google Analytics for a team of 6."
+          ]
+        },
+        {
+          "id": "expb_27",
+          "company": "Infosys",
+          "title": "Analyst",
+          "location": "Bengaluru, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Email for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_27",
+          "name": "SEO portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "SEO",
+            "Google Analytics",
+            "Email"
+          ],
+          "bullets": [
+            "Delivered a working Google Analytics project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_27",
+          "category": "Skills",
+          "items": [
+            "SEO",
+            "Google Analytics",
+            "Email",
+            "Excel"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "business"
+    },
+    "jd": "Growth Marketing Manager, Swiggy hiring team, Bengaluru, India\nWe are hiring a growth marketing manager to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- SEO\n- Email\n- Excel\n\nNice to have:\n- Excel\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-29",
+    "label": "Riya Malhotra, marketing, Delhi, India",
+    "kind": "marketing",
+    "location": "Delhi, India",
+    "profile": {
+      "contact": {
+        "fullName": "Riya Malhotra",
+        "email": "riya.malhotra@example.com",
+        "phone": "+91 98100 10028",
+        "location": "Delhi, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Content Marketing Lead with hands-on work in SEO, Google Analytics, Email.",
+      "education": [
+        {
+          "id": "edu_28",
+          "school": "LSR",
+          "degree": "B.A.",
+          "field": "Economics",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Delhi",
+          "highlights": [
+            "Coursework included SEO and Google Analytics."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_28",
+          "company": "Mamaearth",
+          "title": "Content Marketing Lead",
+          "location": "Delhi, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Grew organic signups by 22 percent with SEO pages and a weekly email.",
+            "Tracked campaign results in Excel and Google Analytics for a team of 6."
+          ]
+        },
+        {
+          "id": "expb_28",
+          "company": "Infosys",
+          "title": "Analyst",
+          "location": "Delhi, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Email for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_28",
+          "name": "SEO portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "SEO",
+            "Google Analytics",
+            "Email"
+          ],
+          "bullets": [
+            "Delivered a working Google Analytics project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_28",
+          "category": "Skills",
+          "items": [
+            "SEO",
+            "Google Analytics",
+            "Email",
+            "Excel"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "business"
+    },
+    "jd": "Growth Marketing Manager, Mamaearth hiring team, Delhi, India\nWe are hiring a growth marketing manager to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- SEO\n- Email\n- Excel\n\nNice to have:\n- Excel\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-30",
+    "label": "Chloe Bennett, marketing, New York, USA",
+    "kind": "marketing",
+    "location": "New York, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Chloe Bennett",
+        "email": "chloe.bennett@example.com",
+        "phone": "+1 415 555 1029",
+        "location": "New York, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Growth Marketing Manager with hands-on work in SEO, Google Analytics, Email.",
+      "education": [
+        {
+          "id": "edu_29",
+          "school": "NYU Stern",
+          "degree": "B.S.",
+          "field": "Marketing",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "New York",
+          "highlights": [
+            "Coursework included SEO and Google Analytics."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_29",
+          "company": "HubSpot",
+          "title": "Growth Marketing Manager",
+          "location": "New York, USA",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Grew organic signups by 22 percent with SEO pages and a weekly email.",
+            "Tracked campaign results in Excel and Google Analytics for a team of 6."
+          ]
+        },
+        {
+          "id": "expb_29",
+          "company": "Accenture",
+          "title": "Analyst",
+          "location": "New York, USA",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Email for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_29",
+          "name": "SEO portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "SEO",
+            "Google Analytics",
+            "Email"
+          ],
+          "bullets": [
+            "Delivered a working Google Analytics project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_29",
+          "category": "Skills",
+          "items": [
+            "SEO",
+            "Google Analytics",
+            "Email",
+            "Excel"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "business"
+    },
+    "jd": "Growth Marketing Manager, HubSpot hiring team, New York, USA\nWe are hiring a growth marketing manager to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- SEO\n- Email\n- Excel\n\nNice to have:\n- Excel\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-31",
+    "label": "James Porter, marketing, Austin, USA",
+    "kind": "marketing",
+    "location": "Austin, USA",
+    "profile": {
+      "contact": {
+        "fullName": "James Porter",
+        "email": "james.porter@example.com",
+        "phone": "+1 415 555 1030",
+        "location": "Austin, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Lifecycle Marketing Manager with hands-on work in SEO, Google Analytics, Email.",
+      "education": [
+        {
+          "id": "edu_30",
+          "school": "UT Austin",
+          "degree": "B.B.A.",
+          "field": "Marketing",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Austin",
+          "highlights": [
+            "Coursework included SEO and Google Analytics."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_30",
+          "company": "Bumble",
+          "title": "Lifecycle Marketing Manager",
+          "location": "Austin, USA",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Grew organic signups by 22 percent with SEO pages and a weekly email.",
+            "Tracked campaign results in Excel and Google Analytics for a team of 6."
+          ]
+        },
+        {
+          "id": "expb_30",
+          "company": "Accenture",
+          "title": "Analyst",
+          "location": "Austin, USA",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Email for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_30",
+          "name": "SEO portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "SEO",
+            "Google Analytics",
+            "Email"
+          ],
+          "bullets": [
+            "Delivered a working Google Analytics project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_30",
+          "category": "Skills",
+          "items": [
+            "SEO",
+            "Google Analytics",
+            "Email",
+            "Excel"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "business"
+    },
+    "jd": "Growth Marketing Manager, Bumble hiring team, Austin, USA\nWe are hiring a growth marketing manager to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- SEO\n- Email\n- Excel\n\nNice to have:\n- Excel\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-32",
+    "label": "Aman Khanna, finance, Mumbai, India",
+    "kind": "finance",
+    "location": "Mumbai, India",
+    "profile": {
+      "contact": {
+        "fullName": "Aman Khanna",
+        "email": "aman.khanna@example.com",
+        "phone": "+91 98100 10031",
+        "location": "Mumbai, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Financial Analyst with hands-on work in Excel, SQL, Forecasting.",
+      "education": [
+        {
+          "id": "edu_31",
+          "school": "SRCC",
+          "degree": "B.Com",
+          "field": "Accounting",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Mumbai",
+          "highlights": [
+            "Coursework included Excel and SQL."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_31",
+          "company": "HDFC Bank",
+          "title": "Financial Analyst",
+          "location": "Mumbai, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Built an Excel and SQL forecast that closed the monthly variance review 2 days earlier.",
+            "Prepared weekly reporting packs for 4 business units."
+          ]
+        },
+        {
+          "id": "expb_31",
+          "company": "Infosys",
+          "title": "Analyst",
+          "location": "Mumbai, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Forecasting for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_31",
+          "name": "Excel portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Excel",
+            "SQL",
+            "Forecasting"
+          ],
+          "bullets": [
+            "Delivered a working SQL project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_31",
+          "category": "Skills",
+          "items": [
+            "Excel",
+            "SQL",
+            "Forecasting",
+            "Reporting"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "business"
+    },
+    "jd": "Financial Analyst, HDFC Bank hiring team, Mumbai, India\nWe are hiring a financial analyst to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Excel\n- SQL\n- Reporting\n\nNice to have:\n- Reporting\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-33",
+    "label": "Sana Qureshi, finance, Bengaluru, India",
+    "kind": "finance",
+    "location": "Bengaluru, India",
+    "profile": {
+      "contact": {
+        "fullName": "Sana Qureshi",
+        "email": "sana.qureshi@example.com",
+        "phone": "+91 98100 10032",
+        "location": "Bengaluru, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Analyst with hands-on work in Excel, SQL, Forecasting.",
+      "education": [
+        {
+          "id": "edu_32",
+          "school": "Christ University",
+          "degree": "B.Com",
+          "field": "Finance",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Bengaluru",
+          "highlights": [
+            "Coursework included Excel and SQL."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_32",
+          "company": "Deloitte",
+          "title": "Analyst",
+          "location": "Bengaluru, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Built an Excel and SQL forecast that closed the monthly variance review 2 days earlier.",
+            "Prepared weekly reporting packs for 4 business units."
+          ]
+        },
+        {
+          "id": "expb_32",
+          "company": "Infosys",
+          "title": "Analyst",
+          "location": "Bengaluru, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Forecasting for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_32",
+          "name": "Excel portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Excel",
+            "SQL",
+            "Forecasting"
+          ],
+          "bullets": [
+            "Delivered a working SQL project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_32",
+          "category": "Skills",
+          "items": [
+            "Excel",
+            "SQL",
+            "Forecasting",
+            "Reporting"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "business"
+    },
+    "jd": "Financial Analyst, Deloitte hiring team, Bengaluru, India\nWe are hiring a financial analyst to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Excel\n- SQL\n- Reporting\n\nNice to have:\n- Reporting\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-34",
+    "label": "Farah Sheikh, finance, Hyderabad, India",
+    "kind": "finance",
+    "location": "Hyderabad, India",
+    "profile": {
+      "contact": {
+        "fullName": "Farah Sheikh",
+        "email": "farah.sheikh@example.com",
+        "phone": "+91 98100 10033",
+        "location": "Hyderabad, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Financial Analyst with hands-on work in Excel, SQL, Forecasting.",
+      "education": [
+        {
+          "id": "edu_33",
+          "school": "Osmania University",
+          "degree": "B.Com",
+          "field": "Finance",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Hyderabad",
+          "highlights": [
+            "Coursework included Excel and SQL."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_33",
+          "company": "KPMG",
+          "title": "Financial Analyst",
+          "location": "Hyderabad, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Built an Excel and SQL forecast that closed the monthly variance review 2 days earlier.",
+            "Prepared weekly reporting packs for 4 business units."
+          ]
+        },
+        {
+          "id": "expb_33",
+          "company": "Infosys",
+          "title": "Analyst",
+          "location": "Hyderabad, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Forecasting for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_33",
+          "name": "Excel portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Excel",
+            "SQL",
+            "Forecasting"
+          ],
+          "bullets": [
+            "Delivered a working SQL project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_33",
+          "category": "Skills",
+          "items": [
+            "Excel",
+            "SQL",
+            "Forecasting",
+            "Reporting"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "business"
+    },
+    "jd": "Financial Analyst, KPMG hiring team, Hyderabad, India\nWe are hiring a financial analyst to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Excel\n- SQL\n- Reporting\n\nNice to have:\n- Reporting\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-35",
+    "label": "Lauren Kim, finance, New York, USA",
+    "kind": "finance",
+    "location": "New York, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Lauren Kim",
+        "email": "lauren.kim@example.com",
+        "phone": "+1 415 555 1034",
+        "location": "New York, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Financial Analyst with hands-on work in Excel, SQL, Forecasting.",
+      "education": [
+        {
+          "id": "edu_34",
+          "school": "Baruch College",
+          "degree": "B.B.A.",
+          "field": "Finance",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "New York",
+          "highlights": [
+            "Coursework included Excel and SQL."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_34",
+          "company": "JPMorgan",
+          "title": "Financial Analyst",
+          "location": "New York, USA",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Built an Excel and SQL forecast that closed the monthly variance review 2 days earlier.",
+            "Prepared weekly reporting packs for 4 business units."
+          ]
+        },
+        {
+          "id": "expb_34",
+          "company": "Accenture",
+          "title": "Analyst",
+          "location": "New York, USA",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Forecasting for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_34",
+          "name": "Excel portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Excel",
+            "SQL",
+            "Forecasting"
+          ],
+          "bullets": [
+            "Delivered a working SQL project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_34",
+          "category": "Skills",
+          "items": [
+            "Excel",
+            "SQL",
+            "Forecasting",
+            "Reporting"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "business"
+    },
+    "jd": "Financial Analyst, JPMorgan hiring team, New York, USA\nWe are hiring a financial analyst to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Excel\n- SQL\n- Reporting\n\nNice to have:\n- Reporting\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-36",
+    "label": "Owen Brooks, finance, Chicago, USA",
+    "kind": "finance",
+    "location": "Chicago, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Owen Brooks",
+        "email": "owen.brooks@example.com",
+        "phone": "+1 415 555 1035",
+        "location": "Chicago, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Investment Analyst with hands-on work in Excel, SQL, Forecasting.",
+      "education": [
+        {
+          "id": "edu_35",
+          "school": "University of Illinois",
+          "degree": "B.S.",
+          "field": "Finance",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Chicago",
+          "highlights": [
+            "Coursework included Excel and SQL."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_35",
+          "company": "Morningstar",
+          "title": "Investment Analyst",
+          "location": "Chicago, USA",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Built an Excel and SQL forecast that closed the monthly variance review 2 days earlier.",
+            "Prepared weekly reporting packs for 4 business units."
+          ]
+        },
+        {
+          "id": "expb_35",
+          "company": "Accenture",
+          "title": "Analyst",
+          "location": "Chicago, USA",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Forecasting for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_35",
+          "name": "Excel portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Excel",
+            "SQL",
+            "Forecasting"
+          ],
+          "bullets": [
+            "Delivered a working SQL project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_35",
+          "category": "Skills",
+          "items": [
+            "Excel",
+            "SQL",
+            "Forecasting",
+            "Reporting"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "business"
+    },
+    "jd": "Financial Analyst, Morningstar hiring team, Chicago, USA\nWe are hiring a financial analyst to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Excel\n- SQL\n- Reporting\n\nNice to have:\n- Reporting\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-37",
+    "label": "Manish Reddy, ops, Hyderabad, India",
+    "kind": "ops",
+    "location": "Hyderabad, India",
+    "profile": {
+      "contact": {
+        "fullName": "Manish Reddy",
+        "email": "manish.reddy@example.com",
+        "phone": "+91 98100 10036",
+        "location": "Hyderabad, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Operations Manager with hands-on work in Excel, Vendor management, SQL.",
+      "education": [
+        {
+          "id": "edu_36",
+          "school": "NIT Warangal",
+          "degree": "B.Tech",
+          "field": "Mechanical",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Hyderabad",
+          "highlights": [
+            "Coursework included Excel and Vendor management."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_36",
+          "company": "Amazon",
+          "title": "Operations Manager",
+          "location": "Hyderabad, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Cut order exceptions by 15 percent by rewriting the vendor checklist in Excel.",
+            "Used SQL reporting to flag late shipments for 3 warehouses."
+          ]
+        },
+        {
+          "id": "expb_36",
+          "company": "Infosys",
+          "title": "Analyst",
+          "location": "Hyderabad, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in SQL for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_36",
+          "name": "Excel portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Excel",
+            "Vendor management",
+            "SQL"
+          ],
+          "bullets": [
+            "Delivered a working Vendor management project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_36",
+          "category": "Skills",
+          "items": [
+            "Excel",
+            "Vendor management",
+            "SQL",
+            "Reporting"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "business"
+    },
+    "jd": "Operations Manager, Amazon hiring team, Hyderabad, India\nWe are hiring an operations manager to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Excel\n- Reporting\n- SQL\n\nNice to have:\n- Reporting\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-38",
+    "label": "Shreya Kulkarni, ops, Pune, India",
+    "kind": "ops",
+    "location": "Pune, India",
+    "profile": {
+      "contact": {
+        "fullName": "Shreya Kulkarni",
+        "email": "shreya.kulkarni@example.com",
+        "phone": "+91 98100 10037",
+        "location": "Pune, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Operations Lead with hands-on work in Excel, Vendor management, SQL.",
+      "education": [
+        {
+          "id": "edu_37",
+          "school": "Symbiosis",
+          "degree": "MBA",
+          "field": "Operations",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Pune",
+          "highlights": [
+            "Coursework included Excel and Vendor management."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_37",
+          "company": "Mahindra Logistics",
+          "title": "Operations Lead",
+          "location": "Pune, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Cut order exceptions by 15 percent by rewriting the vendor checklist in Excel.",
+            "Used SQL reporting to flag late shipments for 3 warehouses."
+          ]
+        },
+        {
+          "id": "expb_37",
+          "company": "Infosys",
+          "title": "Analyst",
+          "location": "Pune, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in SQL for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_37",
+          "name": "Excel portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Excel",
+            "Vendor management",
+            "SQL"
+          ],
+          "bullets": [
+            "Delivered a working Vendor management project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_37",
+          "category": "Skills",
+          "items": [
+            "Excel",
+            "Vendor management",
+            "SQL",
+            "Reporting"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "business"
+    },
+    "jd": "Operations Manager, Mahindra Logistics hiring team, Pune, India\nWe are hiring an operations manager to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Excel\n- Reporting\n- SQL\n\nNice to have:\n- Reporting\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-39",
+    "label": "Imran Ali, ops, Mumbai, India",
+    "kind": "ops",
+    "location": "Mumbai, India",
+    "profile": {
+      "contact": {
+        "fullName": "Imran Ali",
+        "email": "imran.ali@example.com",
+        "phone": "+91 98100 10038",
+        "location": "Mumbai, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Operations Manager with hands-on work in Excel, Vendor management, SQL.",
+      "education": [
+        {
+          "id": "edu_38",
+          "school": "TISS",
+          "degree": "MBA",
+          "field": "Operations",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Mumbai",
+          "highlights": [
+            "Coursework included Excel and Vendor management."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_38",
+          "company": "Delhivery",
+          "title": "Operations Manager",
+          "location": "Mumbai, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Cut order exceptions by 15 percent by rewriting the vendor checklist in Excel.",
+            "Used SQL reporting to flag late shipments for 3 warehouses."
+          ]
+        },
+        {
+          "id": "expb_38",
+          "company": "Infosys",
+          "title": "Analyst",
+          "location": "Mumbai, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in SQL for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_38",
+          "name": "Excel portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Excel",
+            "Vendor management",
+            "SQL"
+          ],
+          "bullets": [
+            "Delivered a working Vendor management project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_38",
+          "category": "Skills",
+          "items": [
+            "Excel",
+            "Vendor management",
+            "SQL",
+            "Reporting"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "business"
+    },
+    "jd": "Operations Manager, Delhivery hiring team, Mumbai, India\nWe are hiring an operations manager to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Excel\n- Reporting\n- SQL\n\nNice to have:\n- Reporting\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-40",
+    "label": "Grace Nguyen, ops, Seattle, USA",
+    "kind": "ops",
+    "location": "Seattle, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Grace Nguyen",
+        "email": "grace.nguyen@example.com",
+        "phone": "+1 415 555 1039",
+        "location": "Seattle, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Operations Manager with hands-on work in Excel, Vendor management, SQL.",
+      "education": [
+        {
+          "id": "edu_39",
+          "school": "University of Washington",
+          "degree": "B.A.",
+          "field": "Business",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Seattle",
+          "highlights": [
+            "Coursework included Excel and Vendor management."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_39",
+          "company": "Costco",
+          "title": "Operations Manager",
+          "location": "Seattle, USA",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Cut order exceptions by 15 percent by rewriting the vendor checklist in Excel.",
+            "Used SQL reporting to flag late shipments for 3 warehouses."
+          ]
+        },
+        {
+          "id": "expb_39",
+          "company": "Accenture",
+          "title": "Analyst",
+          "location": "Seattle, USA",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in SQL for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_39",
+          "name": "Excel portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Excel",
+            "Vendor management",
+            "SQL"
+          ],
+          "bullets": [
+            "Delivered a working Vendor management project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_39",
+          "category": "Skills",
+          "items": [
+            "Excel",
+            "Vendor management",
+            "SQL",
+            "Reporting"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "business"
+    },
+    "jd": "Operations Manager, Costco hiring team, Seattle, USA\nWe are hiring an operations manager to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Excel\n- Reporting\n- SQL\n\nNice to have:\n- Reporting\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-41",
+    "label": "Tyler Scott, ops, Austin, USA",
+    "kind": "ops",
+    "location": "Austin, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Tyler Scott",
+        "email": "tyler.scott@example.com",
+        "phone": "+1 415 555 1040",
+        "location": "Austin, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Operations Analyst with hands-on work in Excel, Vendor management, SQL.",
+      "education": [
+        {
+          "id": "edu_40",
+          "school": "Texas State",
+          "degree": "B.B.A.",
+          "field": "Supply Chain",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Austin",
+          "highlights": [
+            "Coursework included Excel and Vendor management."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_40",
+          "company": "Dell",
+          "title": "Operations Analyst",
+          "location": "Austin, USA",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Cut order exceptions by 15 percent by rewriting the vendor checklist in Excel.",
+            "Used SQL reporting to flag late shipments for 3 warehouses."
+          ]
+        },
+        {
+          "id": "expb_40",
+          "company": "Accenture",
+          "title": "Analyst",
+          "location": "Austin, USA",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in SQL for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_40",
+          "name": "Excel portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Excel",
+            "Vendor management",
+            "SQL"
+          ],
+          "bullets": [
+            "Delivered a working Vendor management project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_40",
+          "category": "Skills",
+          "items": [
+            "Excel",
+            "Vendor management",
+            "SQL",
+            "Reporting"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "business"
+    },
+    "jd": "Operations Manager, Dell hiring team, Austin, USA\nWe are hiring an operations manager to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Excel\n- Reporting\n- SQL\n\nNice to have:\n- Reporting\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-42",
+    "label": "Nisha Verma, design, Bengaluru, India",
+    "kind": "design",
+    "location": "Bengaluru, India",
+    "profile": {
+      "contact": {
+        "fullName": "Nisha Verma",
+        "email": "nisha.verma@example.com",
+        "phone": "+91 98100 10041",
+        "location": "Bengaluru, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Product Designer with hands-on work in Figma, User research, Prototyping.",
+      "education": [
+        {
+          "id": "edu_41",
+          "school": "NID",
+          "degree": "B.Des",
+          "field": "Interaction Design",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Bengaluru",
+          "highlights": [
+            "Coursework included Figma and User research."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_41",
+          "company": "CRED",
+          "title": "Product Designer",
+          "location": "Bengaluru, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Redesigned onboarding in Figma and raised task completion from 61 percent to 78 percent.",
+            "Ran user research with 14 customers and turned the notes into a prototype."
+          ]
+        },
+        {
+          "id": "expb_41",
+          "company": "Infosys",
+          "title": "Software Engineer",
+          "location": "Bengaluru, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Prototyping for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_41",
+          "name": "Figma portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Figma",
+            "User research",
+            "Prototyping"
+          ],
+          "bullets": [
+            "Delivered a working User research project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_41",
+          "category": "Skills",
+          "items": [
+            "Figma",
+            "User research",
+            "Prototyping",
+            "HTML"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "product"
+    },
+    "jd": "Product Designer, CRED hiring team, Bengaluru, India\nWe are hiring a product designer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Figma\n- User research\n- Prototyping\n\nNice to have:\n- HTML\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-43",
+    "label": "Anika Bose, design, Kolkata, India",
+    "kind": "design",
+    "location": "Kolkata, India",
+    "profile": {
+      "contact": {
+        "fullName": "Anika Bose",
+        "email": "anika.bose@example.com",
+        "phone": "+91 98100 10042",
+        "location": "Kolkata, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Product Designer with hands-on work in Figma, User research, Prototyping.",
+      "education": [
+        {
+          "id": "edu_42",
+          "school": "NIFT",
+          "degree": "B.Des",
+          "field": "Communication Design",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Kolkata",
+          "highlights": [
+            "Coursework included Figma and User research."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_42",
+          "company": "Unacademy",
+          "title": "Product Designer",
+          "location": "Kolkata, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Redesigned onboarding in Figma and raised task completion from 61 percent to 78 percent.",
+            "Ran user research with 14 customers and turned the notes into a prototype."
+          ]
+        },
+        {
+          "id": "expb_42",
+          "company": "Infosys",
+          "title": "Software Engineer",
+          "location": "Kolkata, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Prototyping for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_42",
+          "name": "Figma portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Figma",
+            "User research",
+            "Prototyping"
+          ],
+          "bullets": [
+            "Delivered a working User research project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_42",
+          "category": "Skills",
+          "items": [
+            "Figma",
+            "User research",
+            "Prototyping",
+            "HTML"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "product"
+    },
+    "jd": "Product Designer, Unacademy hiring team, Kolkata, India\nWe are hiring a product designer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Figma\n- User research\n- Prototyping\n\nNice to have:\n- HTML\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-44",
+    "label": "Tara Iyer, design, Chennai, India",
+    "kind": "design",
+    "location": "Chennai, India",
+    "profile": {
+      "contact": {
+        "fullName": "Tara Iyer",
+        "email": "tara.iyer@example.com",
+        "phone": "+91 98100 10043",
+        "location": "Chennai, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "UX Designer with hands-on work in Figma, User research, Prototyping.",
+      "education": [
+        {
+          "id": "edu_43",
+          "school": "Srishti",
+          "degree": "B.Des",
+          "field": "Design",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Chennai",
+          "highlights": [
+            "Coursework included Figma and User research."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_43",
+          "company": "Zoho",
+          "title": "UX Designer",
+          "location": "Chennai, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Redesigned onboarding in Figma and raised task completion from 61 percent to 78 percent.",
+            "Ran user research with 14 customers and turned the notes into a prototype."
+          ]
+        },
+        {
+          "id": "expb_43",
+          "company": "Infosys",
+          "title": "Software Engineer",
+          "location": "Chennai, India",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Prototyping for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_43",
+          "name": "Figma portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Figma",
+            "User research",
+            "Prototyping"
+          ],
+          "bullets": [
+            "Delivered a working User research project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_43",
+          "category": "Skills",
+          "items": [
+            "Figma",
+            "User research",
+            "Prototyping",
+            "HTML"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "product"
+    },
+    "jd": "Product Designer, Zoho hiring team, Chennai, India\nWe are hiring a product designer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Figma\n- User research\n- Prototyping\n\nNice to have:\n- HTML\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-45",
+    "label": "Maya Thompson, design, San Francisco, USA",
+    "kind": "design",
+    "location": "San Francisco, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Maya Thompson",
+        "email": "maya.thompson@example.com",
+        "phone": "+1 415 555 1044",
+        "location": "San Francisco, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Product Designer with hands-on work in Figma, User research, Prototyping.",
+      "education": [
+        {
+          "id": "edu_44",
+          "school": "RISD",
+          "degree": "B.F.A.",
+          "field": "Graphic Design",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "San Francisco",
+          "highlights": [
+            "Coursework included Figma and User research."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_44",
+          "company": "Figma",
+          "title": "Product Designer",
+          "location": "San Francisco, USA",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Redesigned onboarding in Figma and raised task completion from 61 percent to 78 percent.",
+            "Ran user research with 14 customers and turned the notes into a prototype."
+          ]
+        },
+        {
+          "id": "expb_44",
+          "company": "Accenture",
+          "title": "Software Engineer",
+          "location": "San Francisco, USA",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Prototyping for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_44",
+          "name": "Figma portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Figma",
+            "User research",
+            "Prototyping"
+          ],
+          "bullets": [
+            "Delivered a working User research project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_44",
+          "category": "Skills",
+          "items": [
+            "Figma",
+            "User research",
+            "Prototyping",
+            "HTML"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "product"
+    },
+    "jd": "Product Designer, Figma hiring team, San Francisco, USA\nWe are hiring a product designer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Figma\n- User research\n- Prototyping\n\nNice to have:\n- HTML\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-46",
+    "label": "Leo Martins, design, New York, USA",
+    "kind": "design",
+    "location": "New York, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Leo Martins",
+        "email": "leo.martins@example.com",
+        "phone": "+1 415 555 1045",
+        "location": "New York, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Product Designer with hands-on work in Figma, User research, Prototyping.",
+      "education": [
+        {
+          "id": "edu_45",
+          "school": "Parsons",
+          "degree": "B.F.A.",
+          "field": "Design",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "New York",
+          "highlights": [
+            "Coursework included Figma and User research."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_45",
+          "company": "Squarespace",
+          "title": "Product Designer",
+          "location": "New York, USA",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Redesigned onboarding in Figma and raised task completion from 61 percent to 78 percent.",
+            "Ran user research with 14 customers and turned the notes into a prototype."
+          ]
+        },
+        {
+          "id": "expb_45",
+          "company": "Accenture",
+          "title": "Software Engineer",
+          "location": "New York, USA",
+          "start": "2019",
+          "end": "2021",
+          "bullets": [
+            "Supported weekly reporting in Prototyping for a team of 8."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_45",
+          "name": "Figma portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "Figma",
+            "User research",
+            "Prototyping"
+          ],
+          "bullets": [
+            "Delivered a working User research project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_45",
+          "category": "Skills",
+          "items": [
+            "Figma",
+            "User research",
+            "Prototyping",
+            "HTML"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "product"
+    },
+    "jd": "Product Designer, Squarespace hiring team, New York, USA\nWe are hiring a product designer to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- Figma\n- User research\n- Prototyping\n\nNice to have:\n- HTML\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-47",
+    "label": "Karan Malhotra, switcher, Bengaluru, India",
+    "kind": "switcher",
+    "location": "Bengaluru, India",
+    "profile": {
+      "contact": {
+        "fullName": "Karan Malhotra",
+        "email": "karan.malhotra@example.com",
+        "phone": "+91 98100 10046",
+        "location": "Bengaluru, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Associate Product Manager with hands-on work in SQL, Excel, User research.",
+      "education": [
+        {
+          "id": "edu_46",
+          "school": "IIT Kharagpur",
+          "degree": "B.Tech",
+          "field": "Mechanical",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Bengaluru",
+          "highlights": [
+            "Coursework included SQL and Excel."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_46",
+          "company": "Byju's",
+          "title": "Operations Analyst",
+          "location": "Bengaluru, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Used SQL and user interviews to rank 9 support issues and ship the top fix.",
+            "Kept a simple Excel roadmap and reviewed it with 5 partner teams."
+          ]
+        },
+        {
+          "id": "expb_46",
+          "company": "Campus consulting club",
+          "title": "Project Lead",
+          "location": "Bengaluru, India",
+          "start": "2020",
+          "end": "2021",
+          "bullets": [
+            "Interviewed 8 students and wrote a one-page brief for the campus team."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_46",
+          "name": "SQL portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "SQL",
+            "Excel",
+            "User research"
+          ],
+          "bullets": [
+            "Delivered a working Excel project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_46",
+          "category": "Skills",
+          "items": [
+            "SQL",
+            "Excel",
+            "User research",
+            "Roadmaps"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "student"
+    },
+    "jd": "Associate Product Manager, Byju's hiring team, Bengaluru, India\nWe are hiring an associate product manager to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- SQL\n- User research\n- Excel\n\nNice to have:\n- Roadmaps\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-48",
+    "label": "Fatima Ansari, switcher, Mumbai, India",
+    "kind": "switcher",
+    "location": "Mumbai, India",
+    "profile": {
+      "contact": {
+        "fullName": "Fatima Ansari",
+        "email": "fatima.ansari@example.com",
+        "phone": "+91 98100 10047",
+        "location": "Mumbai, India",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Associate Product Manager with hands-on work in SQL, Excel, User research.",
+      "education": [
+        {
+          "id": "edu_47",
+          "school": "St. Xavier's",
+          "degree": "B.A.",
+          "field": "Economics",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Mumbai",
+          "highlights": [
+            "Coursework included SQL and Excel."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_47",
+          "company": "Meesho",
+          "title": "Business Analyst",
+          "location": "Mumbai, India",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Used SQL and user interviews to rank 9 support issues and ship the top fix.",
+            "Kept a simple Excel roadmap and reviewed it with 5 partner teams."
+          ]
+        },
+        {
+          "id": "expb_47",
+          "company": "Campus consulting club",
+          "title": "Project Lead",
+          "location": "Mumbai, India",
+          "start": "2020",
+          "end": "2021",
+          "bullets": [
+            "Interviewed 8 students and wrote a one-page brief for the campus team."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_47",
+          "name": "SQL portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "SQL",
+            "Excel",
+            "User research"
+          ],
+          "bullets": [
+            "Delivered a working Excel project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_47",
+          "category": "Skills",
+          "items": [
+            "SQL",
+            "Excel",
+            "User research",
+            "Roadmaps"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "student"
+    },
+    "jd": "Associate Product Manager, Meesho hiring team, Mumbai, India\nWe are hiring an associate product manager to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- SQL\n- User research\n- Excel\n\nNice to have:\n- Roadmaps\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-49",
+    "label": "Ben Carter, switcher, Austin, USA",
+    "kind": "switcher",
+    "location": "Austin, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Ben Carter",
+        "email": "ben.carter@example.com",
+        "phone": "+1 415 555 1048",
+        "location": "Austin, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Associate Product Manager with hands-on work in SQL, Excel, User research.",
+      "education": [
+        {
+          "id": "edu_48",
+          "school": "UT Austin",
+          "degree": "B.A.",
+          "field": "History",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Austin",
+          "highlights": [
+            "Coursework included SQL and Excel."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_48",
+          "company": "HomeAway",
+          "title": "Operations Analyst",
+          "location": "Austin, USA",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Used SQL and user interviews to rank 9 support issues and ship the top fix.",
+            "Kept a simple Excel roadmap and reviewed it with 5 partner teams."
+          ]
+        },
+        {
+          "id": "expb_48",
+          "company": "Campus consulting club",
+          "title": "Project Lead",
+          "location": "Austin, USA",
+          "start": "2020",
+          "end": "2021",
+          "bullets": [
+            "Interviewed 8 students and wrote a one-page brief for the campus team."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_48",
+          "name": "SQL portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "SQL",
+            "Excel",
+            "User research"
+          ],
+          "bullets": [
+            "Delivered a working Excel project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_48",
+          "category": "Skills",
+          "items": [
+            "SQL",
+            "Excel",
+            "User research",
+            "Roadmaps"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "student"
+    },
+    "jd": "Associate Product Manager, HomeAway hiring team, Austin, USA\nWe are hiring an associate product manager to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- SQL\n- User research\n- Excel\n\nNice to have:\n- Roadmaps\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  },
+  {
+    "id": "eval-50",
+    "label": "Elena Rossi, switcher, Chicago, USA",
+    "kind": "switcher",
+    "location": "Chicago, USA",
+    "profile": {
+      "contact": {
+        "fullName": "Elena Rossi",
+        "email": "elena.rossi@example.com",
+        "phone": "+1 415 555 1049",
+        "location": "Chicago, USA",
+        "linkedin": "",
+        "github": "",
+        "portfolio": "",
+        "website": ""
+      },
+      "summary": "Product Analyst with hands-on work in SQL, Excel, User research.",
+      "education": [
+        {
+          "id": "edu_49",
+          "school": "Northwestern",
+          "degree": "B.A.",
+          "field": "Psychology",
+          "start": "2018",
+          "end": "2022",
+          "gpa": "",
+          "location": "Chicago",
+          "highlights": [
+            "Coursework included SQL and Excel."
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp_49",
+          "company": "Groupon",
+          "title": "Business Analyst",
+          "location": "Chicago, USA",
+          "start": "2021",
+          "end": "2025",
+          "bullets": [
+            "Used SQL and user interviews to rank 9 support issues and ship the top fix.",
+            "Kept a simple Excel roadmap and reviewed it with 5 partner teams."
+          ]
+        },
+        {
+          "id": "expb_49",
+          "company": "Campus consulting club",
+          "title": "Project Lead",
+          "location": "Chicago, USA",
+          "start": "2020",
+          "end": "2021",
+          "bullets": [
+            "Interviewed 8 students and wrote a one-page brief for the campus team."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "proj_49",
+          "name": "SQL portfolio project",
+          "role": "Owner",
+          "start": "2022",
+          "end": "2023",
+          "url": "",
+          "tech": [
+            "SQL",
+            "Excel",
+            "User research"
+          ],
+          "bullets": [
+            "Delivered a working Excel project used by 30 people."
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "sk_49",
+          "category": "Skills",
+          "items": [
+            "SQL",
+            "Excel",
+            "User research",
+            "Roadmaps"
+          ]
+        }
+      ],
+      "achievements": [],
+      "certifications": [],
+      "extras": [],
+      "roleTrack": "student"
+    },
+    "jd": "Associate Product Manager, Groupon hiring team, Chicago, USA\nWe are hiring an associate product manager to join the team. You will own weekly delivery and work with partners.\n\nMust have:\n- SQL\n- User research\n- Excel\n\nNice to have:\n- Roadmaps\n\nResponsibilities:\n- Ship the work described in the role\n- Write clear updates for the team\n- Use the required skills on real tasks\n"
+  }
+]
