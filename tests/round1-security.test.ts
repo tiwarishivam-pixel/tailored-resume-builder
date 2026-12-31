@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { POST as magicPost } from "../src/app/api/account/magic/route";
 import { POST as resetPost } from "../src/app/api/account/reset/route";
 import { POST as applicationsPost } from "../src/app/api/applications/route";
@@ -26,22 +26,36 @@ import { getConnector } from "../src/lib/ingest/store";
 import { GET as cronGet } from "../src/app/api/cron/alerts/route";
 import { UNTRUSTED_END, UNTRUSTED_RULES, UNTRUSTED_START, wrapUntrusted } from "../src/lib/llm/untrusted";
 import { readFileSync } from "node:fs";
+import { validateAnthropicModels } from "../src/lib/llm/provider";
 import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
 
 const originalEnv = { ...process.env };
 
+function restoreEnv(name: string) {
+  const value = originalEnv[name];
+  if (value === undefined) delete process.env[name];
+  else process.env[name] = value;
+}
+
 afterEach(() => {
-  process.env.NODE_ENV = originalEnv.NODE_ENV;
-  process.env.ALLOW_AUTH_PREVIEW = originalEnv.ALLOW_AUTH_PREVIEW;
-  process.env.SMTP_HOST = originalEnv.SMTP_HOST;
-  process.env.SMTP_FROM = originalEnv.SMTP_FROM;
-  process.env.ENABLE_DEMO_AUTH = originalEnv.ENABLE_DEMO_AUTH;
-  process.env.LLM_DAILY_CAP = originalEnv.LLM_DAILY_CAP;
-  process.env.LLM_USER_LIMIT = originalEnv.LLM_USER_LIMIT;
-  process.env.LLM_IP_LIMIT = originalEnv.LLM_IP_LIMIT;
-  process.env.CRON_SECRET = originalEnv.CRON_SECRET;
+  for (const name of [
+    "NODE_ENV",
+    "ALLOW_AUTH_PREVIEW",
+    "SMTP_HOST",
+    "SMTP_FROM",
+    "ENABLE_DEMO_AUTH",
+    "LLM_DAILY_CAP",
+    "LLM_USER_LIMIT",
+    "LLM_IP_LIMIT",
+    "CRON_SECRET",
+    "ANTHROPIC_API_KEY",
+    "ANTHROPIC_MODEL_STRONG",
+    "ANTHROPIC_MODEL_FAST",
+  ]) {
+    restoreEnv(name);
+  }
 });
 
 function csrfRequest(url: string, body: unknown) {
@@ -461,5 +475,24 @@ describe("prompt injection delimiters", () => {
     expect(llm).toContain("wrapUntrusted");
     expect(agent).toContain("wrapUntrusted");
     expect(agent).toContain("UNTRUSTED_RULES");
+  });
+});
+
+describe("Anthropic model validation", () => {
+  it("skips the live Models API in demo mode and fails fast on 404", async () => {
+    delete process.env.ANTHROPIC_API_KEY;
+    const skipped = vi.fn();
+    await validateAnthropicModels(skipped as unknown as typeof fetch);
+    expect(skipped).not.toHaveBeenCalled();
+
+    process.env.ANTHROPIC_API_KEY = "test-key";
+    process.env.ANTHROPIC_MODEL_STRONG = "claude-sonnet-5-6";
+    process.env.ANTHROPIC_MODEL_FAST = "missing-model";
+    const missing = vi.fn(async () => new Response("{}", { status: 404 })) as unknown as typeof fetch;
+    await expect(validateAnthropicModels(missing)).rejects.toThrow(/404/);
+
+    const listed = vi.fn(async () => new Response(JSON.stringify({ id: "claude-sonnet-5-6" }), { status: 200 })) as unknown as typeof fetch;
+    process.env.ANTHROPIC_MODEL_FAST = "claude-haiku-5-5";
+    await expect(validateAnthropicModels(listed)).resolves.toBeUndefined();
   });
 });

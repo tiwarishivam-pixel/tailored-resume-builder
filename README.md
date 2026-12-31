@@ -27,6 +27,7 @@ Anthropic Claude is the default and primary provider. The official Anthropic SDK
 - `ANTHROPIC_API_KEY` is the main key
 - `ANTHROPIC_MODEL_STRONG` defaults to `claude-sonnet-5-6` for writing and the judge
 - `ANTHROPIC_MODEL_FAST` defaults to `claude-haiku-5-5` for extraction, JD analysis, and lint repairs
+- When `ANTHROPIC_API_KEY` is set, startup checks those model IDs against the Anthropic Models API and fails fast on 400, 401, 403, or 404
 - Large system prompts and the profile are sent with prompt caching
 - Requests retry with backoff
 

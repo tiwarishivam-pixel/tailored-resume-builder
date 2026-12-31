@@ -33,7 +33,9 @@ export async function runClaudeAgent(
   }
 
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: 40000, maxRetries: 0 });
-  const model = process.env.ANTHROPIC_MODEL_STRONG?.trim() || "claude-sonnet-5-6";
+  const { anthropicStrongModel, validateAnthropicModels } = await import("../llm/provider");
+  await validateAnthropicModels();
+  const model = anthropicStrongModel();
   const messages: Anthropic.MessageParam[] = [
     ...history.map((item) => ({ role: item.role, content: item.text })),
     {

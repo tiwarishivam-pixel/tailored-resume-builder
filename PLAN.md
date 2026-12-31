@@ -66,7 +66,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `src/lib/agent/claude.ts`, `src/lib/llm.ts`, prompt helpers
   - Test: an injection string in a JD is wrapped and the system prompt forbids following it.
 
-- [ ] 13. Validate Anthropic model IDs at startup
+- [x] 13. Validate Anthropic model IDs at startup
   - Approach: Check Anthropic docs for current Sonnet and Haiku IDs, use those as defaults, and when a key is present validate configured IDs against the Models API. Fail fast on 400, 401, 403, or 404.
   - Files: `src/lib/llm/provider.ts`, startup hook, `.env.example`, `README.md`
   - Test: mocked Models API 404 fails validation; a listed model passes; demo mode skips the live call.

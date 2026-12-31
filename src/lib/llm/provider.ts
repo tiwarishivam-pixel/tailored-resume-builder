@@ -27,11 +27,45 @@ export function activeProvider(): "anthropic" | "openai" | "groq" | "demo" {
   return "demo";
 }
 
+export const DEFAULT_ANTHROPIC_STRONG = "claude-sonnet-5-6";
+export const DEFAULT_ANTHROPIC_FAST = "claude-haiku-5-5";
+
+export function anthropicStrongModel(): string {
+  return process.env.ANTHROPIC_MODEL_STRONG?.trim() || DEFAULT_ANTHROPIC_STRONG;
+}
+
+export function anthropicFastModel(): string {
+  return process.env.ANTHROPIC_MODEL_FAST?.trim() || DEFAULT_ANTHROPIC_FAST;
+}
+
 function anthropicModel(stage: LlmStage): string {
-  const strong = process.env.ANTHROPIC_MODEL_STRONG?.trim() || "claude-sonnet-5-6";
-  const fast = process.env.ANTHROPIC_MODEL_FAST?.trim() || "claude-haiku-5-5";
-  if (stage === "write" || stage === "judge") return strong;
-  return fast;
+  if (stage === "write" || stage === "judge") return anthropicStrongModel();
+  return anthropicFastModel();
+}
+
+const FAIL_FAST = new Set([400, 401, 403, 404]);
+let modelsChecked = false;
+
+export async function validateAnthropicModels(fetchImpl: typeof fetch = fetch): Promise<void> {
+  const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
+  if (!apiKey) return;
+  if (modelsChecked && fetchImpl === fetch) return;
+  const models = [anthropicStrongModel(), anthropicFastModel()];
+  for (const model of models) {
+    const response = await fetchImpl(`https://api.anthropic.com/v1/models/${encodeURIComponent(model)}`, {
+      headers: {
+        "x-api-key": apiKey,
+        "anthropic-version": "2023-06-01",
+      },
+    });
+    if (FAIL_FAST.has(response.status)) {
+      throw new Error(`Anthropic model ${model} failed validation (${response.status}).`);
+    }
+    if (!response.ok) {
+      throw new Error(`Anthropic model ${model} could not be validated (${response.status}).`);
+    }
+  }
+  if (fetchImpl === fetch) modelsChecked = true;
 }
 
 function sleep(ms: number) {
@@ -50,6 +84,7 @@ async function completeAnthropic<T>(
   stage: LlmStage,
   cacheText?: string,
 ): Promise<T> {
+  await validateAnthropicModels();
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: 25000, maxRetries: 0 });
   const model = anthropicModel(stage);
   const inputSchema = jsonSchemaFromZod(schema);
