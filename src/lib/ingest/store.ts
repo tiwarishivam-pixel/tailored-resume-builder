@@ -149,4 +149,6 @@ export async function deleteUserData(owner: string): Promise<void> {
   await sql("delete from connector_accounts where owner_sub = $1", [owner]);
   await sql("delete from resumes where owner_sub = $1", [owner]);
   await sql("delete from profiles where owner_sub = $1", [owner]);
+  await sql("delete from chat_messages where owner_sub = $1", [owner]);
+  await sql("delete from chat_threads where owner_sub = $1", [owner]);
 }

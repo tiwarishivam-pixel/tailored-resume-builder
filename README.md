@@ -1,6 +1,6 @@
 # OneSheet
 
-OneSheet turns a master profile into a job-description-tailored, one-page, ATS-friendly resume.
+OneSheet is a chat-first resume agent. It stores a verified profile, finds jobs from public boards, and turns a chosen job into a one-page, ATS-friendly resume.
 
 The model only selects and rewrites content into a validated schema. Layout comes from deterministic Typst templates. The model never writes HTML, CSS, or page layout.
 
@@ -38,9 +38,15 @@ Published private or team apps use Grok Bot sign-in. The app reads the viewer fr
 
 Connector tokens are encrypted at rest. Disconnect a source or delete your data from the Sources page.
 
+## Chat agent
+
+The main screen is a streaming agent chat. It can find jobs, read a pasted job link or description, tailor a one-page resume, and follow up with requests such as shorten, swap template, cover letter, or similar jobs. Tool progress is shown in the chat. Apply opens the original job URL. The user submits the application.
+
+Job search uses public Greenhouse, Lever, and Ashby board APIs. Adzuna and JSearch are optional aggregators behind `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, and `JSEARCH_API_KEY`. LinkedIn, Naukri, and Internshala are not scraped. A pasted job URL is fetched once.
+
 ## Demo mode
 
-If `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, and `GROQ_API_KEY` are unset, the app uses deterministic sample model responses. Mock connectors stand in for GitHub, Notion, Drive, Slack, and public profiles. The full flow still works.
+If `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, and `GROQ_API_KEY` are unset, the app uses deterministic sample model responses, mock connectors, and mock jobs. The full chat flow still works.
 
 ## Connector secrets
 
@@ -81,6 +87,7 @@ npm start
 - One-page fit loop
 - Ingestion merge, provenance, and LinkedIn CSV parsing
 - Ten profile+JD fixtures that must pass every quality gate with zero fabrication
+- Agent tools and a demo path from job search to a tailored resume and apply link
 
 ## Limits
 

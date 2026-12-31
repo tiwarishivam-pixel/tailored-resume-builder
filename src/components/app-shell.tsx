@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const LINKS = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Chat" },
   { href: "/profile", label: "Profile" },
   { href: "/sources", label: "Sources" },
   { href: "/review", label: "Review" },
@@ -60,7 +60,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           Demo mode is on. Sample model responses and mock connectors are used until an Anthropic key is added.
         </div>
       ) : null}
-      <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
+      <main className={`mx-auto px-4 ${pathname === "/" ? "max-w-7xl py-4" : "max-w-6xl py-8"}`}>{children}</main>
     </div>
   );
 }

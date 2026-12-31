@@ -68,7 +68,11 @@ async function renderAndGate(
   return { fit, checked };
 }
 
-export async function runPipeline(inputProfile: Profile, jdText: string): Promise<PipelineResult> {
+export async function runPipeline(
+  inputProfile: Profile,
+  jdText: string,
+  options?: { emphasis?: string },
+): Promise<PipelineResult> {
   let profile = inputProfile;
   const guard = validateJobDescription(jdText);
   if (!guard.ok) return emptyResult(guard.reason);
@@ -82,7 +86,10 @@ export async function runPipeline(inputProfile: Profile, jdText: string): Promis
   const hiddenSections = plan.template.hiddenSections;
   const templateId = plan.template.templateId;
 
-  let resume = applyPlan(await tailorResume(profile, analysis, jdText), plan);
+  const writingJd = options?.emphasis
+    ? `${jdText}\n\nEmphasis for this version: ${options.emphasis}. Use only facts already in the profile.`
+    : jdText;
+  let resume = applyPlan(await tailorResume(profile, analysis, writingJd), plan);
   let rendered = await renderAndGate(profile, analysis, evidence, resume, sectionOrder, hiddenSections, templateId);
   let critic = await judgeResume(profile, analysis, rendered.fit.resume, rendered.checked.gates);
   let repairs = 0;
