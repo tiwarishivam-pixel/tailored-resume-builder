@@ -53,6 +53,7 @@ Needed environment variables:
 - `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET`, `AUTH_GITHUB_ID` / `AUTH_GITHUB_SECRET`, `AUTH_LINKEDIN_ID` / `AUTH_LINKEDIN_SECRET` for live sign-in OAuth
 - `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET`, `NOTION_CLIENT_ID` / `NOTION_CLIENT_SECRET`, `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`, `SLACK_CLIENT_ID` / `SLACK_CLIENT_SECRET` for profile imports
 - `ANTHROPIC_API_KEY` for live model calls
+- `ADMIN_EMAILS` for the internal metrics page at `/admin/metrics`
 
 ## Chat agent
 
@@ -98,6 +99,18 @@ Open http://localhost:3000.
 npm run build
 npm start
 ```
+
+## Generation pipeline and evals
+
+OneSheet plans before it writes. The planner picks the 3 or 4 real roles and projects that best match the job, with a reason for each. You can swap an item before writing starts. Supported job terms are mirrored only when the profile already has them. Every bullet, summary, and skill keeps source fact IDs, and a hover on the resume shows that source. If the page overflows, the lowest-relevance bullets drop first, then wording tightens, then type and margins move only within the template limits. Parsed profiles, job analyses, and embeddings are cached per user by content hash. Anthropic system prompts stay cacheable.
+
+`npm run eval` runs the full pipeline on 50 profile and job pairs in `/evals`. Demo mode needs no keys. With `ANTHROPIC_API_KEY`, or with `OPENAI_API_KEY` or `GROQ_API_KEY`, the same command uses the live writer. An optional second-model judge grades the result when a different provider key is set. The scorecard writes `evals/reports/latest.json`, `evals/reports/latest.html`, and a history line in `evals/reports/history.jsonl`. GitHub Actions runs the mock eval and fails if scores drop below `evals/thresholds.json`.
+
+```bash
+npm run eval
+```
+
+Admins listed in `ADMIN_EMAILS` can open `/admin/metrics` to see tokens, stage latency, repair counts, gate failures, and final scores.
 
 ## Tests
 
