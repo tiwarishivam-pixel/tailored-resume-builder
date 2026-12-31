@@ -83,7 +83,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `src/lib/ingest/crypto.ts`, `.env.example`
   - Test: base64 32-byte key works; production without a key throws; no `app_secrets` insert.
 
-- [ ] 16. Harden the ATS route
+- [x] 16. Harden the ATS route
   - Approach: Non-multipart, non-JSON requests return 400. Also accept JSON `{ resumeText, jdText }`.
   - Files: `src/app/api/ats/route.ts`, ATS page if needed
   - Test: plain text body is 400; JSON text returns a score.

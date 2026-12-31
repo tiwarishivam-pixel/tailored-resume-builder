@@ -28,6 +28,7 @@ import { UNTRUSTED_END, UNTRUSTED_RULES, UNTRUSTED_START, wrapUntrusted } from "
 import { readFileSync } from "node:fs";
 import { validateAnthropicModels, withLlmRetries } from "../src/lib/llm/provider";
 import { decodeEncryptionKey, decryptSecret, encryptSecret } from "../src/lib/ingest/crypto";
+import { POST as atsPost } from "../src/app/api/ats/route";
 import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
@@ -540,5 +541,47 @@ describe("token encryption key", () => {
     process.env.NODE_ENV = "production";
     delete process.env.TOKEN_ENCRYPTION_KEY;
     await expect(encryptSecret("secret")).rejects.toThrow(/TOKEN_ENCRYPTION_KEY/);
+  });
+});
+
+describe("ATS request handling", () => {
+  it("returns 400 for non-multipart requests and accepts JSON resume text", async () => {
+    const user = await createUser({ name: "Ats", email: "ats-json@example.com", emailVerified: true });
+    const seed = new Request("http://localhost:3000/api/ats", { method: "POST" });
+    const session = await createSession({ user, request: seed, twoFactorOk: true });
+    const cookie = `onesheet_session=${encodeURIComponent(session.token)}; onesheet_csrf=test-csrf`;
+    const plain = await atsPost(
+      new Request("http://localhost:3000/api/ats", {
+        method: "POST",
+        headers: {
+          "content-type": "text/plain",
+          origin: "http://localhost:3000",
+          host: "localhost:3000",
+          cookie,
+          "x-csrf-token": "test-csrf",
+        },
+        body: "not a form",
+      }),
+    );
+    expect(plain.status).toBe(400);
+    const json = await atsPost(
+      new Request("http://localhost:3000/api/ats", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: "http://localhost:3000",
+          host: "localhost:3000",
+          cookie,
+          "x-csrf-token": "test-csrf",
+        },
+        body: JSON.stringify({
+          resumeText: "Jane Doe\njane@example.com\nExperience\nEducation\nSkills\nPython",
+          jdText: "Python engineer",
+        }),
+      }),
+    );
+    expect(json.status).toBe(200);
+    const payload = await json.json();
+    expect(payload.score).toBeGreaterThan(40);
   });
 });
