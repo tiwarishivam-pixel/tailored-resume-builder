@@ -37,6 +37,11 @@ const STOP = new Set([
   "similar",
   "experience",
   "programming",
+  "relational",
+  "database",
+  "databases",
+  "frontend",
+  "backend",
   "using",
   "into",
   "or",
@@ -71,6 +76,8 @@ export function hasWord(text: string, token: string): boolean {
 }
 
 export function skillMatches(requirement: string, text: string): boolean {
+  const alternatives = requirement.split(/\bor\b/i).map((part) => part.trim()).filter(Boolean);
+  if (alternatives.length > 1) return alternatives.some((part) => skillMatches(part, text));
   const key = normalize(requirement);
   if (!key) return false;
   if (hasWord(text, key) || normalize(text).includes(` ${key} `) || normalize(text) === key) return true;

@@ -95,7 +95,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen pb-16 md:pb-0">
+    <div className="min-h-screen pb-24 md:pb-0">
         <a href="#main" className="skip-link">
           Skip to content
         </a>

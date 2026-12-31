@@ -358,6 +358,8 @@ describe("round 2 unified fit score", () => {
     expect(skillMatches("C", "Wrote C services for billing.")).toBe(true);
     expect(skillMatches("machine learning", "Used machine learning models in production.")).toBe(true);
     expect(skillMatches("machine learning pipelines", "Studied machine notes only.")).toBe(false);
+    expect(skillMatches("TypeScript or Java", "Built a TypeScript dashboard.")).toBe(true);
+    expect(skillMatches("SQL and relational databases", "Wrote SQL queries for reports.")).toBe(true);
     const scored = scoreFit(SAMPLE_PROFILES.fresher.profile, {
       mustHave: ["TypeScript", "React", "SQL", "Kubernetes"],
       niceToHave: ["Next.js"],

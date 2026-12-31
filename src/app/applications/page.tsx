@@ -100,7 +100,7 @@ export default function ApplicationsPage() {
   }
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 pb-20 md:pb-0">
       <PageHeader title="Applications" description="Track saved roles, interviews, offers, and follow-up dates." />
       {loading ? <PageSkeleton /> : null}
       {!loading && rows.length === 0 ? (
@@ -191,9 +191,9 @@ export default function ApplicationsPage() {
           </article>
         ))}
       </div>
-      <div className="hidden gap-3 md:grid md:grid-cols-5">
+      <div className="hidden gap-3 overflow-x-auto pb-2 md:flex">
         {COLUMNS.map((column) => (
-          <section key={column} className="os-card p-3">
+          <section key={column} className="os-card w-60 shrink-0 p-3">
             <h2 className="text-sm font-semibold capitalize">{column}</h2>
             <div className="mt-3 space-y-3">
               {rows
