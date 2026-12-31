@@ -34,11 +34,11 @@ describe("auth helpers", () => {
     expect(passwordIssues("short").length).toBeGreaterThan(0);
   });
 
-  it("checks breached passwords with the k-anonymity range API", async () => {
+  it("checks breached passwords with the HIBP Pwned Passwords k-anonymity range API", async () => {
     const fetchImpl = vi.fn(async () => new Response("1E4C9B93F3F0682250B6CF8331B7EE68FD8:12\n")) as unknown as typeof fetch;
     // SHA1("password") = 5BAA61E4C9B93F3F0682250B6CF8331B7EE68FD8, so suffix starts after 5BAA6
     const passwordFetch = vi.fn(async (url: string) => {
-      expect(String(url)).toContain("/range/5BAA6");
+      expect(String(url)).toBe("https://api.pwnedpasswords.com/range/5BAA6");
       return new Response("1E4C9B93F3F0682250B6CF8331B7EE68FD8:99\n");
     }) as unknown as typeof fetch;
     expect(await isBreachedPassword("password", passwordFetch)).toBe(true);

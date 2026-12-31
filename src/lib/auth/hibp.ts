@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 
+// Have I Been Pwned (HIBP) Pwned Passwords k-anonymity range API:
+// https://api.pwnedpasswords.com/range/{first5sha1}
 export async function isBreachedPassword(
   password: string,
   fetchImpl: typeof fetch = fetch,
