@@ -56,7 +56,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `src/app/api/connectors/{drive,notion,slack,github}/callback/route.ts`, `src/lib/ingest/oauth.ts`
   - Test: callback without a matching session does not save a connector token.
 
-- [ ] 11. Require `CRON_SECRET` in production
+- [x] 11. Require `CRON_SECRET` in production
   - Approach: Always require the secret in production and compare with `safeEqual`. Non-production may run without it for local demo.
   - Files: `src/app/api/cron/alerts/route.ts`
   - Test: production missing or wrong secret is 401; matching secret is accepted.

@@ -23,6 +23,7 @@ import { GET as driveCallback } from "../src/app/api/connectors/drive/callback/r
 import { GET as githubCallback } from "../src/app/api/connectors/github/callback/route";
 import { createOauthState } from "../src/lib/ingest/oauth";
 import { getConnector } from "../src/lib/ingest/store";
+import { GET as cronGet } from "../src/app/api/cron/alerts/route";
 import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
@@ -38,6 +39,7 @@ afterEach(() => {
   process.env.LLM_DAILY_CAP = originalEnv.LLM_DAILY_CAP;
   process.env.LLM_USER_LIMIT = originalEnv.LLM_USER_LIMIT;
   process.env.LLM_IP_LIMIT = originalEnv.LLM_IP_LIMIT;
+  process.env.CRON_SECRET = originalEnv.CRON_SECRET;
 });
 
 function csrfRequest(url: string, body: unknown) {
@@ -420,5 +422,25 @@ describe("connector OAuth callbacks", () => {
     );
     expect(github.status).toBe(401);
     expect(await getConnector(owner.id, "github")).toBeNull();
+  });
+});
+
+describe("cron secret", () => {
+  it("requires CRON_SECRET in production and accepts a matching bearer token", async () => {
+    process.env.NODE_ENV = "production";
+    delete process.env.CRON_SECRET;
+    const missing = await cronGet(new Request("http://localhost:3000/api/cron/alerts"));
+    expect(missing.status).toBe(401);
+    process.env.CRON_SECRET = "cron-secret-value";
+    const wrong = await cronGet(
+      new Request("http://localhost:3000/api/cron/alerts", { headers: { authorization: "Bearer wrong" } }),
+    );
+    expect(wrong.status).toBe(401);
+    const ok = await cronGet(
+      new Request("http://localhost:3000/api/cron/alerts", {
+        headers: { authorization: "Bearer cron-secret-value" },
+      }),
+    );
+    expect(ok.status).toBe(200);
   });
 });
