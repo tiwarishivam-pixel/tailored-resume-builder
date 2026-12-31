@@ -188,7 +188,8 @@ export function ChatApp() {
       body: JSON.stringify({ threadId: threadId || undefined, message }),
     });
     if (!response.ok || !response.body) {
-      setError("Chat failed.");
+      const payload = (await response.json().catch(() => ({}))) as { error?: string };
+      setError(payload.error ?? "Chat failed.");
       setBusy(false);
       return;
     }

@@ -11,6 +11,7 @@ import {
 import { emptyThreadState, type ChatEvent } from "@/lib/agent/types";
 import { getGenerationProfile } from "@/lib/ingest/store";
 import { activeProvider, llmMode } from "@/lib/llm";
+import { enforceLlmQuota } from "@/lib/llm/quota";
 
 export async function GET(request: Request) {
   const viewer = await requireViewer(request);
@@ -31,6 +32,8 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const viewer = await requireViewer(request);
   if (viewer instanceof Response) return viewer;
+  const limited = await enforceLlmQuota(request, viewer.sub);
+  if (limited) return limited;
   const body = (await request.json()) as { threadId?: string; message?: string };
   const message = body.message?.trim() ?? "";
   if (!message) return privateJson({ error: "Type a message." }, 400);

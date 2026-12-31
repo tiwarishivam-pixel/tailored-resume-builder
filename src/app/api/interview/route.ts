@@ -2,11 +2,14 @@ import { requireViewer, privateJson } from "@/lib/auth";
 import { buildInterviewPack, mockInterviewReply } from "@/lib/interview";
 import { analyzeJobDescription } from "@/lib/llm";
 import { getGenerationProfile } from "@/lib/ingest/store";
+import { enforceLlmQuota } from "@/lib/llm/quota";
 import { z } from "zod";
 
 export async function POST(request: Request) {
   const viewer = await requireViewer(request);
   if (viewer instanceof Response) return viewer;
+  const limited = await enforceLlmQuota(request, viewer.sub);
+  if (limited) return limited;
   const body = await request.json().catch(() => ({}));
   const profile = await getGenerationProfile(viewer.sub);
   if (body.answer) {

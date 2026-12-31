@@ -5,12 +5,15 @@ import { tailoredResumeSchema, type SectionId, type TailoredResume } from "@/lib
 import { getResume, updateResume } from "@/lib/store";
 import { fitOnePage } from "@/lib/fit";
 import { lintResume } from "@/lib/ai-tell";
+import { enforceLlmQuota } from "@/lib/llm/quota";
 
 type Params = { params: Promise<{ id: string }> };
 
 export async function POST(request: Request, { params }: Params) {
   const viewer = await requireViewer(request);
   if (viewer instanceof Response) return viewer;
+  const limited = await enforceLlmQuota(request, viewer.sub);
+  if (limited) return limited;
   const { id } = await params;
   const current = await getResume(viewer.sub, id);
   if (!current) return privateJson({ error: "Resume not found." }, 404);

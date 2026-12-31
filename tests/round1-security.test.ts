@@ -4,6 +4,10 @@ import { POST as resetPost } from "../src/app/api/account/reset/route";
 import { POST as applicationsPost } from "../src/app/api/applications/route";
 import { GET as demoGet, POST as demoPost } from "../src/app/api/account/demo/route";
 import { POST as oauthPost } from "../src/app/api/account/oauth/route";
+import { POST as fitPost } from "../src/app/api/fit/route";
+import { LLM_LIMIT_MESSAGE } from "../src/lib/llm/quota";
+import { saveProfile } from "../src/lib/store";
+import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
 
@@ -15,6 +19,9 @@ afterEach(() => {
   process.env.SMTP_HOST = originalEnv.SMTP_HOST;
   process.env.SMTP_FROM = originalEnv.SMTP_FROM;
   process.env.ENABLE_DEMO_AUTH = originalEnv.ENABLE_DEMO_AUTH;
+  process.env.LLM_DAILY_CAP = originalEnv.LLM_DAILY_CAP;
+  process.env.LLM_USER_LIMIT = originalEnv.LLM_USER_LIMIT;
+  process.env.LLM_IP_LIMIT = originalEnv.LLM_IP_LIMIT;
 });
 
 function csrfRequest(url: string, body: unknown) {
@@ -137,5 +144,64 @@ describe("demo auth gate", () => {
       csrfRequest("http://localhost:3000/api/account/oauth", { provider: "github", action: "demo" }),
     );
     expect(oauth.status).toBe(404);
+  });
+});
+
+describe("LLM quotas", () => {
+  it("allows a demo fit request under the cap and returns 429 after the daily cap", async () => {
+    process.env.LLM_DAILY_CAP = "1";
+    process.env.LLM_USER_LIMIT = "10";
+    process.env.LLM_IP_LIMIT = "10";
+    const user = await createUser({ name: "Quota", email: "quota@example.com", emailVerified: true });
+    await saveProfile(user.id, SAMPLE_PROFILES.fresher.profile);
+    const seed = new Request("http://localhost:3000/api/fit", { method: "POST" });
+    const session = await createSession({ user, request: seed, twoFactorOk: true });
+    const body = {
+      jdText: "Software Engineer, New Grad — Paylane, Mumbai\nMust have TypeScript, React, and SQL.",
+    };
+    const headers = {
+      "content-type": "application/json",
+      origin: "http://localhost:3000",
+      host: "localhost:3000",
+      cookie: `onesheet_session=${encodeURIComponent(session.token)}; onesheet_csrf=test-csrf`,
+      "x-csrf-token": "test-csrf",
+    };
+    const first = await fitPost(
+      new Request("http://localhost:3000/api/fit", { method: "POST", headers, body: JSON.stringify(body) }),
+    );
+    expect(first.status).toBe(200);
+    const second = await fitPost(
+      new Request("http://localhost:3000/api/fit", { method: "POST", headers, body: JSON.stringify(body) }),
+    );
+    expect(second.status).toBe(429);
+    expect(await second.json()).toEqual({ error: LLM_LIMIT_MESSAGE });
+  });
+
+  it("returns 429 when the per-user request limit is exceeded", async () => {
+    process.env.LLM_DAILY_CAP = "50";
+    process.env.LLM_USER_LIMIT = "1";
+    process.env.LLM_IP_LIMIT = "50";
+    const user = await createUser({ name: "Burst", email: "burst@example.com", emailVerified: true });
+    await saveProfile(user.id, SAMPLE_PROFILES.fresher.profile);
+    const seed = new Request("http://localhost:3000/api/fit", { method: "POST" });
+    const session = await createSession({ user, request: seed, twoFactorOk: true });
+    const headers = {
+      "content-type": "application/json",
+      origin: "http://localhost:3000",
+      host: "localhost:3000",
+      cookie: `onesheet_session=${encodeURIComponent(session.token)}; onesheet_csrf=test-csrf`,
+      "x-csrf-token": "test-csrf",
+    };
+    const body = {
+      jdText: "Software Engineer, New Grad — Paylane, Mumbai\nMust have TypeScript, React, and SQL.",
+    };
+    const first = await fitPost(
+      new Request("http://localhost:3000/api/fit", { method: "POST", headers, body: JSON.stringify(body) }),
+    );
+    expect(first.status).toBe(200);
+    const second = await fitPost(
+      new Request("http://localhost:3000/api/fit", { method: "POST", headers, body: JSON.stringify(body) }),
+    );
+    expect(second.status).toBe(429);
   });
 });

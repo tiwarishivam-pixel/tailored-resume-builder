@@ -19,7 +19,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `src/lib/auth/demo.ts`, `src/app/api/account/demo/route.ts`, `src/app/api/account/oauth/route.ts`, sign-in UI, `.env.example`
   - Test: production without the flag returns 404/403; local demo still works.
 
-- [ ] 4. Rate-limit and cap LLM endpoints
+- [x] 4. Rate-limit and cap LLM endpoints
   - Approach: Per-user and per-IP limits on generate, chat, interview, letters, fit, and regenerate. Add a configurable daily generation cap (`LLM_DAILY_CAP`, default 20). Return 429 with a friendly message the UI can show.
   - Files: `src/lib/llm/quota.ts`, those API routes, generate/chat/interview/new UI, `.env.example`
   - Test: exceeding the per-user limit or daily cap returns 429; a request under the cap succeeds in demo mode.

@@ -6,10 +6,13 @@ import { getGenerationProfile, markProfileVerified } from "@/lib/ingest/store";
 import { insertResume } from "@/lib/store";
 import { analyzeJobDescription } from "@/lib/llm";
 import { writeLetter } from "@/lib/letters";
+import { enforceLlmQuota } from "@/lib/llm/quota";
 
 export async function POST(request: Request) {
   const viewer = await requireViewer(request);
   if (viewer instanceof Response) return viewer;
+  const limited = await enforceLlmQuota(request, viewer.sub);
+  if (limited) return limited;
   const body = (await request.json()) as { jdText?: string; jobUrl?: string; profile?: unknown };
   const profile = body.profile ? profileSchema.parse(body.profile) : await getGenerationProfile(viewer.sub);
   if (body.profile) await markProfileVerified(viewer.sub, profile);

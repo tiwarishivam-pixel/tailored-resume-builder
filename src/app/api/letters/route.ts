@@ -3,11 +3,14 @@ import { analyzeJobDescription } from "@/lib/llm";
 import { writeLetter, type LetterKind } from "@/lib/letters";
 import { getGenerationProfile } from "@/lib/ingest/store";
 import { getResume, updateResume } from "@/lib/store";
+import { enforceLlmQuota } from "@/lib/llm/quota";
 import { z } from "zod";
 
 export async function POST(request: Request) {
   const viewer = await requireViewer(request);
   if (viewer instanceof Response) return viewer;
+  const limited = await enforceLlmQuota(request, viewer.sub);
+  if (limited) return limited;
   const parsed = z
     .object({
       kind: z.enum(["cover", "recruiter", "hiring_manager"]),
