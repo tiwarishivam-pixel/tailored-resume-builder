@@ -95,6 +95,7 @@ export type PipelineResult = {
     proofVisible: boolean;
     fixes: string[];
   };
+  outcomeInsight?: string;
 };
 
 export type PipelineInput = {

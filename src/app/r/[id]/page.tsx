@@ -103,6 +103,7 @@ export default function ResultPage() {
     evidence?: { gaps?: string[] };
     aiTell?: { ok?: boolean };
     recruiterScan?: { score?: number; fixes?: string[] };
+    outcomeInsight?: string;
   };
   const keywords = (record.keywords ?? {}) as { covered?: string[]; missing?: string[] };
   const sectionOrder = (record.sectionOrder as SectionId[]) ?? [];
@@ -274,6 +275,7 @@ export default function ResultPage() {
             <span className="text-2xl font-semibold text-accent">{String(record.matchScore)}%</span>
           </div>
           <p className="mt-2 text-sm text-muted">{pipeline.templateReason}</p>
+          {pipeline.outcomeInsight ? <p className="mt-2 text-sm text-muted">{pipeline.outcomeInsight}</p> : null}
           {record.usedFallback ? (
             <p className="mt-2 text-sm text-muted">
               Conservative fallback: {(record.fallbackNotes as string[] | undefined)?.join(" ")}

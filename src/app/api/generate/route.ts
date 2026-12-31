@@ -10,6 +10,8 @@ import { enforceLlmQuota } from "@/lib/llm/quota";
 import { parsePaperSize } from "@/lib/paper";
 import { progressEvent, type GenerateStepId } from "@/lib/generate-progress";
 import { runWithCacheOwner } from "@/lib/pipeline/cache";
+import { outcomeInsightFor, trackFromRole } from "@/lib/outcome-learn";
+import { getPrefs } from "@/lib/prefs";
 
 export const maxDuration = 60;
 
@@ -40,7 +42,9 @@ async function generateResume(
   const scoped = analysis ? filterProfileForJd(profile, analysis) : profile;
   const paperSize = parsePaperSize(body.paperSize, jdText);
   const selectedIds = Array.isArray(body.selectedIds) ? body.selectedIds.filter((id) => typeof id === "string").slice(0, 4) : undefined;
-  const result = await runPipeline(scoped, jdText, { paper: paperSize, selectedIds, onProgress });
+  const prefs = await getPrefs(viewer.sub);
+  const insight = analysis ? await outcomeInsightFor(viewer.sub, trackFromRole(analysis, { ...profile, roleTrack: profile.roleTrack ?? (prefs.roleTrack as typeof profile.roleTrack) })) : undefined;
+  const result = await runPipeline(scoped, jdText, { paper: paperSize, selectedIds, onProgress, outcomeInsight: insight });
   (result as { paperSize?: string }).paperSize = paperSize;
   if (result.rejected) return privateJson({ error: result.rejected }, 400);
   if (!result.ok || !result.resume) {

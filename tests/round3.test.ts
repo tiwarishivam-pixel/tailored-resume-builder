@@ -15,6 +15,7 @@ import { scoreResume } from "../evals/scorecard";
 import { chooseJudge, crossJudge, writerModel } from "../src/lib/pipeline/cross-judge";
 import { parseResumePdf, structuredAtsIssues } from "../src/lib/pipeline/ats-structured";
 import { checkHumanLikeness, repairHumanLikeness } from "../src/lib/human-likeness";
+import { insightFromRanks, rankOutcomeChoices } from "../src/lib/outcome-learn";
 
 describe("round 3 plan then write", () => {
   it("picks 3 or 4 real items with a reason before writing", async () => {
@@ -266,6 +267,27 @@ describe("round 3 human likeness", () => {
     expect(JSON.stringify(repaired).toLowerCase()).not.toContain("leveraged");
   });
 });
+
+describe("round 3 outcome learning", () => {
+  it("ranks a callback template above one with none and names it in the insight", () => {
+    const ranked = rankOutcomeChoices(
+      [
+        { track: "tech", templateId: "classic-navy", bulletStyle: "plain", outcome: "rejected" },
+        { track: "tech", templateId: "technical-github", bulletStyle: "numbered", outcome: "callback" },
+        { track: "tech", templateId: "technical-github", bulletStyle: "numbered", outcome: "interview" },
+        { track: "business", templateId: "business-impact", bulletStyle: "plain", outcome: "callback" },
+      ],
+      "tech",
+    );
+    expect(ranked.templates[0]?.id).toBe("technical-github");
+    expect(ranked.templates[0]!.callbacks).toBeGreaterThan(ranked.templates[1]?.callbacks ?? 0);
+    const insight = insightFromRanks("tech", ranked);
+    expect(insight.templateId).toBe("technical-github");
+    expect(insight.insight).toContain(insight.templateName ?? "Technical");
+    expect(insight.bulletStyle).toBe("numbered");
+  });
+});
+
 
 
 

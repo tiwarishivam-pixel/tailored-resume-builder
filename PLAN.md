@@ -282,7 +282,7 @@ Baseline: `505fe9c`. Do these items in order. Tick an item only after its code, 
   - Files: `src/lib/human-likeness.ts`, pipeline run, gates
   - Test: repeated openers and spearheaded or leveraged are flagged; a repaired resume clears the flag.
 
-- [ ] 11. Learn from outcomes
+- [x] 11. Learn from outcomes
   - Approach: Use tracker outcomes to weight template and bullet-style choices toward what earned callbacks for that role track. Show a short insight on the resume or templates page.
   - Files: `src/lib/outcome-learn.ts`, template recommendation, resume viewer
   - Test: a template with callbacks ranks above one with none for the same track; the insight names the winning template.

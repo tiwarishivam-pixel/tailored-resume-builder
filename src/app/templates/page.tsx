@@ -20,12 +20,17 @@ export default function TemplatesPage() {
   const [domain, setDomain] = useState("all");
   const [experience, setExperience] = useState("all");
   const [loading, setLoading] = useState(true);
+  const [insight, setInsight] = useState("");
 
   useEffect(() => {
     fetch("/api/templates")
       .then((res) => res.json())
       .then((data) => setTemplates(data.templates ?? []))
       .finally(() => setLoading(false));
+    fetch("/api/outcome-insight")
+      .then((res) => res.json())
+      .then((data) => setInsight(typeof data.insight === "string" ? data.insight : ""))
+      .catch(() => undefined);
   }, []);
 
   const filtered = useMemo(
@@ -44,6 +49,7 @@ export default function TemplatesPage() {
         title="Templates"
         description={`${templates.length || "ATS-safe"} layouts. Switching a template keeps the content and changes only the layout.`}
       />
+      {insight ? <p className="os-card p-4 text-sm text-muted">{insight}</p> : null}
       <section className="os-card flex flex-wrap gap-2 p-4">
         <select className="os-input max-w-48" value={domain} onChange={(e) => setDomain(e.target.value)} aria-label="Domain">
           <option value="all">All domains</option>

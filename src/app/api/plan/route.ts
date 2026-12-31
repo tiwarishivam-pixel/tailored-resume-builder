@@ -7,6 +7,8 @@ import { mapEvidence } from "@/lib/pipeline/evidence";
 import { validateJobDescription } from "@/lib/pipeline/jd-guard";
 import { planResume } from "@/lib/pipeline/plan";
 import { runWithCacheOwner } from "@/lib/pipeline/cache";
+import { applyOutcomeToPlan, outcomeInsightFor, trackFromRole } from "@/lib/outcome-learn";
+import { getPrefs } from "@/lib/prefs";
 import { z } from "zod";
 
 export const maxDuration = 60;
@@ -26,7 +28,10 @@ export async function POST(request: Request) {
     const analysis = await analyzeJobDescription(parsed.data.jdText);
     const scoped = filterProfileForJd(profile, analysis);
     const evidence = await mapEvidence(scoped, analysis);
-    const plan = await planResume(scoped, analysis, evidence);
-    return privateJson({ plan, title: analysis.title });
+    const planned = await planResume(scoped, analysis, evidence);
+    const prefs = await getPrefs(viewer.sub);
+    const insight = await outcomeInsightFor(viewer.sub, trackFromRole(analysis, { ...scoped, roleTrack: scoped.roleTrack ?? (prefs.roleTrack as typeof scoped.roleTrack) }));
+    const plan = applyOutcomeToPlan(planned, insight);
+    return privateJson({ plan, title: analysis.title, insight: insight.insight });
   });
 }

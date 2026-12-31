@@ -16,6 +16,7 @@ import { mirrorJdVocabulary } from "./mirror";
 import { applyPlan, applySelection, planResume } from "./plan";
 import type { GateResult, PipelineResult } from "./types";
 import { scanResume } from "../recruiter-scan";
+import { applyOutcomeToPlan, preferBulletStyle, type OutcomeInsight } from "../outcome-learn";
 
 const MAX_REPAIRS = 3;
 
@@ -80,6 +81,7 @@ export async function runPipeline(
     emphasis?: string;
     paper?: "a4" | "letter";
     selectedIds?: string[];
+    outcomeInsight?: OutcomeInsight;
     onProgress?: (step: "read" | "pick" | "write" | "facts" | "fit" | "render") => void;
   },
 ): Promise<PipelineResult> {
@@ -94,7 +96,8 @@ export async function runPipeline(
   options?.onProgress?.("pick");
   const evidence = await mapEvidence(profile, analysis);
   const planned = await planResume(profile, analysis, evidence);
-  const plan = options?.selectedIds?.length ? applySelection(planned, options.selectedIds, profile) : planned;
+  const weighted = options?.outcomeInsight ? applyOutcomeToPlan(planned, options.outcomeInsight) : planned;
+  const plan = options?.selectedIds?.length ? applySelection(weighted, options.selectedIds, profile) : weighted;
   const sectionOrder = plan.template.sectionOrder;
   const hiddenSections = plan.template.hiddenSections;
   const templateId = plan.template.templateId;
@@ -105,7 +108,12 @@ export async function runPipeline(
   options?.onProgress?.("write");
   let resume = repairProvenance(
     profile,
-    mirrorJdVocabulary(profile, analysis, applyPlan(await tailorResume(profile, analysis, writingJd), plan), jdText),
+    mirrorJdVocabulary(
+      profile,
+      analysis,
+      preferBulletStyle(applyPlan(await tailorResume(profile, analysis, writingJd), plan), options?.outcomeInsight?.bulletStyle ?? null),
+      jdText,
+    ),
   );
   options?.onProgress?.("facts");
   let rendered = await renderAndGate(profile, analysis, evidence, resume, sectionOrder, hiddenSections, templateId, options?.paper);
@@ -161,6 +169,7 @@ export async function runPipeline(
     pdfBase64: rendered.fit.render.pdf.toString("base64"),
     svg: rendered.fit.render.svg,
     recruiterScan,
+    outcomeInsight: options?.outcomeInsight?.insight,
   };
 }
 
