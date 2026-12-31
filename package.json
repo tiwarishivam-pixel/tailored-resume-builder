@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
+    "@auth/core": "^0.41.3",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
@@ -18,8 +19,8 @@
     "@myriaddreamin/typst-ts-node-compiler": "^0.7.0",
     "@myriaddreamin/typst-ts-web-compiler": "^0.7.0",
     "@myriaddreamin/typst.ts": "^0.7.0",
-    "@simplewebauthn/browser": "^9.0.1",
-    "@simplewebauthn/server": "^9.0.3",
+    "@simplewebauthn/browser": "^14.2.0",
+    "@simplewebauthn/server": "^14.2.1",
     "argon2": "^0.45.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -29,7 +30,7 @@
     "mammoth": "^1.13.1",
     "next": "16.5.3",
     "next-auth": "^5.0.0-beta.32",
-    "nodemailer": "^8.0.11",
+    "nodemailer": "^11.4.1",
     "otpauth": "^9.6.0",
     "pdf-lib": "^1.17.1",
     "pg": "^8.23.1",
@@ -51,6 +52,7 @@
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.18",
     "typescript": "^5",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
 }

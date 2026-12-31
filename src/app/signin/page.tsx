@@ -111,7 +111,7 @@ function SignInForm() {
       return;
     }
     try {
-      const response = await startAuthentication(started.options);
+      const response = await startAuthentication({ optionsJSON: started.options });
       const finish = await fetch("/api/account/passkey", {
         method: "POST",
         headers: { "content-type": "application/json" },

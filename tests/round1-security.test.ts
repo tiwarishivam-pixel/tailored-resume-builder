@@ -40,10 +40,13 @@ import { createUser } from "../src/lib/auth/users";
 
 const originalEnv = { ...process.env };
 
-function restoreEnv(name: string) {
-  const value = originalEnv[name];
+function setEnv(name: string, value: string | undefined) {
   if (value === undefined) delete process.env[name];
   else process.env[name] = value;
+}
+
+function restoreEnv(name: string) {
+  setEnv(name, originalEnv[name]);
 }
 
 afterEach(() => {
@@ -82,7 +85,7 @@ function csrfRequest(url: string, body: unknown) {
 
 describe("magic link and reset previews", () => {
   it("returns the same response for missing and existing emails when preview is off", async () => {
-    process.env.NODE_ENV = "test";
+    setEnv("NODE_ENV", "test");
     delete process.env.ALLOW_AUTH_PREVIEW;
     delete process.env.SMTP_HOST;
     await createUser({ name: "Pat", email: "pat-preview@example.com", emailVerified: true });
@@ -101,7 +104,7 @@ describe("magic link and reset previews", () => {
   });
 
   it("includes a preview only outside production when ALLOW_AUTH_PREVIEW is true", async () => {
-    process.env.NODE_ENV = "test";
+    setEnv("NODE_ENV", "test");
     process.env.ALLOW_AUTH_PREVIEW = "true";
     delete process.env.SMTP_HOST;
     await createUser({ name: "Kim", email: "kim-preview@example.com", emailVerified: true });
@@ -112,7 +115,7 @@ describe("magic link and reset previews", () => {
   });
 
   it("fails closed in production when SMTP is unset and never returns a link", async () => {
-    process.env.NODE_ENV = "production";
+    setEnv("NODE_ENV", "production");
     process.env.ALLOW_AUTH_PREVIEW = "true";
     delete process.env.SMTP_HOST;
     delete process.env.SMTP_FROM;
@@ -169,7 +172,7 @@ describe("bearer authorization", () => {
 
 describe("demo auth gate", () => {
   it("stays available outside production by default", async () => {
-    process.env.NODE_ENV = "test";
+    setEnv("NODE_ENV", "test");
     delete process.env.ENABLE_DEMO_AUTH;
     const status = await demoGet();
     expect(await status.json()).toEqual({ enabled: true });
@@ -178,7 +181,7 @@ describe("demo auth gate", () => {
   });
 
   it("returns 404 in production unless ENABLE_DEMO_AUTH is true", async () => {
-    process.env.NODE_ENV = "production";
+    setEnv("NODE_ENV", "production");
     delete process.env.ENABLE_DEMO_AUTH;
     const demo = await demoPost(csrfRequest("http://localhost:3000/api/account/demo", {}));
     expect(demo.status).toBe(404);
@@ -324,7 +327,7 @@ describe("LinkedIn ZIP limits", () => {
     const zip = new JSZip();
     for (let index = 0; index < 51; index += 1) zip.file(`file-${index}.csv`, "a,b\n1,2\n");
     const bytes = await zip.generateAsync({ type: "uint8array" });
-    const file = new File([bytes], "export.zip", { type: "application/zip" });
+    const file = new File([Uint8Array.from(bytes)], "export.zip", { type: "application/zip" });
     await expect(collectLinkedIn(file)).rejects.toThrow(/50 files/);
   });
 
@@ -332,7 +335,7 @@ describe("LinkedIn ZIP limits", () => {
     const zip = new JSZip();
     zip.file("Profile.csv", "x".repeat(10 * 1024 * 1024 + 1));
     const bytes = await zip.generateAsync({ type: "uint8array", compression: "DEFLATE" });
-    const file = new File([bytes], "export.zip", { type: "application/zip" });
+    const file = new File([Uint8Array.from(bytes)], "export.zip", { type: "application/zip" });
     await expect(collectLinkedIn(file)).rejects.toThrow(/10 MB/);
   });
 
@@ -340,7 +343,7 @@ describe("LinkedIn ZIP limits", () => {
     const zip = new JSZip();
     zip.file("Profile.csv", "First Name,Last Name\nAnanya,Sharma\n");
     const bytes = await zip.generateAsync({ type: "uint8array" });
-    const file = new File([bytes], "export.zip", { type: "application/zip" });
+    const file = new File([Uint8Array.from(bytes)], "export.zip", { type: "application/zip" });
     const doc = await collectLinkedIn(file);
     expect(doc.text).toContain("Ananya");
   });
@@ -451,7 +454,7 @@ describe("connector OAuth callbacks", () => {
 
 describe("cron secret", () => {
   it("requires CRON_SECRET in production and accepts a matching bearer token", async () => {
-    process.env.NODE_ENV = "production";
+    setEnv("NODE_ENV", "production");
     delete process.env.CRON_SECRET;
     const missing = await cronGet(new Request("http://localhost:3000/api/cron/alerts"));
     expect(missing.status).toBe(401);
@@ -543,7 +546,7 @@ describe("token encryption key", () => {
   });
 
   it("requires TOKEN_ENCRYPTION_KEY in production", async () => {
-    process.env.NODE_ENV = "production";
+    setEnv("NODE_ENV", "production");
     delete process.env.TOKEN_ENCRYPTION_KEY;
     await expect(encryptSecret("secret")).rejects.toThrow(/TOKEN_ENCRYPTION_KEY/);
   });

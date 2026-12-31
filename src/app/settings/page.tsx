@@ -131,7 +131,7 @@ export default function SettingsPage() {
       setStatus(started.error);
       return;
     }
-    const response = await startRegistration(started.options);
+    const response = await startRegistration({ optionsJSON: started.options });
     const finish = await fetch("/api/account/passkey", {
       method: "POST",
       headers: { "content-type": "application/json" },

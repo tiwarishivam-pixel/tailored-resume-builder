@@ -108,12 +108,12 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `extension/manifest.json`, `extension/popup.js`, `tests/features.test.ts`
   - Test: manifest has no `https://*/*` required permission and still lists the four job sites.
 
-- [ ] 21. Consolidate CSP with nonces
+- [x] 21. Consolidate CSP with nonces
   - Approach: One CSP source. Use nonces for scripts. Drop `unsafe-eval` in production. Treat `CURSOR_APP_ID` separately from `VERCEL` in `src/proxy.ts`.
   - Files: `src/proxy.ts`, `next.config.ts`, `src/app/layout.tsx`
   - Test: production CSP has a nonce and no `unsafe-eval`; published Cursor identity is not enabled by `VERCEL` alone.
 
-- [ ] 22. Upgrade audited auth and mail packages
+- [x] 22. Upgrade audited auth and mail packages
   - Approach: Upgrade `nodemailer`, `next-auth` / `@auth/core`, and `@simplewebauthn/server` to versions that clear `npm audit --omit=dev`. Adjust APIs if the major versions change.
   - Files: `package.json`, `package-lock.json`, passkey and auth call sites
   - Test: `npm audit --omit=dev` is clean; existing auth and passkey tests still pass.

@@ -75,9 +75,9 @@ export async function POST(request: Request) {
       expectedChallenge: challenge.payload,
       expectedOrigin: origin,
       expectedRPID: rpID,
-      authenticator: {
-        credentialID: fromB64(cred.id),
-        credentialPublicKey: fromB64(cred.public_key),
+      credential: {
+        id: cred.id,
+        publicKey: Uint8Array.from(fromB64(cred.public_key)),
         counter: cred.counter,
       },
     });
@@ -108,10 +108,10 @@ export async function POST(request: Request) {
     const options = await generateRegistrationOptions({
       rpName: "OneSheet",
       rpID,
-      userID: user.id,
+      userID: new TextEncoder().encode(user.id),
       userName: user.email,
       userDisplayName: user.name || user.email,
-      excludeCredentials: existing.map((cred) => ({ id: Buffer.from(cred.id, "base64url"), type: "public-key" as const })),
+      excludeCredentials: existing.map((cred) => ({ id: cred.id, type: "public-key" as const })),
       authenticatorSelection: { residentKey: "preferred", userVerification: "preferred" },
     });
     const challengeId = await saveChallenge({ userId: user.id, kind: "passkey-register", payload: options.challenge });
@@ -135,7 +135,7 @@ export async function POST(request: Request) {
       `insert into webauthn_credentials (id, user_id, public_key, counter)
        values ($1, $2, $3, $4)
        on conflict (id) do update set public_key = excluded.public_key, counter = excluded.counter`,
-      [b64(info.credentialID), user.id, b64(info.credentialPublicKey), info.counter],
+      [info.credential.id, user.id, b64(info.credential.publicKey), info.credential.counter],
     );
     await writeAudit({ userId: user.id, kind: "passkey_add" });
     return privateJson({ ok: true });
