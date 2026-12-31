@@ -88,6 +88,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     .join("");
   const headline = profile.summary || profile.contact.location || "Complete your profile to improve job matches.";
   const hideDefaultRail = pathname.startsWith("/jobs") || pathname.startsWith("/r/") || pathname.startsWith("/chat") || pathname.startsWith("/applications");
+  const wideBoard = pathname.startsWith("/applications");
   const bare = isBarePath(pathname);
 
   if (bare) {
@@ -155,11 +156,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         ) : null}
 
         <div
-          className={`mx-auto grid max-w-[1128px] gap-4 px-3 py-4 ${
-            hideDefaultRail ? "lg:grid-cols-[225px_minmax(0,1fr)]" : "lg:grid-cols-[225px_minmax(0,1fr)_300px]"
+          className={`mx-auto grid gap-4 px-3 py-4 ${
+            wideBoard
+              ? "max-w-[1280px] lg:grid-cols-1"
+              : hideDefaultRail
+                ? "max-w-[1128px] lg:grid-cols-[225px_minmax(0,1fr)]"
+                : "max-w-[1128px] lg:grid-cols-[225px_minmax(0,1fr)_300px]"
           }`}
         >
-          <aside className="hidden lg:block">
+          <aside className={wideBoard ? "hidden" : "hidden lg:block"}>
             <div className="os-card overflow-hidden">
               <div className="h-14 bg-accent-soft" />
               <div className="-mt-8 px-4 pb-4">

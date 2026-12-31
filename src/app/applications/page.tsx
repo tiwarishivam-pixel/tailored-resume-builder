@@ -200,7 +200,7 @@ export default function ApplicationsPage() {
                 .filter((row) => row.status === column)
                 .map((row) => (
                   <article key={row.id} className="rounded-lg border border-line p-2">
-                    <p className="text-sm font-semibold">{row.title}</p>
+                    <p className="text-sm font-semibold leading-snug">{row.title}</p>
                     <p className="text-xs text-muted">{row.company}</p>
                     <textarea
                       className="os-input mt-2 min-h-16 text-xs"
