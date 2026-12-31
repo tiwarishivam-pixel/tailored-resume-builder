@@ -12,6 +12,7 @@ import { fitOnePage } from "../src/lib/fit";
 import { conservativeResume } from "../src/lib/pipeline/conservative";
 import { cacheStats, contentHash, resetCacheStats, runWithCacheOwner } from "../src/lib/pipeline/cache";
 import { scoreResume } from "../evals/scorecard";
+import { chooseJudge, crossJudge, writerModel } from "../src/lib/pipeline/cross-judge";
 
 describe("round 3 plan then write", () => {
   it("picks 3 or 4 real items with a reason before writing", async () => {
@@ -192,6 +193,36 @@ describe("round 3 scorecard", () => {
     expect(readFileSync(".github/workflows/eval.yml", "utf8")).toContain("npm run eval");
   });
 });
+
+describe("round 3 cross-model judge", () => {
+  it("returns a deterministic rubric grade in demo mode", async () => {
+    const profile = SAMPLE_PROFILES.fresher.profile;
+    const result = await runPipeline(profile, SAMPLE_JDS.fresher.text);
+    const judged = await crossJudge(profile, result.analysis!, result.resume!);
+    expect(chooseJudge()).toEqual({ provider: "demo", model: "rubric" });
+    expect(judged.provider).toBe("demo");
+    expect(judged.average).toBeGreaterThanOrEqual(3.5);
+    expect(judged.grounding).toBe(5);
+  });
+
+  it("picks a different judge model when a second provider key is set", () => {
+    const previousOpenAi = process.env.OPENAI_API_KEY;
+    const previousAnthropic = process.env.ANTHROPIC_API_KEY;
+    process.env.ANTHROPIC_API_KEY = "test-anthropic";
+    process.env.OPENAI_API_KEY = "test-openai";
+    try {
+      const judge = chooseJudge();
+      expect(judge.provider).toBe("openai");
+      expect(judge.model).not.toBe(writerModel());
+    } finally {
+      if (previousOpenAi === undefined) delete process.env.OPENAI_API_KEY;
+      else process.env.OPENAI_API_KEY = previousOpenAi;
+      if (previousAnthropic === undefined) delete process.env.ANTHROPIC_API_KEY;
+      else process.env.ANTHROPIC_API_KEY = previousAnthropic;
+    }
+  });
+});
+
 
 
 

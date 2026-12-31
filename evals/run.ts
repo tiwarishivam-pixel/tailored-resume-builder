@@ -5,6 +5,7 @@ import { analyzeJobDescription, llmMode } from "../src/lib/llm";
 import { runPipeline } from "../src/lib/pipeline/run";
 import { profileSchema } from "../src/lib/schema";
 import { scoreResume, scorecardHtml, type ScoreCheck, type ScoreThresholds } from "./scorecard";
+import { crossJudge } from "../src/lib/pipeline/cross-judge";
 
 type GoldenPair = {
   id: string;
@@ -41,7 +42,9 @@ async function main() {
             thresholds,
           })
         : { checks: [] as ScoreCheck[], average: 0, ok: false };
-    const ok = Boolean(result.ok && card.ok);
+    const judge =
+      result.resume && analysis ? await crossJudge(profile, analysis, result.resume) : null;
+    const ok = Boolean(result.ok && card.ok && (!judge || judge.average >= 3.5));
     results.push({
       id: pair.id,
       label: pair.label,
@@ -50,11 +53,12 @@ async function main() {
       matchScore: result.matchScore,
       average: card.average,
       checks: card.checks,
+      judge,
       gates: result.gates.map((gate) => ({ id: gate.id, ok: gate.ok })),
       ms: Date.now() - started,
       rejected: result.rejected ?? null,
     });
-    console.log(`${pair.id} ${ok ? "pass" : "fail"} avg ${card.average} ${result.pageCount}p ${Date.now() - started}ms`);
+    console.log(`${pair.id} ${ok ? "pass" : "fail"} avg ${card.average} judge ${judge?.average ?? "n/a"} ${result.pageCount}p ${Date.now() - started}ms`);
   }
   const passed = results.filter((item) => item.ok).length;
   const average = results.length ? Math.round(results.reduce((sum, item) => sum + item.average, 0) / results.length) : 0;

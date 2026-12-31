@@ -267,7 +267,7 @@ Baseline: `505fe9c`. Do these items in order. Tick an item only after its code, 
   - Files: `evals/scorecard.ts`, `evals/thresholds.json`, `.github/workflows/eval.yml`
   - Test: a grounded one-page resume scores above the thresholds; a fabricated claim fails grounding; the workflow file runs `npm run eval`.
 
-- [ ] 8. Cross-model judge
+- [x] 8. Cross-model judge
   - Approach: Optional second judge uses OpenAI or Groq when those keys are set, otherwise a different Claude model with a strict rubric. Demo mode uses a deterministic rubric grade.
   - Files: `src/lib/pipeline/cross-judge.ts`, eval runner
   - Test: demo judge returns rubric scores; the judge model differs from the writer when a second provider is configured.
