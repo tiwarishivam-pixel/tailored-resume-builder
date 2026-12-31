@@ -14,7 +14,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `src/lib/auth/csrf.ts`, `src/lib/auth.ts`
   - Test: regression that an invalid bearer plus a valid session cookie is 401 on a mutating route; a missing Authorization header still requires CSRF.
 
-- [ ] 3. Gate demo auth behind `ENABLE_DEMO_AUTH`
+- [x] 3. Gate demo auth behind `ENABLE_DEMO_AUTH`
   - Approach: Demo login and demo OAuth run only when demo auth is enabled. Default on for local non-production, off in production unless `ENABLE_DEMO_AUTH=true`.
   - Files: `src/lib/auth/demo.ts`, `src/app/api/account/demo/route.ts`, `src/app/api/account/oauth/route.ts`, sign-in UI, `.env.example`
   - Test: production without the flag returns 404/403; local demo still works.

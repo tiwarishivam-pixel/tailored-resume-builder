@@ -6,6 +6,7 @@ import { createSession, readRequestSession } from "@/lib/auth/session";
 import { SESSION_COOKIE } from "@/lib/auth/csrf";
 import { createUser, ensureDemoUser, getUserByEmail, getUserById } from "@/lib/auth/users";
 import { newId } from "@/lib/auth/tokens";
+import { demoAuthEnabled } from "@/lib/auth/demo";
 import { sql } from "@/lib/db";
 
 const PROVIDERS = new Set(["google", "github", "linkedin"]);
@@ -28,6 +29,7 @@ export async function GET(request: Request) {
   if (live(provider)) {
     return Response.redirect(new URL(`/api/auth/signin/${provider}`, url.origin));
   }
+  if (!demoAuthEnabled()) return privateJson({ demo: false, live: false, provider });
   return privateJson({ demo: true, provider });
 }
 
@@ -49,6 +51,7 @@ export async function POST(request: Request) {
   if (live(provider) && body.action !== "demo") {
     return privateJson({ redirect: `/api/auth/signin/${provider}` });
   }
+  if (!demoAuthEnabled()) return privateJson({ error: "Demo sign-in is disabled." }, 404);
 
   const current = await readRequestSession(request);
   const demoEmail = `${provider}.demo@example.com`;

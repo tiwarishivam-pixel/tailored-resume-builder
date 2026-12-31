@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { startAuthentication } from "@simplewebauthn/browser";
 
 function SignInForm() {
@@ -14,6 +14,14 @@ function SignInForm() {
   const [error, setError] = useState("");
   const [preview, setPreview] = useState("");
   const [busy, setBusy] = useState(false);
+  const [demoEnabled, setDemoEnabled] = useState(false);
+
+  useEffect(() => {
+    void fetch("/api/account/demo")
+      .then((res) => res.json())
+      .then((data: { enabled?: boolean }) => setDemoEnabled(Boolean(data.enabled)))
+      .catch(() => setDemoEnabled(false));
+  }, []);
 
   async function afterAuth(data: { twoFactor?: boolean }) {
     if (data.twoFactor) {
@@ -70,6 +78,10 @@ function SignInForm() {
     const live = await fetch(`/api/account/oauth?provider=${provider}`);
     const info = await live.json().catch(() => ({}));
     if (!info.demo) {
+      if (info.live === false) {
+        setError("That sign-in provider is not configured.");
+        return;
+      }
       window.location.assign(`/api/auth/signin/${provider}`);
       return;
     }
@@ -147,9 +159,11 @@ function SignInForm() {
             LinkedIn
           </button>
         </div>
-        <button className="os-btn-secondary mt-3 w-full" type="button" onClick={() => void demo()}>
-          Continue with the demo account
-        </button>
+        {demoEnabled ? (
+          <button className="os-btn-secondary mt-3 w-full" type="button" onClick={() => void demo()}>
+            Continue with the demo account
+          </button>
+        ) : null}
         {error ? <p className="mt-3 text-sm text-[var(--danger)]">{error}</p> : null}
         {preview ? <p className="mt-3 whitespace-pre-wrap text-sm text-muted">{preview}</p> : null}
         <p className="mt-4 text-sm">

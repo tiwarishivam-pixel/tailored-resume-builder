@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { POST as magicPost } from "../src/app/api/account/magic/route";
 import { POST as resetPost } from "../src/app/api/account/reset/route";
 import { POST as applicationsPost } from "../src/app/api/applications/route";
+import { GET as demoGet, POST as demoPost } from "../src/app/api/account/demo/route";
+import { POST as oauthPost } from "../src/app/api/account/oauth/route";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
 
@@ -12,6 +14,7 @@ afterEach(() => {
   process.env.ALLOW_AUTH_PREVIEW = originalEnv.ALLOW_AUTH_PREVIEW;
   process.env.SMTP_HOST = originalEnv.SMTP_HOST;
   process.env.SMTP_FROM = originalEnv.SMTP_FROM;
+  process.env.ENABLE_DEMO_AUTH = originalEnv.ENABLE_DEMO_AUTH;
 });
 
 function csrfRequest(url: string, body: unknown) {
@@ -112,5 +115,27 @@ describe("bearer authorization", () => {
       }),
     );
     expect(response.status).toBe(403);
+  });
+});
+
+describe("demo auth gate", () => {
+  it("stays available outside production by default", async () => {
+    process.env.NODE_ENV = "test";
+    delete process.env.ENABLE_DEMO_AUTH;
+    const status = await demoGet();
+    expect(await status.json()).toEqual({ enabled: true });
+    const response = await demoPost(csrfRequest("http://localhost:3000/api/account/demo", {}));
+    expect(response.status).toBe(200);
+  });
+
+  it("returns 404 in production unless ENABLE_DEMO_AUTH is true", async () => {
+    process.env.NODE_ENV = "production";
+    delete process.env.ENABLE_DEMO_AUTH;
+    const demo = await demoPost(csrfRequest("http://localhost:3000/api/account/demo", {}));
+    expect(demo.status).toBe(404);
+    const oauth = await oauthPost(
+      csrfRequest("http://localhost:3000/api/account/oauth", { provider: "github", action: "demo" }),
+    );
+    expect(oauth.status).toBe(404);
   });
 });
