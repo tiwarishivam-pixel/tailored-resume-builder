@@ -1,71 +1,17 @@
+import { scoreProfileAgainstText } from "../fit-score";
 import type { Profile } from "../schema";
 import type { JobFilters, JobPosting, RankedJob } from "./types";
 
-function profileText(profile: Profile): string {
-  return [
-    profile.summary,
-    ...profile.skills.flatMap((group) => group.items),
-    ...profile.experience.flatMap((item) => [item.title, item.company, ...item.bullets]),
-    ...profile.projects.flatMap((item) => [item.name, item.role, ...item.tech, ...item.bullets]),
-    ...profile.education.flatMap((item) => [item.degree, item.field, item.school]),
-  ]
-    .join(" ")
-    .toLowerCase();
-}
-
-const STOPWORDS = new Set([
-  "and",
-  "the",
-  "for",
-  "with",
-  "you",
-  "your",
-  "our",
-  "are",
-  "this",
-  "that",
-  "from",
-  "will",
-  "have",
-  "has",
-  "job",
-  "role",
-  "team",
-  "work",
-  "using",
-  "into",
-  "able",
-  "must",
-  "nice",
-  "have",
-  "hiring",
-  "looking",
-  "experience",
-  "similar",
-  "clear",
-  "written",
-  "communication",
-]);
-
-function tokens(text: string): string[] {
-  return [...new Set(text.toLowerCase().match(/[a-z][a-z0-9+#.]{2,}/g) ?? [])].filter(
-    (token) => !STOPWORDS.has(token),
-  );
-}
-
 export function rankJobs(profile: Profile, jobs: JobPosting[], filters: JobFilters = {}): RankedJob[] {
-  const text = profileText(profile);
-  const profileTokens = new Set(tokens(text));
   const fresherProfile = profile.experience.every((item) => /intern/i.test(item.title)) || profile.experience.length <= 1;
 
   return jobs
     .map((job) => {
-      const jobTokens = tokens(`${job.title} ${job.description}`);
-      const overlap = jobTokens.filter((token) => profileTokens.has(token));
-      let score = Math.min(92, Math.round((overlap.length / Math.max(8, jobTokens.length)) * 140));
-      const reasons: string[] = [];
-      if (overlap.length) {
-        reasons.push(`Matches ${overlap.slice(0, 4).join(", ")}`);
+      const scored = scoreProfileAgainstText(profile, `${job.title} ${job.description}`);
+      let score = scored.score;
+      const reasons: string[] = [scored.summary];
+      if (scored.matched.length) {
+        reasons.push(`Matches ${scored.matched.slice(0, 4).join(", ")}`);
       } else {
         reasons.push("Few shared skills with the stored profile");
       }

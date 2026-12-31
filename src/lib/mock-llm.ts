@@ -8,6 +8,7 @@ import {
 } from "./schema";
 import { SAMPLE_PROFILES } from "./samples";
 import { normalize, overlapScore, unique } from "./text";
+import { shortJobTitle } from "./fit-score";
 
 const SKILL_WORDS = [
   "python",
@@ -108,7 +109,7 @@ function roleTypeFrom(text: string): JdAnalysis["roleType"] {
 
 export function mockAnalyzeJd(text: string): JdAnalysis {
   const lines = text.split(/\n/).map((line) => line.trim()).filter(Boolean);
-  const title = lines[0]?.replace(/[—-].*$/, "").trim() || "Role";
+  const title = shortJobTitle(text);
   const companyMatch = text.match(/[—-]\s*([^,\n]+)/);
   const mustBlock = text.split(/must have:?/i)[1]?.split(/nice to have:?/i)[0] ?? "";
   const niceBlock = text.split(/nice to have:?/i)[1]?.split(/responsib/i)[0] ?? "";

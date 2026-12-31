@@ -175,7 +175,7 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
   - Files: `src/lib/jobs/boards.ts`, `src/lib/jobs/search.ts`, `src/app/jobs/page.tsx`, `src/app/api/jobs/route.ts`
   - Test: board list length is at least 100; India and remote filters work; missing aggregator keys surface a badge; blocked hosts stay blocked.
 
-- [ ] 8. Unified fit score
+- [x] 8. Unified fit score
   - Approach: One `scoreFit` function used by `/fit`, generate, jobs, and chat. Match on word boundaries. Whitelist short skills such as Go, C, R, AI, ML, and SQL. Multi-word requirements match on majority token overlap. Return a breakdown like "6 of 8 must-have skills matched" with matched and missing lists. Fix demo JD analysis so a long first line does not become the whole title.
   - Files: `src/lib/fit-score.ts`, `src/lib/fit-gaps.ts`, `src/lib/mock-llm.ts`, fit/generate/jobs/chat callers
   - Test: Go and C match as whole words; "machine learning" needs majority overlap; the breakdown counts must-haves; a one-paragraph JD yields a short title.

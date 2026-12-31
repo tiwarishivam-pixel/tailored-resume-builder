@@ -12,6 +12,7 @@ export default function NewResumePage() {
   const [busy, setBusy] = useState(false);
   const [fit, setFit] = useState<{
     score: number;
+    breakdown?: string;
     items: Array<{ keyword: string; status: string; evidence: Array<{ label: string }> }>;
   } | null>(null);
 
@@ -123,6 +124,7 @@ export default function NewResumePage() {
       {fit ? (
         <section className="os-card p-4">
           <h2 className="font-semibold">Fit score {fit.score}</h2>
+          {fit.breakdown ? <p className="mt-1 text-sm font-semibold">{fit.breakdown}</p> : null}
           <p className="mt-1 text-sm text-muted">Missing keywords are mapped to your real projects or marked as a true gap. Nothing is invented.</p>
           <ul className="mt-3 space-y-2 text-sm">
             {fit.items.map((item) => (

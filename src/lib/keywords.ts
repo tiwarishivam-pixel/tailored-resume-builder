@@ -1,5 +1,6 @@
 import type { JdAnalysis, Profile, TailoredResume } from "./schema";
 import { normalize, unique } from "./text";
+import { scoreFit, skillMatches } from "./fit-score";
 
 export type KeywordReport = {
   covered: string[];
@@ -12,12 +13,7 @@ function resumeText(tailored: TailoredResume): string {
 }
 
 function keywordHit(hay: string, key: string): boolean {
-  const normalized = normalize(key);
-  if (!normalized) return false;
-  if (hay.includes(normalized)) return true;
-  const stop = new Set(["with", "and", "the", "for", "from", "that", "this", "have", "must", "role", "strong", "similar", "experience"]);
-  const tokens = normalized.split(" ").filter((token) => token.length > 2 && !stop.has(token));
-  return tokens.length > 0 && tokens.some((token) => hay.includes(token));
+  return skillMatches(key, hay);
 }
 
 export function keywordReport(analysis: JdAnalysis, tailored: TailoredResume): KeywordReport {
@@ -29,12 +25,30 @@ export function keywordReport(analysis: JdAnalysis, tailored: TailoredResume): K
     if (keywordHit(hay, key)) covered.push(key);
     else missing.push(key);
   }
-  const must = unique(analysis.mustHave);
-  const mustHits = must.filter((key) => keywordHit(hay, key)).length;
-  const mustScore = must.length ? mustHits / must.length : 1;
-  const keyScore = keys.length ? covered.length / keys.length : 1;
-  const score = Math.round((mustScore * 0.7 + keyScore * 0.3) * 100);
-  return { covered, missing, score };
+  const scored = scoreFit(
+    {
+      contact: {
+        fullName: "",
+        email: "",
+        phone: "",
+        location: "",
+        linkedin: "",
+        github: "",
+        portfolio: "",
+        website: "",
+      },
+      summary: hay,
+      education: [],
+      experience: [],
+      projects: [],
+      skills: [],
+      achievements: [],
+      certifications: [],
+      extras: [],
+    },
+    analysis,
+  );
+  return { covered, missing, score: scored.score };
 }
 
 export function profileHasKeyword(profile: Profile, keyword: string): boolean {

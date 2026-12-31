@@ -2,6 +2,7 @@ import { analyzeJobDescription } from "./llm";
 import { mapEvidence } from "./pipeline/evidence";
 import type { JdAnalysis, Profile } from "./schema";
 import { normalize } from "./text";
+import { scoreFit, skillMatches } from "./fit-score";
 
 export type GapItem = {
   keyword: string;
@@ -16,6 +17,9 @@ export type FitReport = {
   covered: string[];
   missing: string[];
   items: GapItem[];
+  breakdown: string;
+  mustMatched: number;
+  mustTotal: number;
 };
 
 function catalog(profile: Profile) {
@@ -47,40 +51,8 @@ function catalog(profile: Profile) {
   ];
 }
 
-const FIT_STOP = new Set([
-  "and",
-  "the",
-  "for",
-  "with",
-  "from",
-  "that",
-  "this",
-  "have",
-  "must",
-  "role",
-  "strong",
-  "similar",
-  "experience",
-  "programming",
-  "frontend",
-  "relational",
-  "databases",
-  "written",
-  "communication",
-  "clear",
-  "using",
-  "into",
-]);
-
 function hits(keyword: string, text: string): boolean {
-  const key = normalize(keyword);
-  const hay = normalize(text);
-  if (!key) return false;
-  if (hay.includes(key)) return true;
-  const parts = key.split(" ").filter((part) => part.length > 2 && !FIT_STOP.has(part));
-  if (parts.length === 0) return false;
-  if (parts.every((part) => hay.includes(part))) return true;
-  return parts.some((part) => part.length > 2 && hay.includes(part));
+  return skillMatches(keyword, text);
 }
 
 export async function buildFitReport(profile: Profile, jdText: string): Promise<FitReport> {
@@ -119,16 +91,15 @@ export async function buildFitReport(profile: Profile, jdText: string): Promise<
     };
   });
 
-  const must = items.filter((item) => item.kind === "must");
-  const nice = items.filter((item) => item.kind === "nice");
-  const keywords = items.filter((item) => item.kind === "keyword");
-  const ratio = (list: GapItem[]) => (list.length ? list.filter((item) => item.status === "mapped").length / list.length : 1);
-  const score = Math.round((ratio(must) * 0.6 + ratio(nice) * 0.15 + ratio(keywords) * 0.25) * 100);
+  const scored = scoreFit(profile, analysis);
   return {
-    score,
+    score: scored.score,
     analysis,
     covered: items.filter((item) => item.status === "mapped").map((item) => item.keyword),
     missing: items.filter((item) => item.status === "gap").map((item) => item.keyword),
     items,
+    breakdown: scored.summary,
+    mustMatched: scored.mustMatched,
+    mustTotal: scored.mustTotal,
   };
 }

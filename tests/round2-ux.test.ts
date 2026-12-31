@@ -29,6 +29,8 @@ import { templateIds } from "../src/lib/templates/catalog";
 import { aggregatorStatus, PUBLIC_BOARDS } from "../src/lib/jobs/boards";
 import { searchJobs } from "../src/lib/jobs/search";
 import { isBlockedSearchHost } from "../src/lib/jobs/blocked";
+import { scoreFit, shortJobTitle, skillMatches } from "../src/lib/fit-score";
+import { rankJobs } from "../src/lib/jobs/rank";
 
 describe("round 2 landing", () => {
   it("keeps the marketing page public without opening the signed-in app", () => {
@@ -331,5 +333,49 @@ describe("round 2 job sources", () => {
     const page = readFileSync("src/app/jobs/page.tsx", "utf8");
     expect(page).toContain("Adzuna");
     expect(page).toContain("Remote India");
+  });
+});
+
+describe("round 2 unified fit score", () => {
+  it("matches short skills on word boundaries and majority overlap", () => {
+    expect(skillMatches("Go", "Built APIs in Go and SQL.")).toBe(true);
+    expect(skillMatches("Go", "Good communication and Google Docs")).toBe(false);
+    expect(skillMatches("C", "Wrote C services for billing.")).toBe(true);
+    expect(skillMatches("machine learning", "Used machine learning models in production.")).toBe(true);
+    expect(skillMatches("machine learning pipelines", "Studied machine notes only.")).toBe(false);
+    const scored = scoreFit(SAMPLE_PROFILES.fresher.profile, {
+      mustHave: ["TypeScript", "React", "SQL", "Kubernetes"],
+      niceToHave: ["Next.js"],
+      keywords: ["TypeScript", "React"],
+    });
+    expect(scored.summary).toBe("3 of 4 must-have skills matched");
+    expect(scored.matched).toContain("TypeScript");
+    expect(scored.missing).toContain("Kubernetes");
+  });
+
+  it("keeps a one-paragraph JD title short and uses the same score for jobs", () => {
+    const paragraph =
+      "We are hiring a software engineer to build merchant dashboards and payment tools. Must have TypeScript, React, SQL, and Git. You will ship features with the team.";
+    const title = mockAnalyzeJd(paragraph).title;
+    expect(title.length).toBeLessThan(80);
+    expect(title.toLowerCase()).toContain("software engineer");
+    expect(shortJobTitle(paragraph).length).toBeLessThan(80);
+    const ranked = rankJobs(SAMPLE_PROFILES.fresher.profile, [
+      {
+        id: "1",
+        source: "demo",
+        title: "Software Engineer",
+        company: "Paylane",
+        location: "Mumbai",
+        remote: false,
+        url: "https://example.com/job",
+        description: SAMPLE_JDS.fresher.text,
+        salary: "",
+        salaryMin: null,
+        fresher: true,
+        postedAt: "",
+      },
+    ]);
+    expect(ranked[0]?.why).toMatch(/must-have skills matched/);
   });
 });
