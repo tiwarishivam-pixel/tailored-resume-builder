@@ -13,6 +13,7 @@ import { conservativeResume } from "../src/lib/pipeline/conservative";
 import { cacheStats, contentHash, resetCacheStats, runWithCacheOwner } from "../src/lib/pipeline/cache";
 import { scoreResume } from "../evals/scorecard";
 import { chooseJudge, crossJudge, writerModel } from "../src/lib/pipeline/cross-judge";
+import { parseResumePdf, structuredAtsIssues } from "../src/lib/pipeline/ats-structured";
 
 describe("round 3 plan then write", () => {
   it("picks 3 or 4 real items with a reason before writing", async () => {
@@ -222,6 +223,23 @@ describe("round 3 cross-model judge", () => {
     }
   });
 });
+
+describe("round 3 structured ATS parse", () => {
+  it("reads name, email, phone, titles, dates, and skills from a rendered PDF", async () => {
+    const profile = SAMPLE_PROFILES.fresher.profile;
+    const result = await runPipeline(profile, SAMPLE_JDS.fresher.text);
+    expect(result.pdfBase64).toBeTruthy();
+    const parsed = await parseResumePdf(Buffer.from(result.pdfBase64!, "base64"));
+    expect(parsed.text).toContain(profile.contact.fullName);
+    expect(parsed.email.toLowerCase()).toBe(profile.contact.email.toLowerCase());
+    expect(parsed.phone.replace(/\D/g, "")).toContain(profile.contact.phone.replace(/\D/g, "").slice(-10));
+    expect(result.resume!.experience.some((item) => parsed.text.includes(item.heading))).toBe(true);
+    expect(parsed.dates.length).toBeGreaterThan(0);
+    expect(result.resume!.skills[0]!.items.some((skill) => parsed.text.toLowerCase().includes(skill.toLowerCase()))).toBe(true);
+    expect(structuredAtsIssues(parsed, result.resume!)).toEqual([]);
+  });
+});
+
 
 
 

@@ -272,7 +272,7 @@ Baseline: `505fe9c`. Do these items in order. Tick an item only after its code, 
   - Files: `src/lib/pipeline/cross-judge.ts`, eval runner
   - Test: demo judge returns rubric scores; the judge model differs from the writer when a second provider is configured.
 
-- [ ] 9. Real ATS parsing check
+- [x] 9. Real ATS parsing check
   - Approach: Extract PDF text and parse name, email, phone, titles, dates, and skills with a structured parser. Fail the check when a required field does not come out.
   - Files: `src/lib/pipeline/ats-structured.ts`, gates, eval scorecard
   - Test: a rendered sample PDF yields the name, email, phone, a title, a date, and a skill.

@@ -1,6 +1,8 @@
-import { extractText } from "unpdf";
 import type { SectionId, TailoredResume } from "../schema";
 import { normalize } from "../text";
+import { extractPdfText, extractResumePdfText, parseStructuredResume, structuredAtsIssues } from "./ats-structured";
+
+export { extractPdfText };
 
 const HEADINGS: Record<SectionId, string> = {
   summary: "summary",
@@ -13,11 +15,6 @@ const HEADINGS: Record<SectionId, string> = {
   extras: "additional",
 };
 
-export async function extractPdfText(pdf: Buffer): Promise<string> {
-  const result = await extractText(new Uint8Array(pdf), { mergePages: true });
-  return Array.isArray(result.text) ? result.text.join("\n") : String(result.text ?? "");
-}
-
 export async function checkAtsParse(options: {
   pdf: Buffer;
   resume: TailoredResume;
@@ -25,7 +22,8 @@ export async function checkAtsParse(options: {
   hiddenSections: SectionId[];
   keywords: string[];
 }): Promise<{ ok: boolean; detail: string; text: string }> {
-  const text = await extractPdfText(options.pdf);
+  const extracted = await extractResumePdfText(options.pdf);
+  const text = extracted.text || (await extractPdfText(options.pdf));
   const hay = normalize(text);
   if (!hay) return { ok: false, detail: "PDF text could not be extracted.", text };
 
@@ -78,9 +76,14 @@ export async function checkAtsParse(options: {
     missing.push("keywords");
   }
 
+  const structured = { ...parseStructuredResume(text), extractor: extracted.extractor };
+  missing.push(...structuredAtsIssues(structured, options.resume));
+
   return {
     ok: missing.length === 0,
-    detail: missing.length ? `ATS parse missed: ${missing.join(", ")}.` : "PDF text is readable in section order.",
+    detail: missing.length
+      ? `ATS parse missed: ${missing.join(", ")}.`
+      : `PDF text is readable in section order via ${extracted.extractor}.`,
     text,
   };
 }
