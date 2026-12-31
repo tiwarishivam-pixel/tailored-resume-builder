@@ -14,9 +14,10 @@ import {
   SettingsIcon,
 } from "./icons";
 import { ThemeToggle } from "./theme-toggle";
+import { isBarePath } from "@/lib/public-paths";
 
 const LINKS = [
-  { href: "/", label: "Home", icon: HomeIcon },
+  { href: "/home", label: "Home", icon: HomeIcon },
   { href: "/chat", label: "Chat", icon: ChatIcon },
   { href: "/jobs", label: "Jobs", icon: JobsIcon },
   { href: "/applications", label: "Tracker", icon: ResumeIcon },
@@ -25,12 +26,10 @@ const LINKS = [
   { href: "/profile", label: "Profile", icon: ProfileIcon },
 ];
 
-const AUTH_PATHS = ["/signin", "/signup", "/verify", "/reset", "/magic"];
-
 type JobTip = { id: string; title: string; company: string; matchScore: number };
 
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
+  if (href === "/home") return pathname === "/home";
   if (href === "/history") return pathname.startsWith("/history") || pathname.startsWith("/r/") || pathname.startsWith("/new") || pathname.startsWith("/versions") || pathname.startsWith("/ats");
   if (href === "/profile") return pathname.startsWith("/profile") || pathname.startsWith("/settings") || pathname.startsWith("/sources") || pathname.startsWith("/alerts");
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -82,17 +81,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     .join("");
   const headline = profile.summary || profile.contact.location || "Complete your profile to improve job matches.";
   const hideDefaultRail = pathname.startsWith("/jobs") || pathname.startsWith("/r/") || pathname.startsWith("/chat") || pathname.startsWith("/applications");
-  const bare = AUTH_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`)) || pathname.startsWith("/u/");
+  const bare = isBarePath(pathname);
 
   if (bare) {
-    return <div className="min-h-screen bg-[var(--paper)] px-3">{children}</div>;
+    return <div className="min-h-screen bg-[var(--paper)]">{children}</div>;
   }
 
   return (
     <div className="min-h-screen pb-16 md:pb-0">
         <header className="sticky top-0 z-30 border-b border-line bg-[var(--nav)]">
           <div className="mx-auto flex max-w-[1128px] items-center gap-3 px-3 py-1.5">
-            <Link href="/" className="flex items-center gap-2 pr-2">
+            <Link href="/home" className="flex items-center gap-2 pr-2">
               <span className="flex h-8 w-8 items-center justify-center rounded bg-accent text-sm font-bold text-[var(--on-accent)]">
                 OS
               </span>

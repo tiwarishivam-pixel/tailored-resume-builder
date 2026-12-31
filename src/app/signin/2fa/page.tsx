@@ -20,7 +20,7 @@ export default function TwoFactorPage() {
       setError(data.error ?? "That code is not valid.");
       return;
     }
-    router.push("/");
+    router.push("/home");
   }
 
   return (

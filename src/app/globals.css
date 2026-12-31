@@ -194,3 +194,14 @@ html[data-theme="dark"] .success-chip {
 .danger-text {
   color: var(--danger);
 }
+
+.landing-preview {
+  max-height: 420px;
+  overflow: hidden;
+}
+
+.landing-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

@@ -2,34 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { CSRF_COOKIE, SESSION_COOKIE } from "@/lib/auth/csrf";
 import { buildCsp, createNonce } from "@/lib/csp";
-
-const PUBLIC_PREFIXES = [
-  "/signin",
-  "/signup",
-  "/verify",
-  "/reset",
-  "/magic",
-  "/u/",
-  "/api/auth",
-  "/api/account/signup",
-  "/api/account/login",
-  "/api/account/demo",
-  "/api/account/magic",
-  "/api/account/verify",
-  "/api/account/reset",
-  "/api/account/oauth",
-  "/api/account/passkey/login",
-  "/api/account/2fa",
-  "/api/public",
-  "/api/cron",
-  "/_next",
-  "/favicon",
-];
-
-function isPublic(pathname: string): boolean {
-  if (pathname === "/api/account/csrf") return true;
-  return PUBLIC_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(prefix));
-}
+import { isPublicPath } from "@/lib/public-paths";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -58,7 +31,7 @@ export function proxy(request: NextRequest) {
     response.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
   }
 
-  if (isPublic(pathname) || pathname.startsWith("/api/")) {
+  if (isPublicPath(pathname) || pathname.startsWith("/api/")) {
     return response;
   }
   if (!request.cookies.get(SESSION_COOKIE)?.value) {

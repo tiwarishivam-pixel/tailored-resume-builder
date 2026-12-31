@@ -8,7 +8,7 @@ import { startAuthentication } from "@simplewebauthn/browser";
 function SignInForm() {
   const router = useRouter();
   const search = useSearchParams();
-  const next = search.get("next") || "/";
+  const next = search.get("next") || "/home";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");

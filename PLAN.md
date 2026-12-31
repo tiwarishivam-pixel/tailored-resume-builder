@@ -140,7 +140,7 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
 
 ## Product
 
-- [ ] 1. Public landing page at `/`
+- [x] 1. Public landing page at `/`
   - Approach: Make `/` a public marketing page with a hero that shows a real before and after resume preview, a 3-step how it works section, template gallery previews, a trust and privacy section, FAQ, and a sign-up call to action. Move the signed-in dashboard to `/home`. Treat `/` as public in `proxy.ts`. Signed-in users who open `/` can still read the landing page, with a clear path into `/home`.
   - Files: `src/app/page.tsx`, `src/app/home/page.tsx`, `src/proxy.ts`, `src/components/app-shell.tsx`, `src/app/signin/2fa/page.tsx`, landing styles
   - Test: `/` is public; the landing copy includes the hero, steps, templates, privacy, FAQ, and sign-up CTA; the old dashboard lives at `/home`.
