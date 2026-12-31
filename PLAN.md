@@ -133,3 +133,93 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
 ## Done when
 
 `npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `npm audit --omit=dev` are green, then the commits are pushed to GitHub `main` from the Windows checkout.
+
+# Round 2: User experience and product
+
+Baseline: `15378c5`. Do these items in order. Tick an item only after its code, tests, and commit. Keep copy human. Do not use em dashes.
+
+## Product
+
+- [ ] 1. Public landing page at `/`
+  - Approach: Make `/` a public marketing page with a hero that shows a real before and after resume preview, a 3-step how it works section, template gallery previews, a trust and privacy section, FAQ, and a sign-up call to action. Move the signed-in dashboard to `/home`. Treat `/` as public in `proxy.ts`. Signed-in users who open `/` can still read the landing page, with a clear path into `/home`.
+  - Files: `src/app/page.tsx`, `src/app/home/page.tsx`, `src/proxy.ts`, `src/components/app-shell.tsx`, `src/app/signin/2fa/page.tsx`, landing styles
+  - Test: `/` is public; the landing copy includes the hero, steps, templates, privacy, FAQ, and sign-up CTA; the old dashboard lives at `/home`.
+
+- [ ] 2. 60-second try-it-free sandbox
+  - Approach: Add public `/try`. Accept a PDF or DOCX upload, or pasted resume text, plus a JD or job link. Run the existing parse, tailor, and one-page render path without an account. Return a watermarked one-page preview and a limited download. Prompt the visitor to sign up and save. Rate-limit by IP with the Round 1 LLM and auth limits. Keep SSRF checks on job links.
+  - Files: `src/app/try/page.tsx`, `src/app/api/try/route.ts`, watermark helper, `src/proxy.ts`, upload parsers
+  - Test: unauthenticated try returns a preview; a sixth rapid request from the same IP is limited; a private job URL is rejected; the PDF is watermarked.
+
+- [ ] 3. Pre-seed the demo account
+  - Approach: When the demo user is created or still has an empty profile, save a realistic verified sample profile so demo users can generate immediately. Mark imported facts verified.
+  - Files: `src/lib/auth/users.ts`, `src/app/api/account/demo/route.ts`, profile store, `src/lib/samples.ts`
+  - Test: a fresh demo login has a named, verified profile with experience or projects, and generate no longer fails for a missing name.
+
+- [ ] 4. Quick Start onboarding
+  - Approach: Add `/start` as one screen: upload a resume, paste a JD, generate. Show extracted facts inline for confirm or edit instead of a separate long review. Move GitHub, Notion, Drive, Slack, and LinkedIn export into an optional Import more step. Each connector gets a plain-English read-only scope note and a one-click disconnect.
+  - Files: `src/app/start/page.tsx`, `src/app/sources/page.tsx`, connector disconnect routes, onboarding redirect from empty profiles
+  - Test: Quick Start extracts and verifies facts on one screen; Import more lists read-only notes; disconnect removes the connector token.
+
+- [ ] 5. Student Boost
+  - Approach: If a profile has fewer than 2 experience or project items, ask 3 or 4 short questions about coursework, hackathons, capstone or college projects with metrics, certifications, and leadership. Save only answers the user confirms, marked verified.
+  - Files: `src/lib/student-boost.ts`, `src/app/api/student-boost/route.ts`, Quick Start and profile UI
+  - Test: a thin profile is offered the questions; confirmed answers land on the profile; skipped questions add nothing.
+
+- [ ] 6. Role track at onboarding
+  - Approach: Ask for Tech, Product and Design, Business and Ops, or Student or Fresher. Store the track on the profile. Use it to pick chat prompts, sample profiles, template recommendations, and job source filters.
+  - Files: profile schema, `src/lib/role-track.ts`, `/start`, chat, templates, jobs search
+  - Test: each track returns its own sample, template hint, chat prompt, and job filter.
+
+- [ ] 7. Job sources, location filters, and aggregator badges
+  - Approach: Expand `PUBLIC_BOARDS` to 100 or more Greenhouse, Lever, and Ashby boards that currently return jobs. Include India companies only when a public board exists and returns openings, plus global remote and non-tech boards. Add India city and remote filters. Show a clear badge when Adzuna or JSearch keys are off. Do not scrape Naukri, Internshala, or LinkedIn.
+  - Files: `src/lib/jobs/boards.ts`, `src/lib/jobs/search.ts`, `src/app/jobs/page.tsx`, `src/app/api/jobs/route.ts`
+  - Test: board list length is at least 100; India and remote filters work; missing aggregator keys surface a badge; blocked hosts stay blocked.
+
+- [ ] 8. Unified fit score
+  - Approach: One `scoreFit` function used by `/fit`, generate, jobs, and chat. Match on word boundaries. Whitelist short skills such as Go, C, R, AI, ML, and SQL. Multi-word requirements match on majority token overlap. Return a breakdown like "6 of 8 must-have skills matched" with matched and missing lists. Fix demo JD analysis so a long first line does not become the whole title.
+  - Files: `src/lib/fit-score.ts`, `src/lib/fit-gaps.ts`, `src/lib/mock-llm.ts`, fit/generate/jobs/chat callers
+  - Test: Go and C match as whole words; "machine learning" needs majority overlap; the breakdown counts must-haves; a one-paragraph JD yields a short title.
+
+- [ ] 9. Click a gap to fill it
+  - Approach: Clicking a missing skill opens one question about real experience. A confirmed answer updates the profile and re-scores. If the user has none, mark it as a true gap and suggest a learning resource. Never invent the skill.
+  - Files: `src/app/api/gaps/route.ts`, fit UI on `/new` and jobs, profile store
+  - Test: a confirmed skill is added and the score rises; "I have none" records a true gap and returns a resource; an empty answer does not add a claim.
+
+- [ ] 10. Inline fact-locked bullet coach
+  - Approach: In the resume viewer, click a bullet to add a metric, tighten to one line, align to the JD, or rephrase. Check every suggestion against profile facts and the AI-style lint. The user accepts or rejects it. Rejected suggestions leave the bullet unchanged.
+  - Files: `src/lib/bullet-coach.ts`, `src/app/api/resumes/[id]/coach/route.ts`, `src/app/r/[id]/page.tsx`
+  - Test: a coached bullet that invents a metric is rejected; a fact-safe tighten can be accepted; reject keeps the original text.
+
+- [ ] 11. A4 or US Letter
+  - Approach: Add a paper-size toggle. Auto-detect US Letter from a US job location and A4 otherwise. Pass the size into Typst and the one-page check.
+  - Files: `templates/resume.typ`, `src/lib/typst-render.ts`, `src/lib/fit.ts`, generate and resume viewer, paper helper
+  - Test: a US location selects Letter; an India location selects A4; render and the one-page check use the chosen size.
+
+- [ ] 12. Streaming generate progress
+  - Approach: Stream steps on `/new` and generate: Reading job, Picking your best projects, Writing, Checking facts, Fitting to one page, Rendering, with time estimates. Keep form state on errors. Show friendly retry and recovery options.
+  - Files: `src/app/api/generate/route.ts`, `src/lib/pipeline/run.ts`, `src/app/new/page.tsx`, start and chat generate flows
+  - Test: the stream emits the six steps in order; a failed generate keeps the JD text and offers retry.
+
+- [ ] 13. Six-second recruiter scan
+  - Approach: Score whether the top third of page 1 shows the target role, the strongest matching skills, and concrete proof. Return a score and specific fixes.
+  - Files: `src/lib/recruiter-scan.ts`, resume viewer, generate result
+  - Test: a resume whose header names the role, matching skills, and a metric scores higher than a vague header; fixes name the missing piece.
+
+- [ ] 14. Outcome feedback loop
+  - Approach: In the tracker, record callback, interview, offer, rejected, or no reply. Show which templates and resume versions earn callbacks. Offer a 7-day follow-up email draft the user copies and sends themselves. Do not send mail.
+  - Files: `src/lib/applications.ts`, migration for outcome, `src/app/applications/page.tsx`, follow-up draft helper
+  - Test: outcomes persist; callback stats group by template and version; the draft is returned and no send API is called.
+
+- [ ] 15. Mobile navigation and tracker
+  - Approach: Bottom nav focuses on Chat, Jobs, Resumes, and Tracker. Tracker on small screens uses a list and tap-to-move instead of drag. Resume preview supports pinch zoom. Tap targets stay large.
+  - Files: `src/components/app-shell.tsx`, `src/app/applications/page.tsx`, `src/app/r/[id]/page.tsx`, CSS
+  - Test: mobile nav lists the four destinations; tracker exposes move buttons; preview markup includes zoom controls.
+
+- [ ] 16. Empty states, skeletons, hints, and accessibility
+  - Approach: Add empty states, skeletons, and first-run hints on every main page. Keyboard navigation, visible focus rings, aria labels, and contrast meet the existing LinkedIn-style UI.
+  - Files: main pages, `src/app/globals.css`, shared empty and skeleton components
+  - Test: main pages include empty or hint copy; interactive controls have labels; focus styles exist; contrast helper still meets 4.5:1.
+
+## Done when
+
+`npm test`, `npm run lint` with 0 warnings, `npx tsc --noEmit`, `npm run build`, and `npm audit --omit=dev` are green. Main flows are checked in light and dark mode on desktop and mobile widths. Work is pushed to Origin, and to GitHub `main` from the Windows PC when that machine is online.
