@@ -223,3 +223,75 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
 ## Done when
 
 `npm test`, `npm run lint` with 0 warnings, `npx tsc --noEmit`, `npm run build`, and `npm audit --omit=dev` are green. Main flows are checked in light and dark mode on desktop and mobile widths. Work is pushed to Origin, and to GitHub `main` from the Windows PC when that machine is online.
+
+# Round 3: Generation pipeline and evaluation
+
+Baseline: `505fe9c`. Do these items in order. Tick an item only after its code, tests, and commit. Keep copy human. Do not use em dashes.
+
+## Pipeline
+
+- [ ] 1. Plan, then write
+  - Approach: Before any writing, pick the 3 or 4 real roles and projects that best match the job, with a reason for each. Show that plan on `/new` and Quick Start. The user can swap an item for another profile item. Generate uses the confirmed selection.
+  - Files: `src/lib/pipeline/plan.ts`, `src/lib/pipeline/types.ts`, `src/app/api/plan/route.ts`, `src/app/new/page.tsx`, `src/app/start/page.tsx`, generate route
+  - Test: the plan returns 3 or 4 items with reasons; a swapped id is kept; writing does not start until the plan exists.
+
+- [ ] 2. JD vocabulary mirroring
+  - Approach: Where the profile already supports a skill or tool, rewrite the matching bullet or skill label to the job description's exact term. Never insert a term the profile does not support.
+  - Files: `src/lib/pipeline/mirror.ts`, pipeline run, mock tailor
+  - Test: a supported synonym becomes the JD term; an unsupported JD term is not added.
+
+- [ ] 3. Per-bullet provenance
+  - Approach: Every bullet, summary line, and skill carries source fact ids. The fabrication check covers tech and tool names inside bullets and the summary. Unsupported claims are repaired or dropped. The resume viewer shows the source on hover.
+  - Files: `src/lib/schema.ts`, `src/lib/fabrication.ts`, `src/lib/pipeline/gates.ts`, mock tailor, `src/app/r/[id]/page.tsx`
+  - Test: a bullet that names an unsupported tool fails; repair drops or rewrites it; hover markup includes the source id.
+
+- [ ] 4. Priority-based page fitting
+  - Approach: When the page overflows, drop the lowest-relevance bullets and sections first, then tighten wording, and change font size or margins only within the template safe limits. The loop always stops.
+  - Files: `src/lib/fit.ts`, `src/lib/typst-render.ts`, template catalog
+  - Test: an overflowing resume drops a low-relevance bullet before shrinking type; the loop ends within the guard; body size stays at or above the minimum.
+
+- [ ] 5. Per-user caching
+  - Approach: Cache parsed profile, JD analysis, and embeddings per user, keyed by content hash. Regenerating the same inputs reuses the cache. Static Anthropic system prompts keep prompt caching.
+  - Files: `src/lib/pipeline/cache.ts`, migration, llm analyze and parse callers, provider
+  - Test: the same JD hash returns the cached analysis; a changed JD misses; Anthropic requests still mark the system prompt cacheable.
+
+## Evaluation
+
+- [ ] 6. Golden eval set
+  - Approach: Store 50 realistic profile and JD pairs in `/evals`, covering student or fresher, mid-level, senior, marketing, finance, ops, design, career switchers, and India and US jobs. Add `npm run eval` that runs the full pipeline in demo mode and with real keys.
+  - Files: `evals/golden.json`, `evals/run.ts`, `package.json`
+  - Test: the set has 50 pairs and the required role mix; `npm run eval` completes in demo mode.
+
+- [ ] 7. Scorecard and CI
+  - Approach: Score factual grounding, must-have coverage, keyword coverage, measurable results, readability, one page, AI-style lint, ATS parse, and the six-second scan. Write a JSON report and an HTML summary, and keep a history. Run the mock eval in GitHub Actions and fail below thresholds.
+  - Files: `evals/scorecard.ts`, `evals/thresholds.json`, `.github/workflows/eval.yml`
+  - Test: a grounded one-page resume scores above the thresholds; a fabricated claim fails grounding; the workflow file runs `npm run eval`.
+
+- [ ] 8. Cross-model judge
+  - Approach: Optional second judge uses OpenAI or Groq when those keys are set, otherwise a different Claude model with a strict rubric. Demo mode uses a deterministic rubric grade.
+  - Files: `src/lib/pipeline/cross-judge.ts`, eval runner
+  - Test: demo judge returns rubric scores; the judge model differs from the writer when a second provider is configured.
+
+- [ ] 9. Real ATS parsing check
+  - Approach: Extract PDF text and parse name, email, phone, titles, dates, and skills with a structured parser. Fail the check when a required field does not come out.
+  - Files: `src/lib/pipeline/ats-structured.ts`, gates, eval scorecard
+  - Test: a rendered sample PDF yields the name, email, phone, a title, a date, and a skill.
+
+- [ ] 10. Human-likeness checks
+  - Approach: Flag repeated sentence structures, overused verbs, bullets that start with the same word, buzzword density, and uniform bullet lengths. Feed those flags into the repair loop.
+  - Files: `src/lib/human-likeness.ts`, pipeline run, gates
+  - Test: repeated openers and spearheaded or leveraged are flagged; a repaired resume clears the flag.
+
+- [ ] 11. Learn from outcomes
+  - Approach: Use tracker outcomes to weight template and bullet-style choices toward what earned callbacks for that role track. Show a short insight on the resume or templates page.
+  - Files: `src/lib/outcome-learn.ts`, template recommendation, resume viewer
+  - Test: a template with callbacks ranks above one with none for the same track; the insight names the winning template.
+
+- [ ] 12. Telemetry and admin metrics
+  - Approach: Log tokens, stage latency, repair count, gate failures, and final scores for each generation. Show them at `/admin/metrics`, limited to emails in `ADMIN_EMAILS`.
+  - Files: migration, `src/lib/telemetry.ts`, generate route, `src/app/admin/metrics/page.tsx`, `src/app/api/admin/metrics/route.ts`
+  - Test: a generation writes a metrics row; a non-admin gets 403; an admin email can read the page data.
+
+## Done when
+
+`npm test`, `npm run lint` with 0 warnings, `npx tsc --noEmit`, `npm run build`, `npm audit --omit=dev`, and `npm run eval` are green. README explains the pipeline and how to run evals. Work is pushed to Origin, and to GitHub `main` from the Windows PC when that machine is online.
