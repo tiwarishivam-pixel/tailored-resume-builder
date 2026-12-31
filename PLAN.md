@@ -145,7 +145,7 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
   - Files: `src/app/page.tsx`, `src/app/home/page.tsx`, `src/proxy.ts`, `src/components/app-shell.tsx`, `src/app/signin/2fa/page.tsx`, landing styles
   - Test: `/` is public; the landing copy includes the hero, steps, templates, privacy, FAQ, and sign-up CTA; the old dashboard lives at `/home`.
 
-- [ ] 2. 60-second try-it-free sandbox
+- [x] 2. 60-second try-it-free sandbox
   - Approach: Add public `/try`. Accept a PDF or DOCX upload, or pasted resume text, plus a JD or job link. Run the existing parse, tailor, and one-page render path without an account. Return a watermarked one-page preview and a limited download. Prompt the visitor to sign up and save. Rate-limit by IP with the Round 1 LLM and auth limits. Keep SSRF checks on job links.
   - Files: `src/app/try/page.tsx`, `src/app/api/try/route.ts`, watermark helper, `src/proxy.ts`, upload parsers
   - Test: unauthenticated try returns a preview; a sixth rapid request from the same IP is limited; a private job URL is rejected; the PDF is watermarked.
