@@ -1,7 +1,7 @@
 import { sql } from "./db";
 import { getGenerationProfile } from "./ingest/store";
 import { listResumes } from "./store";
-import type { Profile } from "./schema";
+import type { Profile, TailoredResume } from "./schema";
 
 export type PublicVisibility = "public" | "unlisted" | "private";
 
@@ -65,10 +65,55 @@ export function filterProfile(profile: Profile, fields: Record<string, boolean>)
     projects: fields.projects ? profile.projects : [],
     education: fields.education ? profile.education : [],
     skills: fields.skills ? profile.skills : [],
-    achievements: profile.achievements,
-    certifications: profile.certifications,
-    extras: profile.extras,
+    achievements: fields.achievements === false ? [] : profile.achievements,
+    certifications: fields.certifications === false ? [] : profile.certifications,
+    extras: fields.extras === false ? [] : profile.extras,
   };
+}
+
+function redactContact<T extends { email?: string; phone?: string }>(contact: T, fields: Record<string, boolean>): T {
+  return {
+    ...contact,
+    email: fields.email ? contact.email : "",
+    phone: fields.phone ? contact.phone : "",
+  };
+}
+
+export function filterTailored(resume: TailoredResume, fields: Record<string, boolean>): TailoredResume {
+  return {
+    ...resume,
+    contact: redactContact(resume.contact, fields),
+    summary: fields.summary ? resume.summary : "",
+    summarySource: fields.summary ? resume.summarySource : "",
+    experience: fields.experience ? resume.experience : [],
+    projects: fields.projects ? resume.projects : [],
+    education: fields.education ? resume.education : [],
+    skills: fields.skills ? resume.skills : [],
+    achievements: fields.achievements === false ? [] : resume.achievements,
+    certifications: fields.certifications === false ? [] : resume.certifications,
+    extras: fields.extras === false ? [] : resume.extras,
+  };
+}
+
+function stripHiddenValues(value: unknown, hidden: string[], hideEmail: boolean, hidePhone: boolean): unknown {
+  if (Array.isArray(value)) return value.map((item) => stripHiddenValues(item, hidden, hideEmail, hidePhone));
+  if (!value || typeof value !== "object") {
+    if (typeof value === "string" && hidden.some((secret) => secret && value.includes(secret))) return "";
+    return value;
+  }
+  const next: Record<string, unknown> = {};
+  for (const [nestedKey, nested] of Object.entries(value)) {
+    if (nestedKey === "email" && hideEmail) {
+      next[nestedKey] = "";
+      continue;
+    }
+    if (nestedKey === "phone" && hidePhone) {
+      next[nestedKey] = "";
+      continue;
+    }
+    next[nestedKey] = stripHiddenValues(nested, hidden, hideEmail, hidePhone);
+  }
+  return next;
 }
 
 export async function loadPublicProfile(username: string, viewerSub?: string) {
@@ -82,13 +127,26 @@ export async function loadPublicProfile(username: string, viewerSub?: string) {
   const fields = { ...DEFAULT_FIELDS, ...(row.field_visibility ?? {}) };
   const profile = await getGenerationProfile(row.owner_sub);
   const resumes = fields.resume ? await listResumes(row.owner_sub) : [];
-  return {
+  const original = resumes[0]?.tailored as TailoredResume | undefined;
+  const hidden = [
+    fields.email ? "" : profile.contact.email,
+    fields.phone ? "" : profile.contact.phone,
+    fields.email ? "" : original?.contact?.email ?? "",
+    fields.phone ? "" : original?.contact?.phone ?? "",
+  ].filter(Boolean);
+  const payload = {
     username,
     visibility: row.visibility,
     contactEmail: row.contact_email || (fields.email ? profile.contact.email : ""),
     profile: filterProfile(profile, fields),
     resume: resumes[0]
-      ? { id: resumes[0].id, title: resumes[0].title, company: resumes[0].company, tailored: resumes[0].tailored }
+      ? {
+          id: resumes[0].id,
+          title: resumes[0].title,
+          company: resumes[0].company,
+          tailored: original ? filterTailored(original, fields) : null,
+        }
       : null,
   };
+  return stripHiddenValues(payload, hidden, !fields.email, !fields.phone);
 }

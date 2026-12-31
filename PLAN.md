@@ -26,7 +26,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
 
 ## High
 
-- [ ] 5. Strip hidden contact data from public resume payloads
+- [x] 5. Strip hidden contact data from public resume payloads
   - Approach: Apply field visibility to `resume.tailored.contact` and any nested email/phone copies. Confirmed live leak of private email and phone.
   - Files: `src/lib/public-profile.ts`
   - Test: regression that a public profile with email and phone hidden does not contain those values anywhere in the JSON.

@@ -7,6 +7,8 @@ import { POST as oauthPost } from "../src/app/api/account/oauth/route";
 import { POST as fitPost } from "../src/app/api/fit/route";
 import { LLM_LIMIT_MESSAGE } from "../src/lib/llm/quota";
 import { saveProfile } from "../src/lib/store";
+import { loadPublicProfile, savePublicSettings } from "../src/lib/public-profile";
+import { sql } from "../src/lib/db";
 import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
@@ -203,5 +205,55 @@ describe("LLM quotas", () => {
       new Request("http://localhost:3000/api/fit", { method: "POST", headers, body: JSON.stringify(body) }),
     );
     expect(second.status).toBe(429);
+  });
+});
+
+describe("public profile contact leak", () => {
+  it("does not return hidden email or phone from nested resume contact data", async () => {
+    const user = await createUser({
+      name: "Ananya Sharma",
+      email: "ananya.sharma@email.com",
+      emailVerified: true,
+    });
+    await saveProfile(user.id, SAMPLE_PROFILES.fresher.profile);
+    await savePublicSettings(user.id, {
+      username: "ananya-private",
+      visibility: "public",
+      fieldVisibility: { email: false, phone: false, resume: true, summary: true, experience: true, projects: true, education: true, skills: true },
+      contactEmail: "",
+    });
+    await sql(
+      `insert into resumes (
+        id, owner_sub, title, company, job_url, jd_text, tailored, template_id, section_order, hidden_sections
+      ) values ($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9::jsonb,$10::jsonb)`,
+      [
+        "r_public_leak",
+        user.id,
+        "Tailored resume",
+        "Paylane",
+        "",
+        "Software engineer role",
+        JSON.stringify({
+          contact: SAMPLE_PROFILES.fresher.profile.contact,
+          summary: "Summary",
+          summarySource: "profile",
+          education: [],
+          experience: [],
+          projects: [],
+          skills: [],
+          achievements: [],
+          certifications: [],
+          extras: [],
+        }),
+        "classic",
+        JSON.stringify(["summary"]),
+        JSON.stringify([]),
+      ],
+    );
+    const payload = await loadPublicProfile("ananya-private");
+    const serialized = JSON.stringify(payload);
+    expect(serialized).not.toContain("ananya.sharma@email.com");
+    expect(serialized).not.toContain("+91 98765 43210");
+    expect(serialized).not.toContain("98765 43210");
   });
 });
