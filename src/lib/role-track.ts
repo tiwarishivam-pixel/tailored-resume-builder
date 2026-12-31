@@ -12,6 +12,10 @@ export function parseRoleTrack(value: unknown): RoleTrack {
   return ROLE_TRACKS.includes(value as RoleTrack) ? (value as RoleTrack) : "tech";
 }
 
+export function optionalRoleTrack(value: unknown): RoleTrack | null {
+  return ROLE_TRACKS.includes(value as RoleTrack) ? (value as RoleTrack) : null;
+}
+
 export function trackSampleKey(track: RoleTrack): "fresher" | "experienced" | "marketing" {
   if (track === "business") return "marketing";
   if (track === "student") return "fresher";

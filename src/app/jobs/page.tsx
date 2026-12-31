@@ -28,6 +28,9 @@ export default function JobsPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [askApply, setAskApply] = useState(false);
+  const [aggregators, setAggregators] = useState({ adzuna: false, jsearch: false });
+  const [boardCount, setBoardCount] = useState(0);
+  const cities = ["Mumbai", "Bengaluru", "Hyderabad", "Pune", "Delhi", "Chennai", "Remote India"];
 
   async function search() {
     setLoading(true);
@@ -46,6 +49,8 @@ export default function JobsPage() {
     const next = (data.jobs ?? []) as Job[];
     setJobs(next);
     setSelectedId(next[0]?.id ?? "");
+    setAggregators(data.aggregators ?? { adzuna: false, jsearch: false });
+    setBoardCount(data.boardCount ?? 0);
   }
 
   useEffect(() => {
@@ -66,6 +71,8 @@ export default function JobsPage() {
         const next = (data.jobs ?? []) as Job[];
         setJobs(next);
         setSelectedId(next[0]?.id ?? "");
+        setAggregators(data.aggregators ?? { adzuna: false, jsearch: false });
+        setBoardCount(data.boardCount ?? 0);
       })
       .catch(() => {
         if (!cancelled) {
@@ -102,7 +109,18 @@ export default function JobsPage() {
     <div className="space-y-3">
       <section className="os-card p-4">
         <h1 className="text-xl font-semibold">Jobs</h1>
-        <p className="mt-1 text-sm text-muted">Public boards only. Ranked against your stored profile.</p>
+        <p className="mt-1 text-sm text-muted">
+          {boardCount || "Public"} Greenhouse, Lever, and Ashby boards. Ranked against your stored profile. Naukri, Internshala, and LinkedIn are not scraped.
+        </p>
+        {!aggregators.adzuna || !aggregators.jsearch ? (
+          <p className="mt-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
+            {!aggregators.adzuna && !aggregators.jsearch
+              ? "Adzuna and JSearch keys are off. Results come from public boards only."
+              : !aggregators.adzuna
+                ? "Adzuna key is off."
+                : "JSearch key is off."}
+          </p>
+        ) : null}
         <form
           className="mt-3 grid gap-2 md:grid-cols-2"
           onSubmit={(event) => {
@@ -120,6 +138,21 @@ export default function JobsPage() {
             <input type="checkbox" checked={fresher} onChange={(e) => setFresher(e.target.checked)} />
             Fresher or intern
           </label>
+          <div className="flex flex-wrap gap-2 md:col-span-2">
+            {cities.map((city) => (
+              <button
+                key={city}
+                type="button"
+                className={location === city ? "os-btn" : "os-btn-secondary"}
+                onClick={() => {
+                  setLocation(city);
+                  if (city === "Remote India") setRemote(true);
+                }}
+              >
+                {city}
+              </button>
+            ))}
+          </div>
           <button className="os-btn w-fit md:col-span-2" type="submit">
             Search jobs
           </button>

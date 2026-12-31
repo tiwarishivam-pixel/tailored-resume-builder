@@ -26,6 +26,9 @@ import { trackChatPrompt, trackJobRole, trackSampleKey, trackTemplateId } from "
 import { mockRecommendTemplate } from "../src/lib/mock-llm";
 import { mockAnalyzeJd } from "../src/lib/mock-llm";
 import { templateIds } from "../src/lib/templates/catalog";
+import { aggregatorStatus, PUBLIC_BOARDS } from "../src/lib/jobs/boards";
+import { searchJobs } from "../src/lib/jobs/search";
+import { isBlockedSearchHost } from "../src/lib/jobs/blocked";
 
 describe("round 2 landing", () => {
   it("keeps the marketing page public without opening the signed-in app", () => {
@@ -291,5 +294,42 @@ describe("round 2 role track", () => {
       templateIds(),
     );
     expect(recommended.templateId).toBe("business-impact");
+  });
+});
+
+describe("round 2 job sources", () => {
+  it("lists 100 or more public boards and filters India cities", async () => {
+    expect(PUBLIC_BOARDS.length).toBeGreaterThanOrEqual(100);
+    expect(PUBLIC_BOARDS.some((board) => board.company === "Razorpay")).toBe(true);
+    expect(PUBLIC_BOARDS.some((board) => board.company === "Groww")).toBe(true);
+    expect(PUBLIC_BOARDS.some((board) => board.company === "CRED")).toBe(true);
+    expect(PUBLIC_BOARDS.some((board) => board.company === "Meesho")).toBe(true);
+    const mumbai = await searchJobs({ location: "Mumbai" });
+    expect(mumbai.jobs.every((job) => `${job.location} ${job.description}`.toLowerCase().includes("mumbai") || job.remote)).toBe(true);
+    const remote = await searchJobs({ remote: true });
+    expect(remote.jobs.every((job) => job.remote)).toBe(true);
+    expect(mumbai.boardCount).toBeGreaterThanOrEqual(100);
+    expect(isBlockedSearchHost("https://www.naukri.com/job")).toBe(true);
+    expect(isBlockedSearchHost("https://internshala.com/job")).toBe(true);
+    expect(isBlockedSearchHost("https://www.linkedin.com/jobs")).toBe(true);
+  });
+
+  it("reports when aggregator keys are off", () => {
+    const previousAdzuna = process.env.ADZUNA_APP_ID;
+    const previousKey = process.env.ADZUNA_APP_KEY;
+    const previousJsearch = process.env.JSEARCH_API_KEY;
+    delete process.env.ADZUNA_APP_ID;
+    delete process.env.ADZUNA_APP_KEY;
+    delete process.env.JSEARCH_API_KEY;
+    expect(aggregatorStatus()).toEqual({ adzuna: false, jsearch: false });
+    if (previousAdzuna === undefined) delete process.env.ADZUNA_APP_ID;
+    else process.env.ADZUNA_APP_ID = previousAdzuna;
+    if (previousKey === undefined) delete process.env.ADZUNA_APP_KEY;
+    else process.env.ADZUNA_APP_KEY = previousKey;
+    if (previousJsearch === undefined) delete process.env.JSEARCH_API_KEY;
+    else process.env.JSEARCH_API_KEY = previousJsearch;
+    const page = readFileSync("src/app/jobs/page.tsx", "utf8");
+    expect(page).toContain("Adzuna");
+    expect(page).toContain("Remote India");
   });
 });

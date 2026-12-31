@@ -180,10 +180,10 @@ export async function executeTool(
       if (session.state.lastJob.remote) filters.remote = true;
     }
     const { getPrefs } = await import("../prefs");
-    const { parseRoleTrack, trackIsFresher, trackJobRole } = await import("../role-track");
-    const track = parseRoleTrack((await getPrefs(session.owner)).roleTrack);
-    if (!filters.role) filters.role = trackJobRole(track);
-    if (trackIsFresher(track)) filters.fresher = true;
+    const { optionalRoleTrack, trackIsFresher, trackJobRole } = await import("../role-track");
+    const track = optionalRoleTrack((await getPrefs(session.owner)).roleTrack);
+    if (track && !filters.role) filters.role = trackJobRole(track);
+    if (track && trackIsFresher(track)) filters.fresher = true;
     const found = await searchJobs(filters);
     session.state.filters = filters;
     session.state.jobs = rankJobs(session.profile, found.jobs, filters);

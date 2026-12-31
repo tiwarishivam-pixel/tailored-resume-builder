@@ -1,5 +1,5 @@
 import { llmMode } from "../llm";
-import { PUBLIC_BOARDS, type BoardRef } from "./boards";
+import { aggregatorStatus, PUBLIC_BOARDS, type BoardRef } from "./boards";
 import { isBlockedSearchHost } from "./blocked";
 import { MOCK_JOBS } from "./mock";
 import { htmlToText, looksFresher, looksRemote, parseSalaryMin } from "./text";
@@ -21,8 +21,12 @@ function matchesFilters(job: JobPosting, filters: JobFilters): boolean {
   }
   if (filters.location) {
     const location = filters.location.toLowerCase();
-    const inLocation = job.location.toLowerCase().includes(location) || haystack.includes(location);
-    if (!inLocation && !(filters.remote && job.remote)) return false;
+    if (location === "remote india") {
+      if (!job.remote && !/india|remote/.test(job.location.toLowerCase())) return false;
+    } else {
+      const inLocation = job.location.toLowerCase().includes(location) || haystack.includes(location);
+      if (!inLocation && !(filters.remote && job.remote)) return false;
+    }
   }
   if (filters.remote && !job.remote) return false;
   if (filters.fresher && !job.fresher) return false;
@@ -224,25 +228,42 @@ async function fetchJSearch(filters: JobFilters): Promise<JobPosting[]> {
   }
 }
 
+async function fetchBoards(): Promise<JobPosting[]> {
+  const jobs: JobPosting[] = [];
+  const size = 12;
+  for (let index = 0; index < PUBLIC_BOARDS.length; index += size) {
+    const batch = PUBLIC_BOARDS.slice(index, index + size);
+    const results = await Promise.allSettled(batch.map((board) => fetchBoard(board)));
+    for (const result of results) {
+      if (result.status === "fulfilled") jobs.push(...result.value);
+    }
+  }
+  return jobs;
+}
+
 export async function searchJobs(filters: JobFilters = {}): Promise<{
   mode: "demo" | "live";
   sources: string[];
   jobs: JobPosting[];
+  aggregators: { adzuna: boolean; jsearch: boolean };
+  boardCount: number;
 }> {
+  const aggregators = aggregatorStatus();
   if (jobSearchMode() === "demo") {
     return {
       mode: "demo",
       sources: ["demo"],
       jobs: MOCK_JOBS.filter((job) => matchesFilters(job, filters)),
+      aggregators,
+      boardCount: PUBLIC_BOARDS.length,
     };
   }
 
-  const boardResults = await Promise.allSettled(PUBLIC_BOARDS.map((board) => fetchBoard(board)));
-  const jobs = boardResults.flatMap((result) => (result.status === "fulfilled" ? result.value : []));
+  const jobs = await fetchBoards();
   const sources = new Set(jobs.map((job) => job.source));
 
-  const aggregators = await Promise.allSettled([fetchAdzuna(filters), fetchJSearch(filters)]);
-  for (const result of aggregators) {
+  const aggregatorResults = await Promise.allSettled([fetchAdzuna(filters), fetchJSearch(filters)]);
+  for (const result of aggregatorResults) {
     if (result.status !== "fulfilled") continue;
     for (const job of result.value) {
       jobs.push(job);
@@ -251,5 +272,5 @@ export async function searchJobs(filters: JobFilters = {}): Promise<{
   }
 
   const filtered = jobs.filter((job) => matchesFilters(job, filters) && !isBlockedSearchHost(job.url));
-  return { mode: "live", sources: [...sources], jobs: filtered.slice(0, 40) };
+  return { mode: "live", sources: [...sources], jobs: filtered.slice(0, 40), aggregators, boardCount: PUBLIC_BOARDS.length };
 }

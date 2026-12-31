@@ -170,7 +170,7 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
   - Files: profile schema, `src/lib/role-track.ts`, `/start`, chat, templates, jobs search
   - Test: each track returns its own sample, template hint, chat prompt, and job filter.
 
-- [ ] 7. Job sources, location filters, and aggregator badges
+- [x] 7. Job sources, location filters, and aggregator badges
   - Approach: Expand `PUBLIC_BOARDS` to 100 or more Greenhouse, Lever, and Ashby boards that currently return jobs. Include India companies only when a public board exists and returns openings, plus global remote and non-tech boards. Add India city and remote filters. Show a clear badge when Adzuna or JSearch keys are off. Do not scrape Naukri, Internshala, or LinkedIn.
   - Files: `src/lib/jobs/boards.ts`, `src/lib/jobs/search.ts`, `src/app/jobs/page.tsx`, `src/app/api/jobs/route.ts`
   - Test: board list length is at least 100; India and remote filters work; missing aggregator keys surface a badge; blocked hosts stay blocked.
