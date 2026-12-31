@@ -10,6 +10,7 @@ import { mockTailor } from "../src/lib/mock-llm";
 import { checkFabrication, repairProvenance } from "../src/lib/fabrication";
 import { fitOnePage } from "../src/lib/fit";
 import { conservativeResume } from "../src/lib/pipeline/conservative";
+import { cacheStats, contentHash, resetCacheStats, runWithCacheOwner } from "../src/lib/pipeline/cache";
 
 describe("round 3 plan then write", () => {
   it("picks 3 or 4 real items with a reason before writing", async () => {
@@ -109,6 +110,26 @@ describe("round 3 page fitting", () => {
     expect(fit.render.style.bodySize).toBeGreaterThanOrEqual(9.5);
   });
 });
+
+describe("round 3 cache", () => {
+  it("reuses a JD analysis for the same user and content hash", async () => {
+    resetCacheStats();
+    const jd = SAMPLE_JDS.fresher.text;
+    await runWithCacheOwner("user-a", async () => {
+      await analyzeJobDescription(jd);
+      await analyzeJobDescription(jd);
+    });
+    expect(cacheStats().hits).toBeGreaterThan(0);
+    expect(contentHash(jd)).toHaveLength(64);
+    await runWithCacheOwner("user-b", async () => {
+      resetCacheStats();
+      await analyzeJobDescription(jd);
+    });
+    expect(cacheStats().misses).toBeGreaterThan(0);
+    expect(readFileSync("src/lib/llm/provider.ts", "utf8")).toContain('cache_control: { type: "ephemeral" }');
+  });
+});
+
 
 
 

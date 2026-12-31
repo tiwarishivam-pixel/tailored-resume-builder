@@ -250,7 +250,7 @@ Baseline: `505fe9c`. Do these items in order. Tick an item only after its code, 
   - Files: `src/lib/fit.ts`, `src/lib/typst-render.ts`, template catalog
   - Test: an overflowing resume drops a low-relevance bullet before shrinking type; the loop ends within the guard; body size stays at or above the minimum.
 
-- [ ] 5. Per-user caching
+- [x] 5. Per-user caching
   - Approach: Cache parsed profile, JD analysis, and embeddings per user, keyed by content hash. Regenerating the same inputs reuses the cache. Static Anthropic system prompts keep prompt caching.
   - Files: `src/lib/pipeline/cache.ts`, migration, llm analyze and parse callers, provider
   - Test: the same JD hash returns the cached analysis; a changed JD misses; Anthropic requests still mark the system prompt cacheable.

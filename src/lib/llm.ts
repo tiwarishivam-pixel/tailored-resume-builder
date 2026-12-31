@@ -13,6 +13,7 @@ import { mockAnalyzeJd, mockCoverLetter, mockParseResume, mockRecommendTemplate,
 import { STYLE_PROMPT } from "./ai-tell-config";
 import type { AiTellIssue } from "./ai-tell";
 import { completeJson, llmMode } from "./llm/provider";
+import { cachedEmbedding, readCache, writeCache } from "./pipeline/cache";
 import { UNTRUSTED_RULES, withUntrustedRules, wrapUntrusted } from "./llm/untrusted";
 
 export { llmMode, activeProvider } from "./llm/provider";
@@ -63,23 +64,37 @@ The letter may use first person. Keep it plain and specific.
 Return JSON: {"letter": "..."}.`;
 
 export async function parseResumeText(text: string): Promise<Profile> {
-  if (llmMode() === "demo") return mockParseResume(text);
-  return completeJson({
-    schema: profileSchema,
-    system: withUntrustedRules(PARSE_SYSTEM),
-    user: `Schema keys: contact, summary, education, experience, projects, skills, achievements, certifications, extras.\n\n${wrapUntrusted("Imported resume or connector text:", text.slice(0, 20000))}`,
-    stage: "extract",
-  });
+  const cached = await readCache<Profile>("profile", text);
+  if (cached) return cached;
+  const profile =
+    llmMode() === "demo"
+      ? mockParseResume(text)
+      : await completeJson({
+          schema: profileSchema,
+          system: withUntrustedRules(PARSE_SYSTEM),
+          user: `Schema keys: contact, summary, education, experience, projects, skills, achievements, certifications, extras.\n\n${wrapUntrusted("Imported resume or connector text:", text.slice(0, 20000))}`,
+          stage: "extract",
+        });
+  await writeCache("profile", text, profile);
+  await cachedEmbedding(text);
+  return profile;
 }
 
 export async function analyzeJobDescription(text: string): Promise<JdAnalysis> {
-  if (llmMode() === "demo") return mockAnalyzeJd(text);
-  return completeJson({
-    schema: jdAnalysisSchema,
-    system: withUntrustedRules(JD_SYSTEM),
-    user: wrapUntrusted("Job description:", text.slice(0, 20000)),
-    stage: "jd",
-  });
+  const cached = await readCache<JdAnalysis>("jd", text);
+  if (cached) return cached;
+  const analysis =
+    llmMode() === "demo"
+      ? mockAnalyzeJd(text)
+      : await completeJson({
+          schema: jdAnalysisSchema,
+          system: withUntrustedRules(JD_SYSTEM),
+          user: wrapUntrusted("Job description:", text.slice(0, 20000)),
+          stage: "jd",
+        });
+  await writeCache("jd", text, analysis);
+  await cachedEmbedding(text);
+  return analysis;
 }
 
 export async function mapEvidenceWithLlm(

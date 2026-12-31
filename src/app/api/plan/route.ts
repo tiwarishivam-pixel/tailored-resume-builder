@@ -6,6 +6,7 @@ import { enforceLlmQuota } from "@/lib/llm/quota";
 import { mapEvidence } from "@/lib/pipeline/evidence";
 import { validateJobDescription } from "@/lib/pipeline/jd-guard";
 import { planResume } from "@/lib/pipeline/plan";
+import { runWithCacheOwner } from "@/lib/pipeline/cache";
 import { z } from "zod";
 
 export const maxDuration = 60;
@@ -21,9 +22,11 @@ export async function POST(request: Request) {
   if (!guard.ok) return privateJson({ error: guard.reason }, 400);
   const profile = await getGenerationProfile(viewer.sub);
   if (!profile.contact.fullName) return privateJson({ error: "Save a profile with your name first." }, 400);
-  const analysis = await analyzeJobDescription(parsed.data.jdText);
-  const scoped = filterProfileForJd(profile, analysis);
-  const evidence = await mapEvidence(scoped, analysis);
-  const plan = await planResume(scoped, analysis, evidence);
-  return privateJson({ plan, title: analysis.title });
+  return runWithCacheOwner(viewer.sub, async () => {
+    const analysis = await analyzeJobDescription(parsed.data.jdText);
+    const scoped = filterProfileForJd(profile, analysis);
+    const evidence = await mapEvidence(scoped, analysis);
+    const plan = await planResume(scoped, analysis, evidence);
+    return privateJson({ plan, title: analysis.title });
+  });
 }

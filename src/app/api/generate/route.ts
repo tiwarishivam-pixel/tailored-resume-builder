@@ -9,6 +9,7 @@ import { writeLetter } from "@/lib/letters";
 import { enforceLlmQuota } from "@/lib/llm/quota";
 import { parsePaperSize } from "@/lib/paper";
 import { progressEvent, type GenerateStepId } from "@/lib/generate-progress";
+import { runWithCacheOwner } from "@/lib/pipeline/cache";
 
 export const maxDuration = 60;
 
@@ -34,6 +35,7 @@ async function generateResume(
     return privateJson({ error: "Save a profile with your name first, then verify imported facts." }, 400);
   }
   const jdText = body.jdText?.trim() ?? "";
+  return runWithCacheOwner(viewer.sub, async () => {
   const analysis = await analyzeJobDescription(jdText).catch(() => null);
   const scoped = analysis ? filterProfileForJd(profile, analysis) : profile;
   const paperSize = parsePaperSize(body.paperSize, jdText);
@@ -65,6 +67,7 @@ async function generateResume(
     coverLetter,
     recruiterMessage,
     hiringMessage,
+  });
   });
 }
 
