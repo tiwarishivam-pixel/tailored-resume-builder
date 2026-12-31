@@ -26,6 +26,13 @@ const LINKS = [
   { href: "/profile", label: "Profile", icon: ProfileIcon },
 ];
 
+const MOBILE_LINKS = [
+  { href: "/chat", label: "Chat", icon: ChatIcon },
+  { href: "/jobs", label: "Jobs", icon: JobsIcon },
+  { href: "/history", label: "Resumes", icon: ResumeIcon },
+  { href: "/applications", label: "Tracker", icon: ResumeIcon },
+];
+
 type JobTip = { id: string; title: string; company: string; matchScore: number };
 
 function isActive(pathname: string, href: string) {
@@ -224,18 +231,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           )}
         </div>
 
-        <nav className="fixed inset-x-0 bottom-0 z-30 overflow-x-auto border-t border-line bg-[var(--nav)] md:hidden" aria-label="Mobile">
-          <div className="flex min-w-max">
-            {LINKS.map((link) => {
+        <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-[var(--nav)] md:hidden" aria-label="Mobile">
+          <div className="grid grid-cols-4">
+            {MOBILE_LINKS.map((link) => {
               const active = isActive(pathname, link.href);
               const Icon = link.icon;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`flex min-w-[72px] flex-col items-center px-2 py-2 text-[10px] ${active ? "text-ink" : "text-muted"}`}
+                  className={`flex min-h-12 flex-col items-center justify-center px-2 py-2 text-xs ${active ? "text-ink" : "text-muted"}`}
                 >
-                  <Icon className="h-5 w-5" />
+                  <Icon className="h-6 w-6" />
                   {link.label}
                 </Link>
               );

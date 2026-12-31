@@ -210,7 +210,7 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
   - Files: `src/lib/applications.ts`, migration for outcome, `src/app/applications/page.tsx`, follow-up draft helper
   - Test: outcomes persist; callback stats group by template and version; the draft is returned and no send API is called.
 
-- [ ] 15. Mobile navigation and tracker
+- [x] 15. Mobile navigation and tracker
   - Approach: Bottom nav focuses on Chat, Jobs, Resumes, and Tracker. Tracker on small screens uses a list and tap-to-move instead of drag. Resume preview supports pinch zoom. Tap targets stay large.
   - Files: `src/components/app-shell.tsx`, `src/app/applications/page.tsx`, `src/app/r/[id]/page.tsx`, CSS
   - Test: mobile nav lists the four destinations; tracker exposes move buttons; preview markup includes zoom controls.

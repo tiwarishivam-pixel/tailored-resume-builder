@@ -662,3 +662,20 @@ describe("round 2 outcome feedback", () => {
     expect(readFileSync("src/app/applications/page.tsx", "utf8")).toContain("Copy draft");
   });
 });
+
+describe("round 2 mobile", () => {
+  it("focuses mobile nav on chat, jobs, resumes, and tracker", () => {
+    const shell = readFileSync("src/components/app-shell.tsx", "utf8");
+    expect(shell).toContain('label: "Chat"');
+    expect(shell).toContain("MOBILE_LINKS");
+    expect(shell).toContain('href: "/history", label: "Resumes"');
+    expect(shell).toContain('href: "/applications", label: "Tracker"');
+    const tracker = readFileSync("src/app/applications/page.tsx", "utf8");
+    expect(tracker).toContain("Move to");
+    expect(tracker).toContain("md:hidden");
+    const preview = readFileSync("src/app/r/[id]/page.tsx", "utf8");
+    expect(preview).toContain("Zoom in");
+    expect(preview).toContain("onTouchMove");
+    expect(readFileSync("src/app/globals.css", "utf8")).toContain("min-height: 44px");
+  });
+});

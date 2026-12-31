@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { SectionId, TailoredResume } from "@/lib/schema";
 
 type Gate = { id: string; label: string; ok: boolean; detail: string };
@@ -17,6 +17,8 @@ export default function ResultPage() {
   const [coachSource, setCoachSource] = useState("");
   const [coachSuggestion, setCoachSuggestion] = useState("");
   const [coachNote, setCoachNote] = useState("");
+  const [zoom, setZoom] = useState(1);
+  const pinchStart = useRef({ distance: 0, zoom: 1 });
 
   useEffect(() => {
     let cancelled = false;
@@ -128,8 +130,41 @@ export default function ResultPage() {
             ))}
           </div>
         </section>
-        <div className="os-paper overflow-auto p-3 [&_svg]:h-auto [&_svg]:w-full">
-          {svg ? <div dangerouslySetInnerHTML={{ __html: svg }} /> : <div className="skeleton h-80 w-full" />}
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="os-btn-secondary" onClick={() => setZoom((value) => Math.max(0.8, Number((value - 0.2).toFixed(1))))}>
+            Zoom out
+          </button>
+          <button type="button" className="os-btn-secondary" onClick={() => setZoom((value) => Math.min(2.4, Number((value + 0.2).toFixed(1))))}>
+            Zoom in
+          </button>
+          <button type="button" className="os-btn-secondary" onClick={() => setZoom(1)}>
+            Reset zoom
+          </button>
+        </div>
+        <div
+          className="os-paper overflow-auto p-3 [&_svg]:h-auto [&_svg]:w-full"
+          onTouchStart={(event) => {
+            if (event.touches.length === 2) {
+              const dx = event.touches[0].clientX - event.touches[1].clientX;
+              const dy = event.touches[0].clientY - event.touches[1].clientY;
+              pinchStart.current.distance = Math.hypot(dx, dy);
+              pinchStart.current.zoom = zoom;
+            }
+          }}
+          onTouchMove={(event) => {
+            if (event.touches.length === 2 && pinchStart.current.distance) {
+              const dx = event.touches[0].clientX - event.touches[1].clientX;
+              const dy = event.touches[0].clientY - event.touches[1].clientY;
+              const next = pinchStart.current.zoom * (Math.hypot(dx, dy) / pinchStart.current.distance);
+              setZoom(Math.min(2.4, Math.max(0.8, Number(next.toFixed(2)))));
+            }
+          }}
+        >
+          {svg ? (
+            <div style={{ transform: `scale(${zoom})`, transformOrigin: "top left", width: `${100 / zoom}%` }} dangerouslySetInnerHTML={{ __html: svg }} />
+          ) : (
+            <div className="skeleton h-80 w-full" />
+          )}
         </div>
         <section className="os-card p-4">
           <h2 className="font-semibold">Bullet coach</h2>

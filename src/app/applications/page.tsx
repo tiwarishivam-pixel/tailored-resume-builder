@@ -150,7 +150,37 @@ export default function ApplicationsPage() {
           ))}
         </section>
       ) : null}
-      <div className="grid gap-3 md:grid-cols-5">
+      <div className="space-y-3 md:hidden">
+        {rows.map((row) => (
+          <article key={row.id} className="os-card p-3">
+            <p className="text-sm font-semibold">{row.title}</p>
+            <p className="text-xs text-muted">
+              {row.company} · {row.status}
+            </p>
+            <select
+              className="os-input mt-2"
+              aria-label={`Outcome for ${row.title}`}
+              value={row.outcome}
+              onChange={(event) => void saveOutcome(row, event.target.value)}
+            >
+              <option value="">Record outcome</option>
+              {OUTCOMES.map((outcome) => (
+                <option key={outcome.id} value={outcome.id}>
+                  {outcome.label}
+                </option>
+              ))}
+            </select>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {COLUMNS.filter((status) => status !== row.status).map((status) => (
+                <button key={status} type="button" className="os-btn-secondary" onClick={() => void move(row, status)}>
+                  Move to {status}
+                </button>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="hidden gap-3 md:grid md:grid-cols-5">
         {COLUMNS.map((column) => (
           <section key={column} className="os-card p-3">
             <h2 className="text-sm font-semibold capitalize">{column}</h2>

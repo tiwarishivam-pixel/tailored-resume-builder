@@ -143,6 +143,15 @@ select {
   color: var(--ink);
 }
 
+@media (max-width: 767px) {
+  .os-btn,
+  .os-btn-secondary,
+  .os-input,
+  nav[aria-label="Mobile"] a {
+    min-height: 44px;
+  }
+}
+
 .skeleton {
   position: relative;
   overflow: hidden;
