@@ -61,6 +61,7 @@ export async function POST(request: Request) {
           profile,
           state: thread.state ?? emptyThreadState(),
           persist: true,
+          onProgress: (label: string) => emit({ type: "tool", name: "generate_resume", label, status: "start" }),
         };
         const history = prior.flatMap((item) => {
           const content = item.content as { text?: string };

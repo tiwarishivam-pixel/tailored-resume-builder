@@ -65,6 +65,7 @@ export type AgentSession = {
   profile: Profile;
   state: ThreadState;
   persist: boolean;
+  onProgress?: (label: string) => void;
 };
 
 export type ChatArtifact =

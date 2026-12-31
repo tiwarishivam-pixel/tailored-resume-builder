@@ -40,6 +40,7 @@ import { conservativeResume } from "../src/lib/pipeline/conservative";
 import { detectPaperSize } from "../src/lib/paper";
 import { renderResume } from "../src/lib/typst-render";
 import { fitOnePage } from "../src/lib/fit";
+import { GENERATE_STEPS } from "../src/lib/generate-progress";
 
 describe("round 2 landing", () => {
   it("keeps the marketing page public without opening the signed-in app", () => {
@@ -496,5 +497,49 @@ describe("round 2 paper size", () => {
     expect(letter.pageCount).toBeGreaterThan(0);
     expect(a4.render.pageCount).toBe(1);
     expect(letter.svg).toContain("<svg");
+  });
+});
+
+describe("round 2 generate progress", () => {
+  it("streams the six generate steps in order", async () => {
+    expect(GENERATE_STEPS.map((step) => step.label)).toEqual([
+      "Reading job",
+      "Picking your best projects",
+      "Writing",
+      "Checking facts",
+      "Fitting to one page",
+      "Rendering",
+    ]);
+    const { user, cookie } = await sessionFor("progress@example.com");
+    await saveProfile(user.id, SAMPLE_PROFILES.fresher.profile);
+    const response = await generatePost(
+      new Request("http://localhost:3000/api/generate", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: "text/event-stream",
+          origin: "http://localhost:3000",
+          host: "localhost:3000",
+          cookie,
+          "x-csrf-token": "test-csrf",
+        },
+        body: JSON.stringify({ jdText: SAMPLE_JDS.fresher.text }),
+      }),
+    );
+    expect(response.status).toBe(200);
+    const text = await response.text();
+    const labels = text
+      .split("\n")
+      .filter((line) => line.startsWith("data:"))
+      .map((line) => JSON.parse(line.slice(5)) as { type: string; label?: string; id?: string })
+      .filter((event) => event.type === "progress")
+      .map((event) => event.label);
+    expect(labels).toEqual(GENERATE_STEPS.map((step) => step.label));
+    expect(text).toContain('"type":"done"');
+    const page = readFileSync("src/app/new/page.tsx", "utf8");
+    expect(page).toContain("Try again");
+    expect(page).toContain("Your job description is still here.");
+    expect(readFileSync("src/app/start/page.tsx", "utf8")).toContain("streamGenerate");
+    expect(readFileSync("src/app/jobs/page.tsx", "utf8")).toContain("streamGenerate");
   });
 });

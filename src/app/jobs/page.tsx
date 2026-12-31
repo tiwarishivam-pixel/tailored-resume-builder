@@ -2,6 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { GenerateProgressList } from "@/components/generate-progress";
+import { streamGenerate, type GenerateProgress } from "@/lib/generate-client";
 
 type Job = {
   id: string;
@@ -27,6 +29,7 @@ export default function JobsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState<GenerateProgress[]>([]);
   const [askApply, setAskApply] = useState(false);
   const [aggregators, setAggregators] = useState({ adzuna: false, jsearch: false });
   const [boardCount, setBoardCount] = useState(0);
@@ -91,18 +94,22 @@ export default function JobsPage() {
     if (!selected) return;
     setBusy(true);
     setError("");
-    const res = await fetch("/api/generate", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ jdText: selected.description, jobUrl: selected.url }),
-    });
-    const data = await res.json();
-    setBusy(false);
-    if (!res.ok) {
-      setError(data.error ?? "Could not tailor a resume.");
-      return;
+    setProgress([]);
+    try {
+      const result = await streamGenerate(
+        { jdText: selected.description, jobUrl: selected.url, paperSize: undefined },
+        setProgress,
+      );
+      setBusy(false);
+      if (!result.ok) {
+        setError(`${result.error} The job details are still here.`);
+        return;
+      }
+      router.push(`/r/${result.id}`);
+    } catch {
+      setBusy(false);
+      setError("Could not tailor a resume. The job details are still here.");
     }
-    router.push(`/r/${data.id}`);
   }
 
   return (
@@ -236,6 +243,7 @@ export default function JobsPage() {
                 <button className="os-btn-secondary" type="button" onClick={() => void tailor()} disabled={busy}>
                   {busy ? "Tailoring resume" : "Tailor resume"}
                 </button>
+                <GenerateProgressList steps={progress} />
               </div>
               <p className="mt-2 text-xs text-muted">Apply opens the original job page. You submit the application yourself.</p>
               {askApply ? (

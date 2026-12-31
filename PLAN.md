@@ -195,7 +195,7 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
   - Files: `templates/resume.typ`, `src/lib/typst-render.ts`, `src/lib/fit.ts`, generate and resume viewer, paper helper
   - Test: a US location selects Letter; an India location selects A4; render and the one-page check use the chosen size.
 
-- [ ] 12. Streaming generate progress
+- [x] 12. Streaming generate progress
   - Approach: Stream steps on `/new` and generate: Reading job, Picking your best projects, Writing, Checking facts, Fitting to one page, Rendering, with time estimates. Keep form state on errors. Show friendly retry and recovery options.
   - Files: `src/app/api/generate/route.ts`, `src/lib/pipeline/run.ts`, `src/app/new/page.tsx`, start and chat generate flows
   - Test: the stream emits the six steps in order; a failed generate keeps the JD text and offers retry.

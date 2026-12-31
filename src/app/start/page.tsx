@@ -6,6 +6,8 @@ import { useState } from "react";
 import { PageHeader } from "@/components/page-header";
 import { emptyProfile, type Profile } from "@/lib/schema";
 import { StudentBoost } from "@/components/student-boost";
+import { GenerateProgressList } from "@/components/generate-progress";
+import { streamGenerate, type GenerateProgress } from "@/lib/generate-client";
 
 export default function StartPage() {
   const router = useRouter();
@@ -16,6 +18,7 @@ export default function StartPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState("");
   const [track, setTrack] = useState("tech");
+  const [progress, setProgress] = useState<GenerateProgress[]>([]);
 
   async function saveTrack(next: string) {
     setTrack(next);
@@ -58,18 +61,19 @@ export default function StartPage() {
       return;
     }
     setBusy("Generating your one-page resume");
-    const generated = await fetch("/api/generate", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ jdText }),
-    });
-    const generatedData = await generated.json();
-    setBusy("");
-    if (!generated.ok) {
-      setError(generatedData.error ?? "Could not generate. Your facts and job text are still here.");
-      return;
+    setProgress([]);
+    try {
+      const generated = await streamGenerate({ jdText }, setProgress);
+      setBusy("");
+      if (!generated.ok) {
+        setError(`${generated.error} Your facts and job text are still here.`);
+        return;
+      }
+      router.push(`/r/${generated.id}`);
+    } catch {
+      setBusy("");
+      setError("Could not generate. Your facts and job text are still here.");
     }
-    router.push(`/r/${generatedData.id}`);
   }
 
   return (
@@ -190,6 +194,7 @@ export default function StartPage() {
           <p className="text-sm text-muted">
             Skills: {profile.skills.flatMap((group) => group.items).join(", ") || "None extracted yet"}
           </p>
+          <GenerateProgressList steps={progress} />
           <button className="os-btn" type="button" onClick={() => void confirmAndGenerate()} disabled={Boolean(busy)}>
             {busy || "Confirm facts and generate"}
           </button>

@@ -8,23 +8,35 @@ import { analyzeJobDescription } from "@/lib/llm";
 import { writeLetter } from "@/lib/letters";
 import { enforceLlmQuota } from "@/lib/llm/quota";
 import { parsePaperSize } from "@/lib/paper";
+import { progressEvent, type GenerateStepId } from "@/lib/generate-progress";
 
 export const maxDuration = 60;
 
-export async function POST(request: Request) {
+async function generateResume(
+  request: Request,
+  onProgress?: (step: GenerateStepId) => void,
+): Promise<Response> {
   const viewer = await requireViewer(request);
   if (viewer instanceof Response) return viewer;
   const limited = await enforceLlmQuota(request, viewer.sub);
   if (limited) return limited;
-  const body = (await request.json()) as { jdText?: string; jobUrl?: string; profile?: unknown; paperSize?: string };
+  const body = (await request.json()) as {
+    jdText?: string;
+    jobUrl?: string;
+    profile?: unknown;
+    paperSize?: string;
+    stream?: boolean;
+  };
   const profile = body.profile ? profileSchema.parse(body.profile) : await getGenerationProfile(viewer.sub);
   if (body.profile) await markProfileVerified(viewer.sub, profile);
-  if (!profile.contact.fullName) return privateJson({ error: "Save a profile with your name first, then verify imported facts." }, 400);
+  if (!profile.contact.fullName) {
+    return privateJson({ error: "Save a profile with your name first, then verify imported facts." }, 400);
+  }
   const jdText = body.jdText?.trim() ?? "";
   const analysis = await analyzeJobDescription(jdText).catch(() => null);
   const scoped = analysis ? filterProfileForJd(profile, analysis) : profile;
   const paperSize = parsePaperSize(body.paperSize, jdText);
-  const result = await runPipeline(scoped, jdText, { paper: paperSize });
+  const result = await runPipeline(scoped, jdText, { paper: paperSize, onProgress });
   (result as { paperSize?: string }).paperSize = paperSize;
   if (result.rejected) return privateJson({ error: result.rejected }, 400);
   if (!result.ok || !result.resume) {
@@ -51,5 +63,33 @@ export async function POST(request: Request) {
     coverLetter,
     recruiterMessage,
     hiringMessage,
+  });
+}
+
+export async function POST(request: Request) {
+  const wantsStream = (request.headers.get("accept") ?? "").includes("text/event-stream");
+  if (!wantsStream) return generateResume(request);
+
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream({
+    async start(controller) {
+      const send = (payload: unknown) => controller.enqueue(encoder.encode(`data: ${JSON.stringify(payload)}\n\n`));
+      try {
+        const response = await generateResume(request, (step) => send({ type: "progress", ...progressEvent(step) }));
+        const data = await response.json();
+        if (!response.ok) send({ type: "error", error: data.error ?? "Could not generate a resume.", status: response.status });
+        else send({ type: "done", ...data });
+      } catch (error) {
+        send({ type: "error", error: error instanceof Error ? error.message : "Could not generate a resume." });
+      } finally {
+        controller.close();
+      }
+    },
+  });
+  return new Response(stream, {
+    headers: {
+      "content-type": "text/event-stream",
+      "cache-control": "no-store",
+    },
   });
 }

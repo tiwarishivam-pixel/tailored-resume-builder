@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { PageHeader } from "@/components/page-header";
+import { GenerateProgressList } from "@/components/generate-progress";
+import { streamGenerate, type GenerateProgress } from "@/lib/generate-client";
 
 export default function NewResumePage() {
   const router = useRouter();
@@ -19,6 +21,7 @@ export default function NewResumePage() {
   const [gapAnswer, setGapAnswer] = useState("");
   const [gapNote, setGapNote] = useState("");
   const [paperSize, setPaperSize] = useState<"a4" | "letter">("a4");
+  const [progress, setProgress] = useState<GenerateProgress[]>([]);
 
   async function loadSample(key: string) {
     const res = await fetch("/api/samples");
@@ -60,18 +63,19 @@ export default function NewResumePage() {
   async function generate() {
     setBusy(true);
     setError("");
-    const res = await fetch("/api/generate", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ jdText, jobUrl, paperSize }),
-    });
-    const data = await res.json();
-    setBusy(false);
-    if (!res.ok) {
-      setError(data.error ?? "Could not generate a resume.");
-      return;
+    setProgress([]);
+    try {
+      const result = await streamGenerate({ jdText, jobUrl, paperSize }, setProgress);
+      setBusy(false);
+      if (!result.ok) {
+        setError(`${result.error} Your job text is still here.`);
+        return;
+      }
+      router.push(`/r/${result.id}`);
+    } catch {
+      setBusy(false);
+      setError("Could not generate a resume. Your job text is still here.");
     }
-    router.push(`/r/${data.id}`);
   }
 
   return (
@@ -120,7 +124,16 @@ export default function NewResumePage() {
             placeholder="Paste the job description here."
           />
         </label>
-        {error ? <p className="text-sm danger-text">{error}</p> : null}
+        <GenerateProgressList steps={progress} />
+        {error ? (
+          <div className="rounded border border-line p-3 text-sm">
+            <p className="danger-text">{error}</p>
+            <p className="mt-1 text-muted">Your job description is still here.</p>
+            <button type="button" className="os-btn-secondary mt-2" onClick={() => void generate()}>
+              Try again
+            </button>
+          </div>
+        ) : null}
         <div className="flex flex-wrap gap-2" role="group" aria-label="Paper size">
           <button type="button" className={paperSize === "a4" ? "os-btn" : "os-btn-secondary"} onClick={() => setPaperSize("a4")}>
             A4

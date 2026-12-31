@@ -15,6 +15,8 @@ import type { JobFilters, JobPosting } from "../jobs/types";
 import { analyzeJobDescription } from "../llm";
 import { validateJobDescription } from "../pipeline/jd-guard";
 import { runPipeline, safeCoverLetter } from "../pipeline/run";
+import { detectPaperSize } from "../paper";
+import { progressEvent, type GenerateStepId } from "../generate-progress";
 import { SECTION_IDS, tailoredResumeSchema, type SectionId, type TailoredResume } from "../schema";
 import { getResume, insertResume, listResumes, updateResume } from "../store";
 import { getTemplate, TEMPLATES } from "../templates/catalog";
@@ -283,7 +285,13 @@ export async function executeTool(
     if (!job) throw new Error("Pick a job or paste a job description first.");
     session.state.lastJob = job;
     const emphasis = typeof input.emphasis === "string" ? input.emphasis : name === "refocus_resume" ? String(input.focus ?? "backend") : undefined;
-    const result = await runPipeline(session.profile, job.description, emphasis ? { emphasis } : undefined);
+    const paper = detectPaperSize(`${job.location} ${job.description}`);
+    const result = await runPipeline(session.profile, job.description, {
+      ...(emphasis ? { emphasis } : {}),
+      paper,
+      onProgress: (step: GenerateStepId) => session.onProgress?.(progressEvent(step).label),
+    });
+    (result as { paperSize?: string }).paperSize = paper;
     const coverLetter = await safeCoverLetter(session.profile, result);
     const stored = await saveGenerated(session, job, result, coverLetter);
     return {

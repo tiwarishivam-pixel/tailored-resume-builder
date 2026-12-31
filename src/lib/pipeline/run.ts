@@ -72,15 +72,17 @@ async function renderAndGate(
 export async function runPipeline(
   inputProfile: Profile,
   jdText: string,
-  options?: { emphasis?: string; paper?: "a4" | "letter" },
+  options?: { emphasis?: string; paper?: "a4" | "letter"; onProgress?: (step: "read" | "pick" | "write" | "facts" | "fit" | "render") => void },
 ): Promise<PipelineResult> {
   let profile = inputProfile;
   const guard = validateJobDescription(jdText);
   if (!guard.ok) return emptyResult(guard.reason);
 
+  options?.onProgress?.("read");
   const analysis = await analyzeJobDescription(jdText);
   if (!analysis.atsKeywords?.length) analysis.atsKeywords = analysis.keywords;
   profile = filterProfileForJd(profile, analysis);
+  options?.onProgress?.("pick");
   const evidence = await mapEvidence(profile, analysis);
   const plan = await planResume(profile, analysis, evidence);
   const sectionOrder = plan.template.sectionOrder;
@@ -90,8 +92,12 @@ export async function runPipeline(
   const writingJd = options?.emphasis
     ? `${jdText}\n\nEmphasis for this version: ${options.emphasis}. Use only facts already in the profile.`
     : jdText;
+  options?.onProgress?.("write");
   let resume = applyPlan(await tailorResume(profile, analysis, writingJd), plan);
+  options?.onProgress?.("facts");
   let rendered = await renderAndGate(profile, analysis, evidence, resume, sectionOrder, hiddenSections, templateId, options?.paper);
+  options?.onProgress?.("fit");
+  options?.onProgress?.("render");
   let critic = await judgeResume(profile, analysis, rendered.fit.resume, rendered.checked.gates);
   let repairs = 0;
 
