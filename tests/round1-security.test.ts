@@ -29,6 +29,7 @@ import { readFileSync } from "node:fs";
 import { validateAnthropicModels, withLlmRetries } from "../src/lib/llm/provider";
 import { decodeEncryptionKey, decryptSecret, encryptSecret } from "../src/lib/ingest/crypto";
 import { POST as atsPost } from "../src/app/api/ats/route";
+import { POST as regeneratePost } from "../src/app/api/resumes/[id]/regenerate/route";
 import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
@@ -583,5 +584,28 @@ describe("ATS request handling", () => {
     expect(json.status).toBe(200);
     const payload = await json.json();
     expect(payload.score).toBeGreaterThan(40);
+  });
+});
+
+describe("resume regenerate section", () => {
+  it("rejects a section that is not in SECTION_IDS", async () => {
+    const user = await createUser({ name: "Regen", email: "regen@example.com", emailVerified: true });
+    const seed = new Request("http://localhost:3000/api/resumes/r1/regenerate", { method: "POST" });
+    const session = await createSession({ user, request: seed, twoFactorOk: true });
+    const response = await regeneratePost(
+      new Request("http://localhost:3000/api/resumes/r1/regenerate", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: "http://localhost:3000",
+          host: "localhost:3000",
+          cookie: `onesheet_session=${encodeURIComponent(session.token)}; onesheet_csrf=test-csrf`,
+          "x-csrf-token": "test-csrf",
+        },
+        body: JSON.stringify({ section: "contact" }),
+      }),
+      { params: Promise.resolve({ id: "r1" }) },
+    );
+    expect(response.status).toBe(400);
   });
 });

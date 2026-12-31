@@ -1,7 +1,8 @@
 import { requireViewer, privateJson } from "@/lib/auth";
 import { getGenerationProfile } from "@/lib/ingest/store";
 import { runPipeline } from "@/lib/pipeline/run";
-import { tailoredResumeSchema, type SectionId, type TailoredResume } from "@/lib/schema";
+import { SECTION_IDS, tailoredResumeSchema, type SectionId, type TailoredResume } from "@/lib/schema";
+import { z } from "zod";
 import { getResume, updateResume } from "@/lib/store";
 import { fitOnePage } from "@/lib/fit";
 import { lintResume } from "@/lib/ai-tell";
@@ -16,12 +17,12 @@ export async function POST(request: Request, { params }: Params) {
   if (viewer instanceof Response) return viewer;
   const limited = await enforceLlmQuota(request, viewer.sub);
   if (limited) return limited;
+  const parsed = z.object({ section: z.enum(SECTION_IDS) }).safeParse(await request.json().catch(() => ({})));
+  if (!parsed.success) return privateJson({ error: "Choose a section to regenerate." }, 400);
+  const section = parsed.data.section;
   const { id } = await params;
   const current = await getResume(viewer.sub, id);
   if (!current) return privateJson({ error: "Resume not found." }, 404);
-  const body = (await request.json()) as { section?: SectionId };
-  const section = body.section;
-  if (!section) return privateJson({ error: "Choose a section to regenerate." }, 400);
   const profile = await getGenerationProfile(viewer.sub);
   const result = await runPipeline(profile, current.jdText);
   if (!result.resume) return privateJson({ error: "Could not regenerate that section." }, 422);
