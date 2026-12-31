@@ -13,6 +13,7 @@ import { mockAnalyzeJd, mockCoverLetter, mockParseResume, mockRecommendTemplate,
 import { STYLE_PROMPT } from "./ai-tell-config";
 import type { AiTellIssue } from "./ai-tell";
 import { completeJson, llmMode } from "./llm/provider";
+import { UNTRUSTED_RULES, withUntrustedRules, wrapUntrusted } from "./llm/untrusted";
 
 export { llmMode, activeProvider } from "./llm/provider";
 
@@ -22,12 +23,14 @@ Rules:
 - Keep original numbers exactly.
 - Use empty strings or empty arrays when a field is missing.
 - Give every item a short stable id.
-Return only JSON.`;
+Return only JSON.
+${UNTRUSTED_RULES}`;
 
 const JD_SYSTEM = `Analyze a job description into JSON.
 Extract must-have skills, nice-to-have skills, keywords, ATS keywords, seniority, role type, and domain.
 Do not invent requirements that are not in the text.
-Return only JSON.`;
+Return only JSON.
+${UNTRUSTED_RULES}`;
 
 const EVIDENCE_SYSTEM = `Map each job requirement to profile item ids.
 Use only ids that appear in the profile. If nothing supports a requirement, return an empty evidenceIds list.
@@ -50,7 +53,8 @@ Return only JSON matching the tailored resume schema.`;
 const TEMPLATE_SYSTEM = `Recommend a resume template and section order.
 Choose from the provided template ids only.
 Prefer education and projects first for freshers, experience first for experienced candidates, skills and projects for technical roles, summary and achievements for business roles.
-Return only JSON.`;
+Return only JSON.
+${UNTRUSTED_RULES}`;
 
 const COVER_SYSTEM = `Write a short cover letter of 120-160 words using only facts from the profile and job description.
 Do not invent skills, employers, or numbers.
@@ -62,8 +66,8 @@ export async function parseResumeText(text: string): Promise<Profile> {
   if (llmMode() === "demo") return mockParseResume(text);
   return completeJson({
     schema: profileSchema,
-    system: PARSE_SYSTEM,
-    user: `Schema keys: contact, summary, education, experience, projects, skills, achievements, certifications, extras.\n\nResume text:\n${text.slice(0, 20000)}`,
+    system: withUntrustedRules(PARSE_SYSTEM),
+    user: `Schema keys: contact, summary, education, experience, projects, skills, achievements, certifications, extras.\n\n${wrapUntrusted("Imported resume or connector text:", text.slice(0, 20000))}`,
     stage: "extract",
   });
 }
@@ -72,8 +76,8 @@ export async function analyzeJobDescription(text: string): Promise<JdAnalysis> {
   if (llmMode() === "demo") return mockAnalyzeJd(text);
   return completeJson({
     schema: jdAnalysisSchema,
-    system: JD_SYSTEM,
-    user: text.slice(0, 20000),
+    system: withUntrustedRules(JD_SYSTEM),
+    user: wrapUntrusted("Job description:", text.slice(0, 20000)),
     stage: "jd",
   });
 }
@@ -105,8 +109,8 @@ export async function tailorResume(profile: Profile, analysis: JdAnalysis, jdTex
   if (llmMode() === "demo") return mockTailor(profile, analysis);
   return completeJson({
     schema: tailoredResumeSchema,
-    system: TAILOR_SYSTEM,
-    user: JSON.stringify({ analysis, jdText: jdText.slice(0, 12000) }),
+    system: withUntrustedRules(TAILOR_SYSTEM),
+    user: `${JSON.stringify({ analysis })}\n${wrapUntrusted("Job description:", jdText.slice(0, 12000))}`,
     stage: "write",
     cacheText: JSON.stringify(profile),
   });

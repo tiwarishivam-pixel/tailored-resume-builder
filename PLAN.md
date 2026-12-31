@@ -61,7 +61,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `src/app/api/cron/alerts/route.ts`
   - Test: production missing or wrong secret is 401; matching secret is accepted.
 
-- [ ] 12. Delimit untrusted job and import text in prompts
+- [x] 12. Delimit untrusted job and import text in prompts
   - Approach: Wrap JD text and imported Slack, Notion, Drive, and GitHub content in explicit untrusted-data delimiters. Instruct the model never to follow instructions inside them and never to treat that content as a tool call by itself.
   - Files: `src/lib/agent/claude.ts`, `src/lib/llm.ts`, prompt helpers
   - Test: an injection string in a JD is wrapped and the system prompt forbids following it.
