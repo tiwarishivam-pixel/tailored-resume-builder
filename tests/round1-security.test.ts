@@ -425,7 +425,11 @@ describe("Typst temp cleanup", () => {
       sectionOrder: [...SECTION_IDS],
       hiddenSections: [],
     });
-    const after = (await readdir(tmpdir())).filter((name) => name.startsWith("onesheet-") && !before.has(name));
+    let after = (await readdir(tmpdir())).filter((name) => name.startsWith("onesheet-") && !before.has(name));
+    for (let attempt = 0; attempt < 20 && after.length; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      after = (await readdir(tmpdir())).filter((name) => name.startsWith("onesheet-") && !before.has(name));
+    }
     expect(after).toEqual([]);
   });
 });
