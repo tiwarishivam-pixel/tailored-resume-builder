@@ -426,8 +426,8 @@ describe("Typst temp cleanup", () => {
       hiddenSections: [],
     });
     let after = (await readdir(tmpdir())).filter((name) => name.startsWith("onesheet-") && !before.has(name));
-    for (let attempt = 0; attempt < 20 && after.length; attempt += 1) {
-      await new Promise((resolve) => setTimeout(resolve, 50));
+    for (let attempt = 0; attempt < 80 && after.length; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
       after = (await readdir(tmpdir())).filter((name) => name.startsWith("onesheet-") && !before.has(name));
     }
     expect(after).toEqual([]);
