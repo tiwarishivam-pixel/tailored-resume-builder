@@ -240,7 +240,7 @@ Baseline: `505fe9c`. Do these items in order. Tick an item only after its code, 
   - Files: `src/lib/pipeline/mirror.ts`, pipeline run, mock tailor
   - Test: a supported synonym becomes the JD term; an unsupported JD term is not added.
 
-- [ ] 3. Per-bullet provenance
+- [x] 3. Per-bullet provenance
   - Approach: Every bullet, summary line, and skill carries source fact ids. The fabrication check covers tech and tool names inside bullets and the summary. Unsupported claims are repaired or dropped. The resume viewer shows the source on hover.
   - Files: `src/lib/schema.ts`, `src/lib/fabrication.ts`, `src/lib/pipeline/gates.ts`, mock tailor, `src/app/r/[id]/page.tsx`
   - Test: a bullet that names an unsupported tool fails; repair drops or rewrites it; hover markup includes the source id.

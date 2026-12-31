@@ -133,6 +133,12 @@ function collectSourceIdIssues(profile: Profile, resume: TailoredResume): string
       issues.push(`${path} is missing a valid source evidence ID.`);
     }
   };
+  if (resume.summary && !(resume.summarySourceIds ?? []).some((id) => ids.has(id))) {
+    issues.push("summary is missing a valid source evidence ID.");
+  }
+  resume.skills.forEach((group, index) => {
+    if (!ids.has(group.sourceId)) issues.push(`skills[${index}] is missing a valid source evidence ID.`);
+  });
   resume.experience.forEach((item, index) => {
     if (!ids.has(item.sourceId)) issues.push(`experience[${index}] has an unknown source ID.`);
     item.bullets.forEach((bullet, b) => check(bullet.sourceIds, `experience[${index}].bullets[${b}]`));

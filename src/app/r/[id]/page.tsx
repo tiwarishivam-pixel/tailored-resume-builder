@@ -183,7 +183,7 @@ export default function ResultPage() {
                       setCoachNote("");
                     }}
                   >
-                    {bullet.text}
+                    <span title={`Source ${bullet.sourceIds.join(", ")}: ${bullet.sourceText}`}>{bullet.text}</span>
                   </button>
                 </li>
               )),

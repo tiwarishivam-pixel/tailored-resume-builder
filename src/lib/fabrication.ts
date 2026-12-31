@@ -1,6 +1,72 @@
 import type { FabricationIssue, FabricationReport, Profile, TailoredResume } from "./schema";
+import { hasWord } from "./fit-score";
 import { profileSupportsTerm } from "./pipeline/mirror";
 import { extractNumbers, normalize } from "./text";
+
+const COMMON_TOOLS = [
+  "kubernetes",
+  "docker",
+  "aws",
+  "gcp",
+  "azure",
+  "react",
+  "typescript",
+  "javascript",
+  "python",
+  "java",
+  "postgresql",
+  "postgres",
+  "redis",
+  "kafka",
+  "graphql",
+  "terraform",
+  "figma",
+  "salesforce",
+  "tableau",
+  "excel",
+  "sql",
+  "git",
+];
+
+function profileTools(profile: Profile): string[] {
+  return [
+    ...COMMON_TOOLS,
+    ...profile.skills.flatMap((group) => group.items),
+    ...profile.projects.flatMap((project) => project.tech),
+  ];
+}
+
+function sourceTextFor(profile: Profile, sourceIds: string[]): string {
+  const chunks = [profile.summary];
+  for (const id of sourceIds) {
+    const experience = profile.experience.find((item) => item.id === id);
+    if (experience) chunks.push(`${experience.title} ${experience.company} ${experience.bullets.join(" ")}`);
+    const project = profile.projects.find((item) => item.id === id);
+    if (project) chunks.push(`${project.name} ${project.tech.join(" ")} ${project.bullets.join(" ")}`);
+    const education = profile.education.find((item) => item.id === id);
+    if (education) chunks.push(`${education.degree} ${education.field} ${education.highlights.join(" ")}`);
+    const skill = profile.skills.find((item) => item.id === id);
+    if (skill) chunks.push(skill.items.join(" "));
+    if (id === "summary") chunks.push(profile.summary);
+  }
+  return chunks.join(" ");
+}
+
+function checkTools(issues: FabricationIssue[], path: string, text: string, allowed: string, profile: Profile) {
+  for (const tool of profileTools(profile)) {
+    if (!hasWord(text, tool)) continue;
+    if (hasWord(allowed, tool) || profileSupportsTerm({ ...profile, summary: allowed, experience: [], projects: [], skills: [], education: [], achievements: [], certifications: [], extras: [] }, tool)) {
+      continue;
+    }
+    if (!hasWord(allowed, tool)) {
+      issues.push({
+        path,
+        claim: tool,
+        reason: `${tool} is not in the cited profile facts.`,
+      });
+    }
+  }
+}
 
 function profileCorpus(profile: Profile): string {
   return JSON.stringify(profile);
@@ -90,7 +156,9 @@ export function checkFabrication(profile: Profile, tailored: TailoredResume): Fa
   }
 
   if (tailored.summary.trim()) {
+    const summaryIds = tailored.summarySourceIds?.length ? tailored.summarySourceIds : ["summary"];
     checkNumbers(issues, "summary", tailored.summary, `${profile.summary} ${corpus}`);
+    checkTools(issues, "summary", tailored.summary, sourceTextFor(profile, summaryIds), profile);
   }
 
   for (const [index, item] of tailored.experience.entries()) {
@@ -112,6 +180,13 @@ export function checkFabrication(profile: Profile, tailored: TailoredResume): Fa
     }
     for (const [bIndex, bullet] of item.bullets.entries()) {
       checkNumbers(issues, `experience[${index}].bullets[${bIndex}]`, bullet.text, `${bullet.sourceText} ${source}`);
+      checkTools(
+        issues,
+        `experience[${index}].bullets[${bIndex}]`,
+        bullet.text,
+        `${bullet.sourceText} ${sourceTextFor(profile, bullet.sourceIds)}`,
+        profile,
+      );
     }
   }
 
@@ -136,6 +211,13 @@ export function checkFabrication(profile: Profile, tailored: TailoredResume): Fa
     }
     for (const [bIndex, bullet] of item.bullets.entries()) {
       checkNumbers(issues, `projects[${index}].bullets[${bIndex}]`, bullet.text, `${bullet.sourceText} ${source}`);
+      checkTools(
+        issues,
+        `projects[${index}].bullets[${bIndex}]`,
+        bullet.text,
+        `${bullet.sourceText} ${sourceTextFor(profile, bullet.sourceIds)}`,
+        profile,
+      );
     }
   }
 
@@ -199,6 +281,33 @@ export function checkFabrication(profile: Profile, tailored: TailoredResume): Fa
   }
 
   return { ok: issues.length === 0, issues };
+}
+
+export function repairProvenance(profile: Profile, tailored: TailoredResume): TailoredResume {
+  const repaired = stripUnsupportedClaims(profile, tailored);
+  const summaryIds = repaired.summarySourceIds?.length ? repaired.summarySourceIds : ["summary"];
+  const summaryIssues: FabricationIssue[] = [];
+  checkTools(summaryIssues, "summary", repaired.summary, sourceTextFor(profile, summaryIds), profile);
+  const cleanBullet = (bullet: TailoredResume["experience"][number]["bullets"][number], source: string) => {
+    const issues: FabricationIssue[] = [];
+    checkTools(issues, "bullet", bullet.text, `${bullet.sourceText} ${source}`, profile);
+    checkNumbers(issues, "bullet", bullet.text, `${bullet.sourceText} ${source}`);
+    return issues.length ? { ...bullet, text: bullet.sourceText } : bullet;
+  };
+  return {
+    ...repaired,
+    summary: summaryIssues.length ? profile.summary : repaired.summary,
+    summarySource: profile.summary,
+    summarySourceIds: summaryIds,
+    experience: repaired.experience.map((item) => ({
+      ...item,
+      bullets: item.bullets.map((bullet) => cleanBullet(bullet, sourceTextFor(profile, bullet.sourceIds))),
+    })),
+    projects: repaired.projects.map((item) => ({
+      ...item,
+      bullets: item.bullets.map((bullet) => cleanBullet(bullet, sourceTextFor(profile, bullet.sourceIds))),
+    })),
+  };
 }
 
 export function stripUnsupportedClaims(profile: Profile, tailored: TailoredResume): TailoredResume {

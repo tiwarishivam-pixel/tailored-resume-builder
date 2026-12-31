@@ -192,6 +192,7 @@ export const tailoredResumeSchema = z.object({
   contact: contactSchema,
   summary: long,
   summarySource: long,
+  summarySourceIds: z.array(short).max(12).default(["summary"]),
   education: z.array(tailoredEducationSchema).max(8),
   experience: z.array(tailoredRoleSchema).max(12),
   projects: z.array(tailoredProjectSchema).max(12),

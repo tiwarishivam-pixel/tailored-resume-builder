@@ -7,6 +7,7 @@ import { applySelection, planResume } from "../src/lib/pipeline/plan";
 import { runPipeline } from "../src/lib/pipeline/run";
 import { mirrorJdVocabulary, profileSupportsTerm } from "../src/lib/pipeline/mirror";
 import { mockTailor } from "../src/lib/mock-llm";
+import { checkFabrication, repairProvenance } from "../src/lib/fabrication";
 
 describe("round 3 plan then write", () => {
   it("picks 3 or 4 real items with a reason before writing", async () => {
@@ -63,4 +64,22 @@ describe("round 3 JD vocabulary", () => {
     expect(text).not.toMatch(/Kubernetes/);
   });
 });
+
+describe("round 3 provenance", () => {
+  it("rejects an unsupported tool in a bullet and repairs it back to the source", async () => {
+    const profile = SAMPLE_PROFILES.fresher.profile;
+    const analysis = await analyzeJobDescription(SAMPLE_JDS.fresher.text);
+    const resume = mockTailor(profile, analysis);
+    const broken = structuredClone(resume);
+    broken.experience[0]!.bullets[0]!.text = "Built a Kubernetes dashboard for the payments team.";
+    const report = checkFabrication(profile, broken);
+    expect(report.ok).toBe(false);
+    expect(report.issues.some((issue) => /kubernetes/i.test(issue.claim))).toBe(true);
+    const repaired = repairProvenance(profile, broken);
+    expect(repaired.experience[0]!.bullets[0]!.text).toBe(broken.experience[0]!.bullets[0]!.sourceText);
+    expect(checkFabrication(profile, repaired).ok).toBe(true);
+    expect(readFileSync("src/app/r/[id]/page.tsx", "utf8")).toContain("Source ${bullet.sourceIds.join");
+  });
+});
+
 

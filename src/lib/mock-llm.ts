@@ -207,6 +207,7 @@ export function mockTailor(profile: Profile, analysis: JdAnalysis): TailoredResu
     contact: { ...profile.contact },
     summary,
     summarySource: profile.summary,
+    summarySourceIds: ["summary"],
     education: profile.education.map((item) => ({
       sourceId: item.id,
       heading: [item.degree, item.field].filter(Boolean).join(", "),

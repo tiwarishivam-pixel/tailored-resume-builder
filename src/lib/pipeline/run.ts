@@ -1,4 +1,5 @@
 import { lintCoverLetter, lintResume } from "../ai-tell";
+import { repairProvenance } from "../fabrication";
 import { keywordReport } from "../keywords";
 import { analyzeJobDescription, tailorResume, writeCoverLetter } from "../llm";
 import { fitOnePage } from "../fit";
@@ -101,7 +102,10 @@ export async function runPipeline(
     ? `${jdText}\n\nEmphasis for this version: ${options.emphasis}. Use only facts already in the profile.`
     : jdText;
   options?.onProgress?.("write");
-  let resume = mirrorJdVocabulary(profile, analysis, applyPlan(await tailorResume(profile, analysis, writingJd), plan), jdText);
+  let resume = repairProvenance(
+    profile,
+    mirrorJdVocabulary(profile, analysis, applyPlan(await tailorResume(profile, analysis, writingJd), plan), jdText),
+  );
   options?.onProgress?.("facts");
   let rendered = await renderAndGate(profile, analysis, evidence, resume, sectionOrder, hiddenSections, templateId, options?.paper);
   options?.onProgress?.("fit");

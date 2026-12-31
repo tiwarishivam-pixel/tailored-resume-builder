@@ -13,6 +13,7 @@ export function conservativeResume(profile: Profile, analysis: JdAnalysis): Tail
     contact: { ...profile.contact },
     summary: profile.summary,
     summarySource: profile.summary,
+    summarySourceIds: ["summary"],
     education: profile.education.map((item) => ({
       sourceId: item.id,
       heading: [item.degree, item.field].filter(Boolean).join(", "),
