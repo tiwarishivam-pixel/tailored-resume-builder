@@ -41,7 +41,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `src/lib/ingest/connectors.ts`
   - Test: oversized zip, too many entries, and a zip bomb style decompressed overflow are rejected; a small valid export still parses.
 
-- [ ] 8. Close SSRF gaps in URL fetch
+- [x] 8. Close SSRF gaps in URL fetch
   - Approach: Block the listed IPv4 and IPv6 ranges, including IPv4-mapped IPv6, case-insensitively. Resolve DNS, pin the resolved public IP, stream with a byte cap, and follow up to 3 redirects while re-validating each Location.
   - Files: `src/lib/ingest/url-guard.ts`, `src/lib/fetch-jd.ts`
   - Test: private, loopback, link-local, CGNAT, and mapped addresses are rejected; a public redirect chain of 3 is allowed and a 4th hop or a redirect to a private host is rejected.

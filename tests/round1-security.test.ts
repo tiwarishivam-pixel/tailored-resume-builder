@@ -14,6 +14,7 @@ import { loadPublicProfile, savePublicSettings } from "../src/lib/public-profile
 import { sql } from "../src/lib/db";
 import JSZip from "jszip";
 import { collectLinkedIn } from "../src/lib/ingest/connectors";
+import { assertPublicUrl, fetchPublicText, isPrivateIp } from "../src/lib/ingest/url-guard";
 import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
@@ -308,5 +309,55 @@ describe("LinkedIn ZIP limits", () => {
     const file = new File([bytes], "export.zip", { type: "application/zip" });
     const doc = await collectLinkedIn(file);
     expect(doc.text).toContain("Ananya");
+  });
+});
+
+describe("SSRF URL guard", () => {
+  it("blocks private, loopback, link-local, CGNAT, and mapped addresses", async () => {
+    const blocked = [
+      "127.0.0.2",
+      "0.0.0.0",
+      "10.1.2.3",
+      "172.16.0.9",
+      "192.168.1.4",
+      "169.254.1.1",
+      "100.64.0.8",
+      "::1",
+      "FE80::1",
+      "fd12:3456:789a::1",
+      "::ffff:127.0.0.1",
+      "::FFFF:10.0.0.1",
+    ];
+    for (const ip of blocked) expect(isPrivateIp(ip)).toBe(true);
+    await expect(assertPublicUrl("http://127.1.2.3/")).rejects.toThrow(/not allowed/);
+    await expect(assertPublicUrl("http://[::ffff:192.168.0.1]/")).rejects.toThrow(/not allowed/);
+    expect(isPrivateIp("8.8.8.8")).toBe(false);
+  });
+
+  it("follows up to 3 public redirects and rejects a private hop", async () => {
+    const lookup = async () => [{ address: "8.8.8.8", family: 4 }];
+    const pages = new Map<string, { status: number; location?: string; body?: string }>([
+      ["https://jobs.example/start", { status: 302, location: "https://jobs.example/one" }],
+      ["https://jobs.example/one", { status: 302, location: "https://jobs.example/two" }],
+      ["https://jobs.example/two", { status: 302, location: "https://jobs.example/final" }],
+      ["https://jobs.example/final", { status: 200, body: "Software engineer role with TypeScript and React experience required." }],
+      ["https://jobs.example/loop", { status: 302, location: "https://jobs.example/loop" }],
+      ["https://jobs.example/private", { status: 302, location: "http://127.0.0.1/secret" }],
+    ]);
+    const request = async (url: URL) => {
+      const page = pages.get(url.toString());
+      if (!page) throw new Error("missing page");
+      return {
+        status: page.status,
+        headers: page.location ? { location: page.location } : {},
+        body: (async function* () {
+          if (page.body) yield Buffer.from(page.body);
+        })(),
+      };
+    };
+    const ok = await fetchPublicText("https://jobs.example/start", 800_000, { lookup, request });
+    expect(ok.text).toContain("Software engineer");
+    await expect(fetchPublicText("https://jobs.example/loop", 800_000, { lookup, request })).rejects.toThrow(/redirected too many/);
+    await expect(fetchPublicText("https://jobs.example/private", 800_000, { lookup, request })).rejects.toThrow(/not allowed/);
   });
 });
