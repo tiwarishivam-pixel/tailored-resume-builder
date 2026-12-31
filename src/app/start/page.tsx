@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { PageHeader } from "@/components/page-header";
 import { emptyProfile, type Profile } from "@/lib/schema";
+import { StudentBoost } from "@/components/student-boost";
 
 export default function StartPage() {
   const router = useRouter();
@@ -172,6 +173,8 @@ export default function StartPage() {
           <p className="mt-1 text-muted">Your resume and job text are still on this page.</p>
         </section>
       ) : null}
+
+      <StudentBoost />
 
       <section className="os-card p-4">
         <h2 className="font-semibold">Import more, if you want</h2>

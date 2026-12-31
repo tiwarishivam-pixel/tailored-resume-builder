@@ -17,6 +17,10 @@ import { POST as privacyPost } from "../src/app/api/privacy/route";
 import { createUser } from "../src/lib/auth/users";
 import { createSession } from "../src/lib/auth/session";
 import { getConnector, saveConnector } from "../src/lib/ingest/store";
+import { GET as boostGet, POST as boostPost } from "../src/app/api/student-boost/route";
+import { applyStudentBoost, needsStudentBoost } from "../src/lib/student-boost";
+import { emptyProfile } from "../src/lib/schema";
+import { saveProfile } from "../src/lib/store";
 
 describe("round 2 landing", () => {
   it("keeps the marketing page public without opening the signed-in app", () => {
@@ -232,5 +236,32 @@ describe("round 2 quick start", () => {
     expect(startPage).toContain("Import more");
     expect(sources).toContain("Read-only");
     expect(sources).toContain("Disconnect");
+  });
+});
+
+describe("round 2 student boost", () => {
+  it("asks thin profiles and saves only confirmed answers", async () => {
+    expect(needsStudentBoost(emptyProfile())).toBe(true);
+    expect(needsStudentBoost(SAMPLE_PROFILES.fresher.profile)).toBe(false);
+    const skipped = applyStudentBoost(emptyProfile(), {});
+    expect(skipped.projects).toHaveLength(0);
+    expect(skipped.achievements).toHaveLength(0);
+
+    const { user, cookie } = await sessionFor("boost@example.com");
+    await saveProfile(user.id, { ...emptyProfile(), contact: { ...emptyProfile().contact, fullName: "Boost User" } });
+    const status = await boostGet(new Request("http://localhost:3000/api/student-boost", { headers: { cookie } }));
+    const statusData = await status.json();
+    expect(statusData.needed).toBe(true);
+    expect(statusData.questions).toHaveLength(4);
+
+    const saved = await boostPost(
+      authed("http://localhost:3000/api/student-boost", cookie, {
+        answers: { capstone: "Built a campus app used by 80 students.", coursework: "", hackathon: "", leadership: "" },
+      }),
+    );
+    const savedData = await saved.json();
+    expect(saved.status).toBe(200);
+    expect(savedData.profile.projects[0].bullets[0]).toContain("80 students");
+    expect(savedData.profile.achievements).toHaveLength(0);
   });
 });

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { emptyProfile, newId, type Profile } from "@/lib/schema";
+import { StudentBoost } from "@/components/student-boost";
 
 export default function ProfilePage() {
   const [profile, setProfile] = useState<Profile>(emptyProfile());
@@ -62,6 +63,12 @@ export default function ProfilePage() {
 
   return (
     <div className="space-y-3">
+      <StudentBoost onSaved={() => {
+        fetch("/api/profile")
+          .then((res) => res.json())
+          .then((data) => setProfile(data.profile ?? emptyProfile()))
+          .catch(() => undefined);
+      }} />
       <PageHeader
         title="Profile"
         description="Review and edit verified facts. Import more sources from the Sources page."

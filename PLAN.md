@@ -160,7 +160,7 @@ Baseline: `15378c5`. Do these items in order. Tick an item only after its code, 
   - Files: `src/app/start/page.tsx`, `src/app/sources/page.tsx`, connector disconnect routes, onboarding redirect from empty profiles
   - Test: Quick Start extracts and verifies facts on one screen; Import more lists read-only notes; disconnect removes the connector token.
 
-- [ ] 5. Student Boost
+- [x] 5. Student Boost
   - Approach: If a profile has fewer than 2 experience or project items, ask 3 or 4 short questions about coursework, hackathons, capstone or college projects with metrics, certifications, and leadership. Save only answers the user confirms, marked verified.
   - Files: `src/lib/student-boost.ts`, `src/app/api/student-boost/route.ts`, Quick Start and profile UI
   - Test: a thin profile is offered the questions; confirmed answers land on the profile; skipped questions add nothing.
