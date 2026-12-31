@@ -15,6 +15,10 @@ import { sql } from "../src/lib/db";
 import JSZip from "jszip";
 import { collectLinkedIn } from "../src/lib/ingest/connectors";
 import { assertPublicUrl, fetchPublicText, isPrivateIp } from "../src/lib/ingest/url-guard";
+import { readdir, readFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { renderResume } from "../src/lib/typst-render";
+import { SECTION_IDS } from "../src/lib/schema";
 import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
@@ -359,5 +363,33 @@ describe("SSRF URL guard", () => {
     expect(ok.text).toContain("Software engineer");
     await expect(fetchPublicText("https://jobs.example/loop", 800_000, { lookup, request })).rejects.toThrow(/redirected too many/);
     await expect(fetchPublicText("https://jobs.example/private", 800_000, { lookup, request })).rejects.toThrow(/not allowed/);
+  });
+});
+
+describe("Typst temp cleanup", () => {
+  it("deletes the onesheet temp folder after render and drops the unused compiler helper", async () => {
+    const source = await readFile("src/lib/typst-render.ts", "utf8");
+    expect(source).not.toContain("function compiler(");
+    expect(source).not.toContain("resolve(process.cwd())");
+    const before = new Set((await readdir(tmpdir())).filter((name) => name.startsWith("onesheet-")));
+    await renderResume({
+      resume: {
+        contact: SAMPLE_PROFILES.fresher.profile.contact,
+        summary: "Campus engineer.",
+        summarySource: "profile",
+        education: [],
+        experience: [],
+        projects: [],
+        skills: [],
+        achievements: [],
+        certifications: [],
+        extras: [],
+      },
+      templateId: "fresher",
+      sectionOrder: [...SECTION_IDS],
+      hiddenSections: [],
+    });
+    const after = (await readdir(tmpdir())).filter((name) => name.startsWith("onesheet-") && !before.has(name));
+    expect(after).toEqual([]);
   });
 });

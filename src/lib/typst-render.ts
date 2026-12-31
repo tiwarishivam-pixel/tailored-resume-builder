@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { NodeCompiler } from "@myriaddreamin/typst-ts-node-compiler";
@@ -7,15 +7,8 @@ import type { SectionId, TailoredResume } from "./schema";
 import { buildRenderModel } from "./render-model";
 import { getTemplate, type Density, type TemplateStyle } from "./templates/catalog";
 
-const cache = globalThis as unknown as { typstCompiler?: NodeCompiler };
-
-function compiler(): NodeCompiler {
-  cache.typstCompiler ??= NodeCompiler.create({
-    workspace: resolve(process.cwd()),
-    fontArgs: [{ fontPaths: [resolve(process.cwd(), "fonts")] }],
-  });
-  return cache.typstCompiler;
-}
+const FONT_DIR = resolve(process.cwd(), "fonts");
+const TEMPLATE_PATH = resolve(process.cwd(), "templates/resume.typ");
 
 export type RenderResult = {
   pdf: Buffer;
@@ -46,24 +39,20 @@ export async function renderResume(options: {
   const style = options.density ? withDensity(template.style, options.density) : template.style;
   const model = buildRenderModel(options.resume, options.sectionOrder, options.hiddenSections);
   const dir = await mkdtemp(join(tmpdir(), "onesheet-"));
-  const source = await readFile(resolve(process.cwd(), "templates/resume.typ"), "utf8");
-  await writeFile(join(dir, "resume.json"), JSON.stringify(model));
-  await writeFile(join(dir, "style.json"), JSON.stringify(style));
-  await writeFile(join(dir, "main.typ"), source);
-  const local = NodeCompiler.create({
-    workspace: dir,
-    fontArgs: [{ fontPaths: [resolve(process.cwd(), "fonts")] }],
-  });
-  let pdf: Buffer;
-  let svg: string;
   try {
-    pdf = local.pdf({ mainFilePath: join(dir, "main.typ") });
-    svg = local.svg({ mainFilePath: join(dir, "main.typ") });
-  } catch (error) {
-    const fallback = compiler();
-    fallback.resetShadow();
-    throw error;
+    const source = await readFile(TEMPLATE_PATH, "utf8");
+    await writeFile(join(dir, "resume.json"), JSON.stringify(model));
+    await writeFile(join(dir, "style.json"), JSON.stringify(style));
+    await writeFile(join(dir, "main.typ"), source);
+    const local = NodeCompiler.create({
+      workspace: dir,
+      fontArgs: [{ fontPaths: [FONT_DIR] }],
+    });
+    const pdf = local.pdf({ mainFilePath: join(dir, "main.typ") });
+    const svg = local.svg({ mainFilePath: join(dir, "main.typ") });
+    const doc = await PDFDocument.load(pdf);
+    return { pdf, svg, pageCount: doc.getPageCount(), style };
+  } finally {
+    await rm(dir, { recursive: true, force: true });
   }
-  const doc = await PDFDocument.load(pdf);
-  return { pdf, svg, pageCount: doc.getPageCount(), style };
 }

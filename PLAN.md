@@ -46,7 +46,7 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `src/lib/ingest/url-guard.ts`, `src/lib/fetch-jd.ts`
   - Test: private, loopback, link-local, CGNAT, and mapped addresses are rejected; a public redirect chain of 3 is allowed and a 4th hop or a redirect to a private host is rejected.
 
-- [ ] 9. Delete Typst temp folders and stop tracing the repo
+- [x] 9. Delete Typst temp folders and stop tracing the repo
   - Approach: Remove `/tmp/onesheet-*` in `try/finally`. Delete the unused `compiler()` helper that calls `resolve(process.cwd())`. Scope remaining font and template paths.
   - Files: `src/lib/typst-render.ts`
   - Test: after a render, the temp directory is gone; source no longer contains the unused compiler helper.
