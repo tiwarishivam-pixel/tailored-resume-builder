@@ -157,7 +157,13 @@ export function ChatApp() {
               const tools = bubble.tools.filter((tool) => tool.name !== event.name || tool.status === "done");
               return { ...bubble, tools: [...tools, event] };
             }
-            if (event.type === "artifact") return { ...bubble, artifacts: [...bubble.artifacts, event.artifact] };
+            if (event.type === "artifact") {
+              const artifacts =
+                event.artifact.kind === "jobs"
+                  ? [...bubble.artifacts.filter((artifact) => artifact.kind !== "jobs"), event.artifact]
+                  : [...bubble.artifacts, event.artifact];
+              return { ...bubble, artifacts };
+            }
             return bubble;
           }),
         );
@@ -315,7 +321,10 @@ export function ChatApp() {
           ) : null}
         </div>
         {svg ? (
-          <div className="mt-3 overflow-hidden rounded-2xl border border-line bg-white" dangerouslySetInnerHTML={{ __html: svg }} />
+          <div
+            className="mt-3 overflow-hidden rounded-2xl border border-line bg-white [&_svg]:h-auto [&_svg]:w-full"
+            dangerouslySetInnerHTML={{ __html: svg }}
+          />
         ) : (
           <p className="mt-6 text-sm text-muted">The tailored one-page resume will show here.</p>
         )}

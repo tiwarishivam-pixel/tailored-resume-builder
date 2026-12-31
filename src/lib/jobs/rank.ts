@@ -13,8 +13,44 @@ function profileText(profile: Profile): string {
     .toLowerCase();
 }
 
+const STOPWORDS = new Set([
+  "and",
+  "the",
+  "for",
+  "with",
+  "you",
+  "your",
+  "our",
+  "are",
+  "this",
+  "that",
+  "from",
+  "will",
+  "have",
+  "has",
+  "job",
+  "role",
+  "team",
+  "work",
+  "using",
+  "into",
+  "able",
+  "must",
+  "nice",
+  "have",
+  "hiring",
+  "looking",
+  "experience",
+  "similar",
+  "clear",
+  "written",
+  "communication",
+]);
+
 function tokens(text: string): string[] {
-  return [...new Set(text.toLowerCase().match(/[a-z][a-z0-9+#.]{2,}/g) ?? [])];
+  return [...new Set(text.toLowerCase().match(/[a-z][a-z0-9+#.]{2,}/g) ?? [])].filter(
+    (token) => !STOPWORDS.has(token),
+  );
 }
 
 export function rankJobs(profile: Profile, jobs: JobPosting[], filters: JobFilters = {}): RankedJob[] {

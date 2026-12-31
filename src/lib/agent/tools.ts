@@ -176,8 +176,8 @@ export async function executeTool(
       salaryMin: typeof input.salaryMin === "number" ? input.salaryMin : undefined,
     };
     if (name === "find_similar_jobs" && session.state.lastJob) {
-      filters.role = filters.role || session.state.lastJob.title.split(",")[0];
-      filters.query = filters.query || session.state.lastJob.company;
+      filters.fresher = filters.fresher || session.state.lastJob.fresher;
+      if (session.state.lastJob.remote) filters.remote = true;
     }
     const found = await searchJobs(filters);
     session.state.filters = filters;

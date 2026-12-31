@@ -40,6 +40,7 @@ describe("job search sources", () => {
     const ranked = rankJobs(SAMPLE_PROFILES.fresher.profile, MOCK_JOBS);
     expect(ranked[0]?.matchScore).toBeGreaterThan(ranked[ranked.length - 1]?.matchScore ?? 0);
     expect(ranked[0]?.title.toLowerCase()).toMatch(/software|backend|frontend|data|qa/);
+    expect(ranked[0]?.why.toLowerCase()).not.toMatch(/\band\b/);
   });
 });
 
@@ -105,6 +106,9 @@ describe("agent tools", () => {
 
     const synced = await executeTool(current, "resync_source", { source: "github" });
     expect((synced.result as { status: string }).status).toBe("demo");
+
+    const similar = await executeTool(current, "find_similar_jobs", {});
+    expect((similar.result as { count: number }).count).toBeGreaterThan(1);
   }, 60000);
 });
 

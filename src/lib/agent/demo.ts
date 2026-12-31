@@ -160,7 +160,6 @@ export async function runDemoAgent(session: AgentSession, message: string, emit:
   if (/\bfind|search|best jobs|jobs for me|openings\b/.test(lower)) {
     const filters = filtersFromText(text);
     await call(session, emit, "search_jobs", filters);
-    await call(session, emit, "rank_jobs");
     const top = session.state.jobs[0];
     const reply = top
       ? `I ranked ${session.state.jobs.length} roles against your profile. Best fit right now: ${top.title} at ${top.company}, score ${top.matchScore}. ${top.why} Pick a card to tailor a resume.`
