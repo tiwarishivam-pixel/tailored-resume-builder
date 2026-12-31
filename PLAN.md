@@ -230,7 +230,7 @@ Baseline: `505fe9c`. Do these items in order. Tick an item only after its code, 
 
 ## Pipeline
 
-- [ ] 1. Plan, then write
+- [x] 1. Plan, then write
   - Approach: Before any writing, pick the 3 or 4 real roles and projects that best match the job, with a reason for each. Show that plan on `/new` and Quick Start. The user can swap an item for another profile item. Generate uses the confirmed selection.
   - Files: `src/lib/pipeline/plan.ts`, `src/lib/pipeline/types.ts`, `src/app/api/plan/route.ts`, `src/app/new/page.tsx`, `src/app/start/page.tsx`, generate route
   - Test: the plan returns 3 or 4 items with reasons; a swapped id is kept; writing does not start until the plan exists.

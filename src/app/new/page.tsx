@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/page-header";
 import { GenerateProgressList } from "@/components/generate-progress";
 import { FirstRunHint } from "@/components/empty-state";
 import { streamGenerate, type GenerateProgress } from "@/lib/generate-client";
+import { PlanPicker, type ResumePlanView } from "@/components/plan-picker";
 
 export default function NewResumePage() {
   const router = useRouter();
@@ -23,6 +24,7 @@ export default function NewResumePage() {
   const [gapNote, setGapNote] = useState("");
   const [paperSize, setPaperSize] = useState<"a4" | "letter">("a4");
   const [progress, setProgress] = useState<GenerateProgress[]>([]);
+  const [plan, setPlan] = useState<ResumePlanView | null>(null);
 
   async function loadSample(key: string) {
     const res = await fetch("/api/samples");
@@ -61,12 +63,48 @@ export default function NewResumePage() {
     setFit(data);
   }
 
+  async function loadPlan() {
+    setError("");
+    const res = await fetch("/api/plan", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jdText }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setError(data.error ?? "Could not plan this resume.");
+      return false;
+    }
+    setPlan(data.plan);
+    return true;
+  }
+
+  function swapPlan(fromId: string, toId: string) {
+    setPlan((current) => {
+      if (!current) return current;
+      const incoming = current.alternates.find((item) => item.id === toId);
+      const outgoing = current.choices.find((item) => item.id === fromId);
+      if (!incoming || !outgoing) return current;
+      return {
+        choices: current.choices.map((item) => (item.id === fromId ? incoming : item)),
+        alternates: [...current.alternates.filter((item) => item.id !== toId), outgoing],
+      };
+    });
+  }
+
   async function generate() {
+    if (!plan) {
+      await loadPlan();
+      return;
+    }
     setBusy(true);
     setError("");
     setProgress([]);
     try {
-      const result = await streamGenerate({ jdText, jobUrl, paperSize }, setProgress);
+      const result = await streamGenerate(
+        { jdText, jobUrl, paperSize, selectedIds: plan.choices.map((item) => item.id) },
+        setProgress,
+      );
       setBusy(false);
       if (!result.ok) {
         setError(`${result.error} Your job text is still here.`);
@@ -148,11 +186,15 @@ export default function NewResumePage() {
           <button onClick={() => void checkFit()} className="os-btn-secondary">
             Check fit
           </button>
+          <button onClick={() => void loadPlan()} className="os-btn-secondary">
+            Plan this resume
+          </button>
           <button onClick={generate} disabled={busy} className="os-btn">
-            {busy ? "Running quality gates" : "Generate one-page resume"}
+            {busy ? "Running quality gates" : plan ? "Write this plan" : "Generate one-page resume"}
           </button>
         </div>
       </section>
+      {plan ? <PlanPicker plan={plan} onSwap={swapPlan} /> : null}
       {fit ? (
         <section className="os-card p-4">
           <h2 className="font-semibold">Fit score {fit.score}</h2>

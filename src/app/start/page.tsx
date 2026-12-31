@@ -9,6 +9,7 @@ import { StudentBoost } from "@/components/student-boost";
 import { GenerateProgressList } from "@/components/generate-progress";
 import { streamGenerate, type GenerateProgress } from "@/lib/generate-client";
 import { FirstRunHint } from "@/components/empty-state";
+import { PlanPicker, type ResumePlanView } from "@/components/plan-picker";
 
 export default function StartPage() {
   const router = useRouter();
@@ -20,6 +21,7 @@ export default function StartPage() {
   const [busy, setBusy] = useState("");
   const [track, setTrack] = useState("tech");
   const [progress, setProgress] = useState<GenerateProgress[]>([]);
+  const [plan, setPlan] = useState<ResumePlanView | null>(null);
 
   async function saveTrack(next: string) {
     setTrack(next);
@@ -61,10 +63,26 @@ export default function StartPage() {
       setError(savedData.error ?? "Could not save those facts.");
       return;
     }
+    if (!plan) {
+      setBusy("Planning which roles and projects to use");
+      const planned = await fetch("/api/plan", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ jdText }),
+      });
+      const plannedData = await planned.json();
+      setBusy("");
+      if (!planned.ok) {
+        setError(plannedData.error ?? "Could not plan this resume.");
+        return;
+      }
+      setPlan(plannedData.plan);
+      return;
+    }
     setBusy("Generating your one-page resume");
     setProgress([]);
     try {
-      const generated = await streamGenerate({ jdText }, setProgress);
+      const generated = await streamGenerate({ jdText, selectedIds: plan.choices.map((item) => item.id) }, setProgress);
       setBusy("");
       if (!generated.ok) {
         setError(`${generated.error} Your facts and job text are still here.`);
@@ -198,9 +216,27 @@ export default function StartPage() {
           </p>
           <GenerateProgressList steps={progress} />
           <button className="os-btn" type="button" onClick={() => void confirmAndGenerate()} disabled={Boolean(busy)}>
-            {busy || "Confirm facts and generate"}
+            {busy || (plan ? "Write this plan" : "Confirm facts and plan")}
           </button>
         </section>
+      ) : null}
+
+      {plan ? (
+        <PlanPicker
+          plan={plan}
+          onSwap={(fromId, toId) => {
+            setPlan((current) => {
+              if (!current) return current;
+              const incoming = current.alternates.find((item) => item.id === toId);
+              const outgoing = current.choices.find((item) => item.id === fromId);
+              if (!incoming || !outgoing) return current;
+              return {
+                choices: current.choices.map((item) => (item.id === fromId ? incoming : item)),
+                alternates: [...current.alternates.filter((item) => item.id !== toId), outgoing],
+              };
+            });
+          }}
+        />
       ) : null}
 
       {error ? (

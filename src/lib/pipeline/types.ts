@@ -37,11 +37,21 @@ export type EvidenceMap = {
   coveredMust: string[];
 };
 
+export type PlanChoice = {
+  id: string;
+  kind: "experience" | "project";
+  label: string;
+  reason: string;
+  score: number;
+};
+
 export type ResumePlan = {
   template: TemplateRecommendation;
   selectedExperienceIds: string[];
   selectedProjectIds: string[];
   selectedBulletBudget: number;
+  choices: PlanChoice[];
+  alternates: PlanChoice[];
 };
 
 export type CriticScore = {

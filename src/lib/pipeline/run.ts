@@ -10,7 +10,7 @@ import { mapEvidence } from "./evidence";
 import { runGates } from "./gates";
 import { repairGrammar } from "./grammar";
 import { validateJobDescription } from "./jd-guard";
-import { applyPlan, planResume } from "./plan";
+import { applyPlan, applySelection, planResume } from "./plan";
 import type { GateResult, PipelineResult } from "./types";
 import { scanResume } from "../recruiter-scan";
 
@@ -73,7 +73,12 @@ async function renderAndGate(
 export async function runPipeline(
   inputProfile: Profile,
   jdText: string,
-  options?: { emphasis?: string; paper?: "a4" | "letter"; onProgress?: (step: "read" | "pick" | "write" | "facts" | "fit" | "render") => void },
+  options?: {
+    emphasis?: string;
+    paper?: "a4" | "letter";
+    selectedIds?: string[];
+    onProgress?: (step: "read" | "pick" | "write" | "facts" | "fit" | "render") => void;
+  },
 ): Promise<PipelineResult> {
   let profile = inputProfile;
   const guard = validateJobDescription(jdText);
@@ -85,7 +90,8 @@ export async function runPipeline(
   profile = filterProfileForJd(profile, analysis);
   options?.onProgress?.("pick");
   const evidence = await mapEvidence(profile, analysis);
-  const plan = await planResume(profile, analysis, evidence);
+  const planned = await planResume(profile, analysis, evidence);
+  const plan = options?.selectedIds?.length ? applySelection(planned, options.selectedIds, profile) : planned;
   const sectionOrder = plan.template.sectionOrder;
   const hiddenSections = plan.template.hiddenSections;
   const templateId = plan.template.templateId;

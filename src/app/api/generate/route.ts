@@ -25,6 +25,7 @@ async function generateResume(
     jobUrl?: string;
     profile?: unknown;
     paperSize?: string;
+    selectedIds?: string[];
     stream?: boolean;
   };
   const profile = body.profile ? profileSchema.parse(body.profile) : await getGenerationProfile(viewer.sub);
@@ -36,7 +37,8 @@ async function generateResume(
   const analysis = await analyzeJobDescription(jdText).catch(() => null);
   const scoped = analysis ? filterProfileForJd(profile, analysis) : profile;
   const paperSize = parsePaperSize(body.paperSize, jdText);
-  const result = await runPipeline(scoped, jdText, { paper: paperSize, onProgress });
+  const selectedIds = Array.isArray(body.selectedIds) ? body.selectedIds.filter((id) => typeof id === "string").slice(0, 4) : undefined;
+  const result = await runPipeline(scoped, jdText, { paper: paperSize, selectedIds, onProgress });
   (result as { paperSize?: string }).paperSize = paperSize;
   if (result.rejected) return privateJson({ error: result.rejected }, 400);
   if (!result.ok || !result.resume) {
