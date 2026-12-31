@@ -30,6 +30,7 @@ import { validateAnthropicModels, withLlmRetries } from "../src/lib/llm/provider
 import { decodeEncryptionKey, decryptSecret, encryptSecret } from "../src/lib/ingest/crypto";
 import { POST as atsPost } from "../src/app/api/ats/route";
 import { POST as regeneratePost } from "../src/app/api/resumes/[id]/regenerate/route";
+import { POST as passkeyPost } from "../src/app/api/account/passkey/route";
 import { SAMPLE_PROFILES } from "../src/lib/samples";
 import { createSession } from "../src/lib/auth/session";
 import { createUser } from "../src/lib/auth/users";
@@ -607,5 +608,30 @@ describe("resume regenerate section", () => {
       { params: Promise.resolve({ id: "r1" }) },
     );
     expect(response.status).toBe(400);
+  });
+});
+
+describe("passkey login privacy", () => {
+  it("returns the same login-options shape for missing and existing emails", async () => {
+    await createUser({ name: "Key", email: "passkey-known@example.com", emailVerified: true });
+    const missing = await passkeyPost(csrfRequest("http://localhost:3000/api/account/passkey", { action: "login-options", email: "nobody-passkey@example.com" }));
+    const existing = await passkeyPost(csrfRequest("http://localhost:3000/api/account/passkey", { action: "login-options", email: "passkey-known@example.com" }));
+    expect(missing.status).toBe(200);
+    expect(existing.status).toBe(200);
+    const missingBody = await missing.json();
+    const existingBody = await existing.json();
+    expect(Object.keys(missingBody).sort()).toEqual(Object.keys(existingBody).sort());
+    expect(missingBody.options.allowCredentials ?? []).toEqual(existingBody.options.allowCredentials ?? []);
+  });
+
+  it("rate limits passkey login attempts", async () => {
+    let last = 0;
+    for (let index = 0; index < 9; index += 1) {
+      const response = await passkeyPost(
+        csrfRequest("http://localhost:3000/api/account/passkey", { action: "login", challengeId: "missing", response: { id: "nope" } }),
+      );
+      last = response.status;
+    }
+    expect(last).toBe(429);
   });
 });

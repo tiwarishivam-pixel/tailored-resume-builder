@@ -88,12 +88,12 @@ Baseline: `9df83e9`. Do these items in order. Tick an item only after its fix, t
   - Files: `src/app/api/ats/route.ts`, ATS page if needed
   - Test: plain text body is 400; JSON text returns a score.
 
-- [ ] 17. Validate regenerate section IDs
+- [x] 17. Validate regenerate section IDs
   - Approach: Parse `section` with `z.enum(SECTION_IDS)`.
   - Files: `src/app/api/resumes/[id]/regenerate/route.ts`, `src/lib/schema.ts`
   - Test: unknown section is 400.
 
-- [ ] 18. Rate-limit passkey login and hide account existence
+- [x] 18. Rate-limit passkey login and hide account existence
   - Approach: Rate-limit login-options and login. Return the same options shape whether or not the email exists.
   - Files: `src/app/api/account/passkey/route.ts`
   - Test: unknown email and known email without credentials return the same public shape; repeated attempts 429.
