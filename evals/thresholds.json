@@ -1,0 +1,12 @@
+{
+  "grounding": 100,
+  "mustHave": 70,
+  "keywords": 60,
+  "measurable": 40,
+  "readability": 70,
+  "onePage": 100,
+  "aiLint": 100,
+  "ats": 100,
+  "recruiterScan": 66,
+  "average": 80
+}

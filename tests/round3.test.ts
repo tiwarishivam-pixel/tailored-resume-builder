@@ -11,6 +11,7 @@ import { checkFabrication, repairProvenance } from "../src/lib/fabrication";
 import { fitOnePage } from "../src/lib/fit";
 import { conservativeResume } from "../src/lib/pipeline/conservative";
 import { cacheStats, contentHash, resetCacheStats, runWithCacheOwner } from "../src/lib/pipeline/cache";
+import { scoreResume } from "../evals/scorecard";
 
 describe("round 3 plan then write", () => {
   it("picks 3 or 4 real items with a reason before writing", async () => {
@@ -150,6 +151,48 @@ describe("round 3 golden eval set", () => {
     expect(readFileSync("evals/run.ts", "utf8")).toContain("runPipeline");
   });
 });
+
+describe("round 3 scorecard", () => {
+  it("scores a grounded one-page resume above the thresholds", async () => {
+    const profile = SAMPLE_PROFILES.fresher.profile;
+    const result = await runPipeline(profile, SAMPLE_JDS.fresher.text);
+    expect(result.ok).toBe(true);
+    expect(result.resume).toBeTruthy();
+    expect(result.analysis).toBeTruthy();
+    const thresholds = JSON.parse(readFileSync("evals/thresholds.json", "utf8"));
+    const card = await scoreResume({
+      profile,
+      analysis: result.analysis!,
+      resume: result.resume!,
+      pageCount: result.pageCount,
+      pdf: result.pdfBase64 ? Buffer.from(result.pdfBase64, "base64") : undefined,
+      sectionOrder: result.sectionOrder,
+      hiddenSections: result.hiddenSections,
+      thresholds,
+    });
+    expect(card.ok).toBe(true);
+    expect(card.checks.find((item) => item.id === "grounding")?.score).toBe(100);
+  });
+
+  it("fails grounding when a bullet invents a tool", async () => {
+    const profile = SAMPLE_PROFILES.fresher.profile;
+    const result = await runPipeline(profile, SAMPLE_JDS.fresher.text);
+    const resume = structuredClone(result.resume!);
+    resume.experience[0]!.bullets[0]!.text = "Deployed the service on Kubernetes for 12 teams.";
+    const card = await scoreResume({
+      profile,
+      analysis: result.analysis!,
+      resume,
+      pageCount: 1,
+      pdf: result.pdfBase64 ? Buffer.from(result.pdfBase64, "base64") : undefined,
+      sectionOrder: result.sectionOrder,
+      hiddenSections: result.hiddenSections,
+    });
+    expect(card.checks.find((item) => item.id === "grounding")?.ok).toBe(false);
+    expect(readFileSync(".github/workflows/eval.yml", "utf8")).toContain("npm run eval");
+  });
+});
+
 
 
 

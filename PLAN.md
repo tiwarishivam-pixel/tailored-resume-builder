@@ -262,7 +262,7 @@ Baseline: `505fe9c`. Do these items in order. Tick an item only after its code, 
   - Files: `evals/golden.json`, `evals/run.ts`, `package.json`
   - Test: the set has 50 pairs and the required role mix; `npm run eval` completes in demo mode.
 
-- [ ] 7. Scorecard and CI
+- [x] 7. Scorecard and CI
   - Approach: Score factual grounding, must-have coverage, keyword coverage, measurable results, readability, one page, AI-style lint, ATS parse, and the six-second scan. Write a JSON report and an HTML summary, and keep a history. Run the mock eval in GitHub Actions and fail below thresholds.
   - Files: `evals/scorecard.ts`, `evals/thresholds.json`, `.github/workflows/eval.yml`
   - Test: a grounded one-page resume scores above the thresholds; a fabricated claim fails grounding; the workflow file runs `npm run eval`.
