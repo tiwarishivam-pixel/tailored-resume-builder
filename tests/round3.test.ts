@@ -8,6 +8,8 @@ import { runPipeline } from "../src/lib/pipeline/run";
 import { mirrorJdVocabulary, profileSupportsTerm } from "../src/lib/pipeline/mirror";
 import { mockTailor } from "../src/lib/mock-llm";
 import { checkFabrication, repairProvenance } from "../src/lib/fabrication";
+import { fitOnePage } from "../src/lib/fit";
+import { conservativeResume } from "../src/lib/pipeline/conservative";
 
 describe("round 3 plan then write", () => {
   it("picks 3 or 4 real items with a reason before writing", async () => {
@@ -81,5 +83,32 @@ describe("round 3 provenance", () => {
     expect(readFileSync("src/app/r/[id]/page.tsx", "utf8")).toContain("Source ${bullet.sourceIds.join");
   });
 });
+
+describe("round 3 page fitting", () => {
+  it("drops a low-relevance bullet before shrinking type, and the loop stops", async () => {
+    const profile = SAMPLE_PROFILES.fresher.profile;
+    const analysis = await analyzeJobDescription(SAMPLE_JDS.fresher.text);
+    const resume = conservativeResume(profile, analysis);
+    const long = "Built a campus tool and documented the workflow for the next student team so the handoff stayed clear across two semesters of maintenance.";
+    resume.experience[0]!.bullets = Array.from({ length: 8 }, (_, index) => ({
+      text: `${long} Note ${index + 1}.`,
+      sourceText: `${long} Note ${index + 1}.`,
+      sourceIds: [resume.experience[0]!.sourceId],
+      relevance: index === 7 ? 0.01 : 0.8,
+    }));
+    const fit = await fitOnePage({
+      resume,
+      templateId: "classic-navy",
+      sectionOrder: ["summary", "education", "experience", "projects", "skills"],
+      hiddenSections: [],
+    });
+    const firstChange = fit.steps.find((step) => step.action !== "render");
+    expect(fit.steps[0]?.pageCount).toBeGreaterThan(1);
+    expect(fit.steps.length).toBeLessThan(34);
+    expect(firstChange?.action.startsWith("drop-") || firstChange?.action === "tighten-wording").toBe(true);
+    expect(fit.render.style.bodySize).toBeGreaterThanOrEqual(9.5);
+  });
+});
+
 
 

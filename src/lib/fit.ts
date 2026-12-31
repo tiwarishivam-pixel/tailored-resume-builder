@@ -65,6 +65,28 @@ function dropLowestItem(resume: TailoredResume): TailoredResume | null {
   return next;
 }
 
+function tightenWording(resume: TailoredResume): TailoredResume | null {
+  const next = cloneResume(resume);
+  let longest: { text: string; set: (value: string) => void } | null = null;
+  const consider = (text: string, set: (value: string) => void) => {
+    if (!longest || text.length > longest.text.length) longest = { text, set };
+  };
+  next.experience.forEach((item) => item.bullets.forEach((bullet) => consider(bullet.text, (value) => {
+    bullet.text = value;
+  })));
+  next.projects.forEach((item) => item.bullets.forEach((bullet) => consider(bullet.text, (value) => {
+    bullet.text = value;
+  })));
+  if (next.summary.length > 180) consider(next.summary, (value) => {
+    next.summary = value;
+  });
+  if (!longest || longest.text.length < 120) return null;
+  const shortened = longest.text.slice(0, 140).replace(/\s+\S*$/, "").replace(/[.,;:]$/, "");
+  if (shortened.length >= longest.text.length) return null;
+  longest.set(`${shortened}.`);
+  return next;
+}
+
 function dropOverflowSection(resume: TailoredResume): TailoredResume | null {
   const next = cloneResume(resume);
   if (next.extras.length) {
@@ -105,7 +127,43 @@ export async function fitOnePage(options: {
     bodySize: render.style.bodySize,
   });
 
-  for (let guard = 0; guard < 24 && render.pageCount > 1; guard += 1) {
+  for (let guard = 0; guard < 32 && render.pageCount > 1; guard += 1) {
+    const bullet = lowestBullet(resume);
+    if (bullet) {
+      resume = dropBullet(resume, bullet.path);
+      render = await renderResume({ ...options, resume, density: densities[densityIndex] });
+      steps.push({
+        action: `drop-bullet:${bullet.path}`,
+        pageCount: render.pageCount,
+        density: render.style.density,
+        bodySize: render.style.bodySize,
+      });
+      continue;
+    }
+    const trimmed = dropLowestItem(resume) ?? dropOverflowSection(resume);
+    if (trimmed) {
+      resume = trimmed;
+      render = await renderResume({ ...options, resume, density: densities[densityIndex] });
+      steps.push({
+        action: "drop-item",
+        pageCount: render.pageCount,
+        density: render.style.density,
+        bodySize: render.style.bodySize,
+      });
+      continue;
+    }
+    const tightened = tightenWording(resume);
+    if (tightened) {
+      resume = tightened;
+      render = await renderResume({ ...options, resume, density: densities[densityIndex] });
+      steps.push({
+        action: "tighten-wording",
+        pageCount: render.pageCount,
+        density: render.style.density,
+        bodySize: render.style.bodySize,
+      });
+      continue;
+    }
     if (densityIndex < densities.length - 1) {
       densityIndex += 1;
       render = await renderResume({ ...options, resume, density: densities[densityIndex] });
@@ -117,28 +175,7 @@ export async function fitOnePage(options: {
       });
       continue;
     }
-    const bullet = lowestBullet(resume);
-    if (bullet) {
-      resume = dropBullet(resume, bullet.path);
-      render = await renderResume({ ...options, resume, density: "tight" });
-      steps.push({
-        action: `drop-bullet:${bullet.path}`,
-        pageCount: render.pageCount,
-        density: render.style.density,
-        bodySize: render.style.bodySize,
-      });
-      continue;
-    }
-    const trimmed = dropLowestItem(resume) ?? dropOverflowSection(resume);
-    if (!trimmed) break;
-    resume = trimmed;
-    render = await renderResume({ ...options, resume, density: "tight" });
-    steps.push({
-      action: "drop-item",
-      pageCount: render.pageCount,
-      density: render.style.density,
-      bodySize: render.style.bodySize,
-    });
+    break;
   }
 
   if (render.style.bodySize < MIN_BODY_SIZE) {
